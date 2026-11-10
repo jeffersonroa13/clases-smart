@@ -24,6 +24,10 @@ basic_two_week_four_point_one/ SMART ONLINE · Basic 2, week 4.1 (Would you mind
 basic_two_week_five/          SMART ONLINE · Basic 2, week 5 (Do it now!: instructions, recommendations, collocations)
 intermediate_two_week_seven_point_one/  SMART ONLINE · Intermediate 2, week 7.1 (Moral dilemmas)
 intermediate_two_week_eight/  SMART ONLINE · Intermediate 2, week 8 (Moving abroad)
+basic_two_week_six_point_one/  SMART ONLINE · Basic 2, week 6.1 (My computer crashed: purpose, compound nouns, imperatives)
+basic_two_week_six_point_two/  SMART ONLINE · Basic 2, week 6.2 (My computer crashed: first conditional, troubleshooting, design a gadget)
+intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t make the same mistakes: time clauses, third conditional, purpose, reasons)
+advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we work in: phrasal verbs at work, job interview)
 ```
 
 To open a class, double-click its `index.html`. When sharing a class, copy (or zip) the class folder **and** `shared/`, keeping them side by side.
