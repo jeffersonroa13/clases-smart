@@ -106,6 +106,52 @@ DESCRIPTORS = {
     },
 }
 
+# A1 and A2 Writing and Speaking descriptors (adapted from the CEFR).
+DESCRIPTORS['A1'] = {
+    'Writing': [
+        ('Content', 'Can write simple, isolated phrases and sentences about themselves and familiar people.'),
+        ('Content', 'Can fill in a form with personal details such as name, nationality and address.'),
+        ('Communicative achievement', 'Can write a short, simple postcard or message, for example to send greetings.'),
+        ('Communicative achievement', 'Can write short, simple notes giving basic personal information.'),
+        ('Organisation', 'Can link words or groups of words with very basic linkers such as "and".'),
+        ('Organisation', 'Can put simple sentences in a sensible order about a familiar topic.'),
+        ('Language', 'Can use a very basic range of words and phrases related to personal details and concrete everyday situations.'),
+        ('Language', 'Can copy and spell familiar words and short phrases; errors occur but the meaning is usually clear.'),
+    ],
+    'Speaking': [
+        ('Grammar and vocabulary', 'Can use a very limited range of memorised words and simple phrases about themselves and everyday objects.'),
+        ('Grammar and vocabulary', 'Can use basic grammar (to be, have got, present simple) with frequent errors; the message is usually understood.'),
+        ('Discourse management', 'Can give simple personal information (name, age, where they live, likes) in short sentences.'),
+        ('Discourse management', 'Can link words or groups of words with very basic linkers such as "and".'),
+        ('Pronunciation', 'Can be understood when speaking slowly and clearly, although the accent is strong and errors are frequent.'),
+        ('Pronunciation', 'Can pronounce a limited repertoire of familiar words and phrases so that they can be understood by a patient listener.'),
+        ('Interactive communication', 'Can ask and answer simple questions on very familiar topics, with long pauses and repetition.'),
+        ('Interactive communication', 'Can ask the other person to repeat or speak more slowly, and say when they do not understand.'),
+    ],
+}
+DESCRIPTORS['A2'] = {
+    'Writing': [
+        ('Content', 'Can write a series of simple phrases and sentences about everyday topics such as family, living conditions and work.'),
+        ('Content', 'Can write short, simple descriptions of events, past activities and personal experiences.'),
+        ('Communicative achievement', 'Can write short, simple notes, messages and personal emails about matters of immediate need.'),
+        ('Communicative achievement', 'Can write a very simple personal letter, for example to thank someone or invite a friend.'),
+        ('Organisation', 'Can link sentences with simple connectors such as and, but and because.'),
+        ('Organisation', 'Can order ideas in a simple sequence using first, then and after that.'),
+        ('Language', 'Can use basic sentence patterns and common everyday vocabulary; errors occur but the meaning is clear.'),
+        ('Language', 'Can spell most common words correctly and use basic punctuation (capital letters, full stops, commas).'),
+    ],
+    'Speaking': [
+        ('Grammar and vocabulary', 'Can use simple structures correctly, but still makes basic mistakes; the meaning is usually clear.'),
+        ('Grammar and vocabulary', 'Has enough vocabulary to deal with everyday situations and familiar topics.'),
+        ('Discourse management', 'Can describe in simple terms family, living conditions, work and past activities as a list of short points.'),
+        ('Discourse management', 'Can link groups of words with simple connectors such as and, but and because.'),
+        ('Pronunciation', 'Is generally clear enough to be understood, but the accent is obvious and listeners may ask for repetition.'),
+        ('Pronunciation', 'Can pronounce familiar words and short phrases clearly enough to be understood in routine situations.'),
+        ('Interactive communication', 'Can handle short social exchanges and answer questions on familiar topics, although pauses and false starts are evident.'),
+        ('Interactive communication', 'Can ask and answer questions about routine matters and ask for clarification.'),
+    ],
+}
+
 # ----------------------------------------------------------------------------------------------
 # Reading and Listening can-do descriptors (adapted from the CEFR).
 # ----------------------------------------------------------------------------------------------
@@ -178,6 +224,8 @@ SKILL_COLOR = {'Writing': ROSE, 'Speaking': LAV, 'Reading': VIOLET, 'Listening':
 
 
 BANDS = {
+    'A1': {'label': 'Level A1', 'levels': ['A1'], 'levels_options': ['Below A1', 'A1', 'A2'], 'scale': 'Linguaskill scale: A1 100-119  |  A2 120-139  |  B1 140-159'},
+    'A2': {'label': 'Level A2', 'levels': ['A2'], 'levels_options': ['Below A2', 'A2', 'B1'], 'scale': 'Linguaskill scale: A1 100-119  |  A2 120-139  |  B1 140-159'},
     'B1': {'label': 'Level B1', 'levels': ['B1'], 'levels_options': ['Below B1', 'B1', 'B2']},
     'B2': {'label': 'Level B2', 'levels': ['B2'], 'levels_options': ['Below B1', 'B1', 'B2', 'C1']},
     'C1': {'label': 'Level C1', 'levels': ['C1'], 'levels_options': ['Below B2', 'B2', 'C1', 'Above C1']},
@@ -341,7 +389,7 @@ def footer(c, band, extra=None):
     c.line(M, 46, W - M, 46)
     c.setFont('Helvetica', 7.4)
     c.setFillColor(HexColor('#5A5568'))
-    c.drawString(M, 35, 'Linguaskill scale: B1 140-159  |  B2 160-179  |  C1 180+')
+    c.drawString(M, 35, BANDS[band].get('scale', 'Linguaskill scale: B1 140-159  |  B2 160-179  |  C1 180+'))
     c.drawString(M, 25, 'Achieved = shown consistently  |  Partly = shown sometimes  |  Not yet = not shown')
     c.drawString(M, 15, 'Formative use: practice and feedback. It is not an official result from Cambridge English.')
 
@@ -388,6 +436,10 @@ if __name__ == '__main__':
         print(make(sys.argv[2], out=sys.argv[4], only=sys.argv[3]))
     else:
         for b in BANDS:
+            if b in ('A1', 'A2'):                      # lower levels: separate Writing and Speaking files only
+                for skill in ('Writing', 'Speaking'):
+                    print(make_single(b, skill))
+                continue
             print(make(b))
             for skill in ('Speaking', 'Reading', 'Listening'):
                 print(make_single(b, skill))
