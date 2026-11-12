@@ -27,6 +27,7 @@ intermediate_two_week_eight/  SMART ONLINE · Intermediate 2, week 8 (Moving abr
 basic_two_week_six_point_one/  SMART ONLINE · Basic 2, week 6.1 (My computer crashed: purpose, compound nouns, imperatives)
 basic_two_week_six_point_two/  SMART ONLINE · Basic 2, week 6.2 (My computer crashed: first conditional, troubleshooting, design a gadget)
 intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t make the same mistakes: time clauses, third conditional, purpose, reasons)
+intermediate_one_week_seven/   SMART ONLINE · Intermediate 1, week 7 (Express your point of view: past modals, anger idioms, tag questions, for and against)
 advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we work in: phrasal verbs at work, job interview)
 ```
 
