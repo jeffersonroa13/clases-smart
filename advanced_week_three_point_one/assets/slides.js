@@ -19,85 +19,86 @@ const CLIPS = {
 };
 
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#B56576', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#355070', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#6D597A', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#E56B6F', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#B60025', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#65006E', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#88004C', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#FF4643', icon: 'chats-teardrop' }
 };
 
-// Palette (placeholder, same as Advanced 1.1, 1.2 and week 2): Dusk Blue #355070 · Dusty Lavender #6D597A · Rosewood #B56576 · Light Coral #E56B6F · Light Bronze #EAAC8B
+// Palette: Red #ff0000 · Coral #ff4643 · Crimson #b60025 · Plum #88004c · Purple #65006e · Violet #64009d
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#F6E6DD',
-  '--surface-2': '#FBF3EE',
-  '--line': '#E9D9D3',
-  '--line-strong': '#D9BFC6',
-  '--muted': '#5A5568',
-  '--ink': '#271F36',
-  '--sun': '#F6DCCB',
-  '--key-bg': '#F3CDB4',
-  '--brand': '#355070',
-  '--brand-dark': '#263B54',
-  '--blob-2': '#EAAC8B',
+  '--dots': '#F7E4EA',
+  '--surface-2': '#FCF3F6',
+  '--line': '#EBD3DB',
+  '--line-strong': '#D9AFC0',
+  '--muted': '#5B4A5E',
+  '--ink': '#2A0F2E',
+  '--sun': '#F9D9DF',
+  '--key-bg': '#F8C9D2',
+  '--brand': '#65006E',
+  '--brand-dark': '#4E0055',
+  '--blob-2': '#FF4643',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
 
 (() => {
   const L = 'body.smart[data-lesson="advanced_week_three_point_one"]';
-  const dark = { warm: '#8E3F52', pres: '#2A4059', prac: '#574766', prod: '#B04C50' };
+  const dark = { warm: '#8A001B', pres: '#4E0055', prac: '#6A003B', prod: '#B60025' };
   const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
 ${L}[data-section="prod"] .btn:not(.ghost):not(.line), ${L}[data-section="prod"] .tool:not(.ghost), ${L}[data-section="prod"] .nav-btn.primary,
 ${L}[data-section="prod"] .kicker-chip, ${L}[data-section="prod"] .notes-body .when, ${L}[data-section="prod"] .prow.top .num,
 ${L}[data-section="prod"] .steps li.done::before, ${L}[data-section="prod"] .mcard.sel .tagnum, ${L}[data-section="prod"] .progress button.current > span,
 ${L}[data-section="prod"] .tile-head .tile-n { color: var(--ink); text-shadow: none; }
-${L} .scoreboard b { color: var(--ink); }
+${L} .scoreboard b { color: #fff; }
+${L}[data-section="prod"] .scoreboard b { color: var(--ink); }
 ${L} .toon { display: block; width: 100%; height: auto; }
 ${L} .toon-wide { max-width: 640px; margin: 4px auto 14px; border-radius: 18px; }
 ${L} .is-masonry { columns: 4 220px; column-gap: 14px; }
 ${L} .is-card { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid var(--line-strong); box-shadow: 0 4px 0 var(--line-strong); }
 ${L} .is-card img { display: block; width: 100%; height: auto; }
 ${L} .is-card .is-body { padding: 8px 12px 10px; display: grid; gap: 6px; }
-${L} .is-card h4 { margin: 0; font-size: 17px; color: #355070; }
+${L} .is-card h4 { margin: 0; font-size: 17px; color: #65006E; }
 ${L} .is-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-${L} .is-loc { display: inline-block; background: #E6DDEC; color: #574766; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 12.5px; }
+${L} .is-loc { display: inline-block; background: #EBD9F0; color: #6A003B; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 12.5px; }
 ${L} .nw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 ${L} .nw-card { display: grid; gap: 8px; padding: 12px; }
-${L} .nw-card .tag { display: inline-block; background: #355070; color: #fff; border-radius: 6px; padding: 2px 10px; font-weight: 800; font-size: 12.5px; letter-spacing: .06em; justify-self: start; }
-${L} .rule-card { border-left: 8px solid #355070; }
-${L} .rule-card.r2 { border-left-color: #6D597A; }
-${L} .rule-card.r3 { border-left-color: #B56576; }
-${L} .rule-card.r4 { border-left-color: #E56B6F; }
-${L} .formula { display: inline-block; background: #355070; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
-${L} .r2 .formula { background: #6D597A; }
-${L} .r3 .formula { background: #B56576; }
-${L} .r4 .formula { background: #E56B6F; color: var(--ink); }
+${L} .nw-card .tag { display: inline-block; background: #65006E; color: #fff; border-radius: 6px; padding: 2px 10px; font-weight: 800; font-size: 12.5px; letter-spacing: .06em; justify-self: start; }
+${L} .rule-card { border-left: 8px solid #65006E; }
+${L} .rule-card.r2 { border-left-color: #88004C; }
+${L} .rule-card.r3 { border-left-color: #B60025; }
+${L} .rule-card.r4 { border-left-color: #FF4643; }
+${L} .formula { display: inline-block; background: #65006E; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
+${L} .r2 .formula { background: #88004C; }
+${L} .r3 .formula { background: #B60025; }
+${L} .r4 .formula { background: #FF4643; color: var(--ink); }
 ${L} .ex { margin: 4px 0; font-size: 16.5px; }
-${L} .ex b { color: #355070; }
+${L} .ex b { color: #65006E; }
 ${L} .pt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 ${L} .cl-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; }
 ${L} .cl-chips span { border-radius: 8px; padding: 5px 12px; font-weight: 800; color: #fff; }
-${L} .cl-chips .a { background: #355070; }
-${L} .cl-chips .b { background: #B56576; }
-${L} .cl-chips .c { background: #6D597A; }
+${L} .cl-chips .a { background: #65006E; }
+${L} .cl-chips .b { background: #B60025; }
+${L} .cl-chips .c { background: #88004C; }
 ${L} .fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 ${L} .fact-card { display: grid; gap: 8px; align-content: start; padding: 12px 14px; }
-${L} .fact-ico { width: 64px; height: 64px; border-radius: 18px; background: #F6DCCB; color: #355070; display: grid; place-items: center; font-size: 34px; }
+${L} .fact-ico { width: 64px; height: 64px; border-radius: 18px; background: #F9D9DF; color: #65006E; display: grid; place-items: center; font-size: 34px; }
 ${L} .fact-card p { margin: 0; font-size: 16px; }
 ${L} .rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 ${L} .rp-card { display: grid; gap: 8px; padding: 12px 14px; }
-${L} .rp-src { display: inline-flex; gap: 6px; align-items: center; background: #D8E2EE; color: #2A4059; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 13px; justify-self: start; }
+${L} .rp-src { display: inline-flex; gap: 6px; align-items: center; background: #EBD9F0; color: #4E0055; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: 13px; justify-self: start; }
 ${L} .pf-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
-${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F6DCCB; border: 4px solid #fff; box-shadow: 0 8px 0 #D9BFC6; aspect-ratio: 4 / 3; display: grid; place-items: center; width: 100%; }
+${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F9D9DF; border: 4px solid #fff; box-shadow: 0 8px 0 #D9AFC0; aspect-ratio: 4 / 3; display: grid; place-items: center; width: 100%; }
 ${L} .pf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B56576; }
-${L} .pf-info { background: #F6DCCB; border-color: #EAAC8B; display: grid; gap: 6px; }
+${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B60025; }
+${L} .pf-info { background: #F9D9DF; border-color: #FF4643; display: grid; gap: 6px; }
 ${L} .pf-info[hidden] { display: none; }
-${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #355070; }
+${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #65006E; }
 ${L} .pf-credit { font-size: 12px; color: var(--muted); margin: 0; }
-${L} .pf-hint { background: #E6DDEC; border-radius: 14px; padding: 10px 14px; font-size: 15.5px; }
+${L} .pf-hint { background: #EBD9F0; border-radius: 14px; padding: 10px 14px; font-size: 15.5px; }
 ${L} .pf-src li { margin: 4px 0; }
-${L} .fb-card { border: 3px dashed #355070; background: #F6DCCB; text-align: center; display: grid; gap: 10px; justify-items: center; }
+${L} .fb-card { border: 3px dashed #65006E; background: #F9D9DF; text-align: center; display: grid; gap: 10px; justify-items: center; }
 @media (max-width: 1000px) { ${L} .nw-grid, ${L} .pt-grid, ${L} .fact-grid, ${L} .rp-grid, ${L} .pf-stage { grid-template-columns: 1fr; } }
 `;
   const st = document.createElement('style');
@@ -124,35 +125,35 @@ const resetBtn = (id, label = 'Reset answers') => `<div class="row"><button clas
 /* ============================================================
    Cartoon illustrations (inline SVG)
    ============================================================ */
-const INKC = '#271F36';
+const INKC = '#2A0F2E';
 const SK = ['#F6D0A8', '#E8B88A', '#CFA582', '#A9764F'];
 const pers = (x, y, o = {}) => {
-  const skin = o.skin || SK[0], shirt = o.shirt || '#355070', hair = o.hair || '#3B2314', f = o.face || 'smile', sc = o.s || 1;
+  const skin = o.skin || SK[0], shirt = o.shirt || '#65006E', hair = o.hair || '#3B2314', f = o.face || 'smile', sc = o.s || 1;
   const mouth = { smile: `<path d="M-8 9 Q0 17 8 9" stroke="${INKC}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`, neutral: `<path d="M-7 11 h14" stroke="${INKC}" stroke-width="2.5" stroke-linecap="round"/>`, wow: `<ellipse cx="0" cy="12" rx="4" ry="5" fill="#7A0020"/>`, talk: `<ellipse cx="0" cy="11" rx="6" ry="4" fill="#7A0020"/>` }[f];
   const extra = o.glasses ? `<circle cx="-8" cy="0" r="7" fill="none" stroke="${INKC}" stroke-width="2"/><circle cx="8" cy="0" r="7" fill="none" stroke="${INKC}" stroke-width="2"/><path d="M-1 0 h2" stroke="${INKC}" stroke-width="2"/>` : '';
   const hairBack = o.long ? `<rect x="-26" y="-10" width="52" height="46" rx="20" fill="${hair}"/>` : '';
   return `<g transform="translate(${x} ${y}) scale(${sc})">${hairBack}<path d="M-26 66 Q-26 30 0 30 Q26 30 26 66Z" fill="${shirt}"/><rect x="-5" y="22" width="10" height="10" fill="${skin}"/><circle r="22" fill="${skin}"/><path d="M-23 -4 Q-22 -26 0 -26 Q22 -26 23 -4 Q10 -16 -23 -4Z" fill="${hair}"/><circle cx="-8" cy="0" r="3" fill="${INKC}"/><circle cx="8" cy="0" r="3" fill="${INKC}"/>${extra}${mouth}</g>`;
 };
-const bub = (x, y, w, h, lines, col = '#fff', ink = INKC) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}" stroke="#355070" stroke-width="2.5"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 22 + i * 18}" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="14" fill="${ink}">${t}</text>`).join('')}</g>`;
+const bub = (x, y, w, h, lines, col = '#fff', ink = INKC) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}" stroke="#65006E" stroke-width="2.5"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 22 + i * 18}" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="14" fill="${ink}">${t}</text>`).join('')}</g>`;
 
-const globeSvg = (cx, cy, r) => `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#D8E2EE" stroke="#355070" stroke-width="3"/>
+const globeSvg = (cx, cy, r) => `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#EBD9F0" stroke="#65006E" stroke-width="3"/>
   <path d="M${cx - r * .55} ${cy - r * .5} q${r * .25} -${r * .25} ${r * .5} -${r * .05} q${r * .2} ${r * .25} ${r * .1} ${r * .5} q-${r * .3} ${r * .2} -${r * .55} ${r * .1}z" fill="#6D9F7A"/>
   <path d="M${cx + r * .1} ${cy + r * .05} q${r * .35} -${r * .15} ${r * .45} ${r * .15} q-${r * .05} ${r * .35} -${r * .3} ${r * .5} q-${r * .25} -${r * .25} -${r * .15} -${r * .65}z" fill="#6D9F7A"/>
-  <ellipse cx="${cx}" cy="${cy}" rx="${r * .45}" ry="${r}" fill="none" stroke="#355070" stroke-width="1.6" opacity=".5"/><path d="M${cx - r} ${cy} h${2 * r}" stroke="#355070" stroke-width="1.6" opacity=".5"/></g>`;
+  <ellipse cx="${cx}" cy="${cy}" rx="${r * .45}" ry="${r}" fill="none" stroke="#65006E" stroke-width="1.6" opacity=".5"/><path d="M${cx - r} ${cy} h${2 * r}" stroke="#65006E" stroke-width="1.6" opacity=".5"/></g>`;
 
-const toonNews = () => `<svg class="toon toon-wide" viewBox="0 0 520 190" role="img" aria-label="Cartoon of a news studio with a globe"><rect width="520" height="190" rx="18" fill="#D8E2EE"/>
-  <rect x="300" y="14" width="200" height="110" rx="10" fill="#271F36"/><rect x="306" y="20" width="188" height="98" rx="6" fill="#355070"/>
+const toonNews = () => `<svg class="toon toon-wide" viewBox="0 0 520 190" role="img" aria-label="Cartoon of a news studio with a globe"><rect width="520" height="190" rx="18" fill="#EBD9F0"/>
+  <rect x="300" y="14" width="200" height="110" rx="10" fill="#2A0F2E"/><rect x="306" y="20" width="188" height="98" rx="6" fill="#65006E"/>
   ${globeSvg(400, 66, 36)}
-  <rect x="306" y="96" width="188" height="22" fill="#E56B6F"/><text x="400" y="112" text-anchor="middle" font-family="Nunito, Arial" font-weight="900" font-size="14" fill="#fff" letter-spacing="2">BREAKING NEWS</text>
-  ${pers(130, 62, { face: 'talk', shirt: '#6D597A', hair: '#271F36', s: 1.1, skin: SK[1] })}
-  <rect x="20" y="132" width="320" height="50" rx="8" fill="#6D597A"/><rect x="20" y="128" width="320" height="10" rx="5" fill="#574766"/>
-  <g transform="translate(205 118)"><rect x="-3" y="0" width="6" height="18" fill="#271F36"/><circle cy="-4" r="8" fill="#271F36"/></g></svg>`;
+  <rect x="306" y="96" width="188" height="22" fill="#FF4643"/><text x="400" y="112" text-anchor="middle" font-family="Nunito, Arial" font-weight="900" font-size="14" fill="#fff" letter-spacing="2">BREAKING NEWS</text>
+  ${pers(130, 62, { face: 'talk', shirt: '#88004C', hair: '#2A0F2E', s: 1.1, skin: SK[1] })}
+  <rect x="20" y="132" width="320" height="50" rx="8" fill="#88004C"/><rect x="20" y="128" width="320" height="10" rx="5" fill="#6A003B"/>
+  <g transform="translate(205 118)"><rect x="-3" y="0" width="6" height="18" fill="#2A0F2E"/><circle cy="-4" r="8" fill="#2A0F2E"/></g></svg>`;
 
-const toonSays = (l, r) => `<svg class="toon toon-wide" viewBox="0 0 520 172" role="img" aria-label="Cartoon of two people reporting news"><rect width="520" height="172" rx="18" fill="#F6DCCB"/>
-  ${pers(100, 94, { face: 'talk', shirt: '#B56576', s: 1.05, hair: '#6B3B1E', glasses: true })}${pers(420, 94, { face: 'wow', shirt: '#6D597A', skin: SK[2], hair: '#271F36', s: 1.05 })}
-  ${bub(14, 8, 250, 14 + l.length * 20, l)}${bub(272, 8, 236, 14 + r.length * 20, r, '#D8E2EE')}</svg>`;
+const toonSays = (l, r) => `<svg class="toon toon-wide" viewBox="0 0 520 172" role="img" aria-label="Cartoon of two people reporting news"><rect width="520" height="172" rx="18" fill="#F9D9DF"/>
+  ${pers(100, 94, { face: 'talk', shirt: '#B60025', s: 1.05, hair: '#6B3B1E', glasses: true })}${pers(420, 94, { face: 'wow', shirt: '#88004C', skin: SK[2], hair: '#2A0F2E', s: 1.05 })}
+  ${bub(14, 8, 250, 14 + l.length * 20, l)}${bub(272, 8, 236, 14 + r.length * 20, r, '#EBD9F0')}</svg>`;
 
-const toonSpeaker = (o, lines) => `<svg class="toon" viewBox="0 0 360 120" role="img" aria-label="Cartoon of a person speaking"><rect width="360" height="120" rx="14" fill="#F6DCCB"/>
+const toonSpeaker = (o, lines) => `<svg class="toon" viewBox="0 0 360 120" role="img" aria-label="Cartoon of a person speaking"><rect width="360" height="120" rx="14" fill="#F9D9DF"/>
   ${pers(56, 40, { ...o, face: 'talk', s: .85 })}${bub(104, 12, 242, 14 + lines.length * 20, lines)}</svg>`;
 
 /* ============================================================
@@ -172,10 +173,10 @@ const issueMasonry = () => `<div class="is-masonry">${ISSUES.map((c, i) => `<fig
 
 /* Slide 3: what did they say? */
 const SAYS = [
-  { tag: 'NEPAL', o: { shirt: '#355070', glasses: true, skin: SK[0] }, q: ['“The glaciers are melting', 'faster than ever!”'], r: 'Scientists claim that the glaciers are melting faster than ever.' },
-  { tag: 'MOZAMBIQUE', o: { shirt: '#B56576', skin: SK[3], hair: '#271F36' }, q: ['“We will build new wells', 'in every village.”'], r: 'The minister promised to build new wells in every village.' },
-  { tag: 'BRAZIL', o: { shirt: '#6D597A', skin: SK[1], hair: '#B35A1F' }, q: ['“We did not dump any', 'waste in the river.”'], r: 'A company spokesperson denied dumping waste in the river.' },
-  { tag: 'SPAIN', o: { shirt: '#E56B6F', skin: SK[2], hair: '#271F36' }, q: ['“The river might flood', 'your homes tonight!”'], r: 'Officials warned residents that the river might flood their homes that night.' }
+  { tag: 'NEPAL', o: { shirt: '#65006E', glasses: true, skin: SK[0] }, q: ['“The glaciers are melting', 'faster than ever!”'], r: 'Scientists claim that the glaciers are melting faster than ever.' },
+  { tag: 'MOZAMBIQUE', o: { shirt: '#B60025', skin: SK[3], hair: '#2A0F2E' }, q: ['“We will build new wells', 'in every village.”'], r: 'The minister promised to build new wells in every village.' },
+  { tag: 'BRAZIL', o: { shirt: '#88004C', skin: SK[1], hair: '#B35A1F' }, q: ['“We did not dump any', 'waste in the river.”'], r: 'A company spokesperson denied dumping waste in the river.' },
+  { tag: 'SPAIN', o: { shirt: '#FF4643', skin: SK[2], hair: '#2A0F2E' }, q: ['“The river might flood', 'your homes tonight!”'], r: 'Officials warned residents that the river might flood their homes that night.' }
 ];
 
 /* Slide 8: facts to report. a = active model, p = passive model. */

@@ -32,6 +32,8 @@ advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we 
 advanced_week_one_point_two/   SMART ONLINE · Advanced, week 1.2 (Gerund and infinitive, meaning-change verbs, -ing clauses)
 advanced_week_two/             SMART ONLINE · Advanced C1, week 2 (My first impression was: verb patterns, cleft sentences, compound adjectives)
 advanced_week_three_point_one/ SMART ONLINE · Advanced C1, week 3.1 (Global issues: active and passive reporting clauses, debating news stories)
+advanced_week_three_point_two/ SMART ONLINE · Advanced C1, week 3.2 (Global issues: sentence adverbs, pop culture trends)
+advanced_week_four/            SMART ONLINE · Advanced C1, week 4 (Arts and entertainment: double comparatives, will and would for habits and general truths, both, either and neither)
 ```
 
 To open a class, double-click its `index.html`. When sharing a class, copy (or zip) the class folder **and** `shared/`, keeping them side by side.

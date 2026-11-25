@@ -4,111 +4,112 @@
 const CLIPS = {};
 
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#B56576', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#355070', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#6D597A', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#E56B6F', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#B60025', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#65006E', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#88004C', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#FF4643', icon: 'chats-teardrop' }
 };
 
-// Palette (same as Advanced 1.1 and 1.2): Dusk Blue #355070 · Dusty Lavender #6D597A · Rosewood #B56576 · Light Coral #E56B6F · Light Bronze #EAAC8B
+// Palette: Red #ff0000 · Coral #ff4643 · Crimson #b60025 · Plum #88004c · Purple #65006e · Violet #64009d
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#F6E6DD',
-  '--surface-2': '#FBF3EE',
-  '--line': '#E9D9D3',
-  '--line-strong': '#D9BFC6',
-  '--muted': '#5A5568',
-  '--ink': '#271F36',
-  '--sun': '#F6DCCB',
-  '--key-bg': '#F3CDB4',
-  '--brand': '#355070',
-  '--brand-dark': '#263B54',
-  '--blob-2': '#EAAC8B',
+  '--dots': '#F7E4EA',
+  '--surface-2': '#FCF3F6',
+  '--line': '#EBD3DB',
+  '--line-strong': '#D9AFC0',
+  '--muted': '#5B4A5E',
+  '--ink': '#2A0F2E',
+  '--sun': '#F9D9DF',
+  '--key-bg': '#F8C9D2',
+  '--brand': '#65006E',
+  '--brand-dark': '#4E0055',
+  '--blob-2': '#FF4643',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
 
 (() => {
   const L = 'body.smart[data-lesson="advanced_week_two"]';
-  const dark = { warm: '#8E3F52', pres: '#2A4059', prac: '#574766', prod: '#B04C50' };
+  const dark = { warm: '#8A001B', pres: '#4E0055', prac: '#6A003B', prod: '#B60025' };
   const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
 ${L}[data-section="prod"] .btn:not(.ghost):not(.line), ${L}[data-section="prod"] .tool:not(.ghost), ${L}[data-section="prod"] .nav-btn.primary,
 ${L}[data-section="prod"] .kicker-chip, ${L}[data-section="prod"] .notes-body .when, ${L}[data-section="prod"] .prow.top .num,
 ${L}[data-section="prod"] .steps li.done::before, ${L}[data-section="prod"] .mcard.sel .tagnum, ${L}[data-section="prod"] .progress button.current > span,
 ${L}[data-section="prod"] .tile-head .tile-n { color: var(--ink); text-shadow: none; }
-${L} .scoreboard b { color: var(--ink); }
+${L} .scoreboard b { color: #fff; }
+${L}[data-section="prod"] .scoreboard b { color: var(--ink); }
 ${L} .cb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 ${L} .cb-card { display: grid; gap: 8px; padding: 12px 14px; transition: border-color .2s, background .2s; }
 ${L} .cb-d { margin: 0; font-size: 15.5px; }
-${L} .cb-word { display: flex; gap: 6px; align-items: center; justify-content: center; font-family: var(--title-font); font-weight: 700; font-size: 22px; color: #355070; background: #F6DCCB; border-radius: 12px; padding: 8px; min-height: 30px; }
+${L} .cb-word { display: flex; gap: 6px; align-items: center; justify-content: center; font-family: var(--title-font); font-weight: 700; font-size: 22px; color: #65006E; background: #F9D9DF; border-radius: 12px; padding: 8px; min-height: 30px; }
 ${L} .cb-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 ${L} .cb-opts > div { display: grid; gap: 6px; }
-${L} .cb-opts button { border: 2px solid #6D597A; background: #E6DDEC; color: var(--ink); border-radius: 10px; padding: 5px 8px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 3px 0 #574766; }
-${L} .cb-opts button.on { background: #355070; color: #fff; border-color: #355070; box-shadow: none; }
-${L} .cb-card.ok { background: #D8E2EE; border-color: #355070; }
-${L} .cb-card.bad { background: #F7D3D4; border-color: #E56B6F; }
+${L} .cb-opts button { border: 2px solid #88004C; background: #EBD9F0; color: var(--ink); border-radius: 10px; padding: 5px 8px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 3px 0 #6A003B; }
+${L} .cb-opts button.on { background: #65006E; color: #fff; border-color: #65006E; box-shadow: none; }
+${L} .cb-card.ok { background: #EBD9F0; border-color: #65006E; }
+${L} .cb-card.bad { background: #F8C9D2; border-color: #FF4643; }
 ${L} .sb-list { display: grid; gap: 12px; }
 ${L} .sb-row { display: grid; grid-template-columns: 38px 1fr 48px; gap: 12px; align-items: center; padding: 12px 14px; transition: border-color .2s, background .2s; }
-${L} .sb-num { width: 34px; height: 34px; border-radius: 10px; background: #E6DDEC; display: grid; place-items: center; font-weight: 800; color: #574766; }
+${L} .sb-num { width: 34px; height: 34px; border-radius: 10px; background: #EBD9F0; display: grid; place-items: center; font-weight: 800; color: #6A003B; }
 ${L} .sb-line { min-height: 36px; border-bottom: 3px solid var(--line-strong); font-size: 19px; font-weight: 700; padding: 4px 2px; margin-bottom: 8px; }
 ${L} .sb-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
-${L} .sb-tile { border: 2px solid var(--line-strong); background: #F6DCCB; color: var(--ink); border-radius: 10px; padding: 6px 14px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 #D9BFC6; }
+${L} .sb-tile { border: 2px solid var(--line-strong); background: #F9D9DF; color: var(--ink); border-radius: 10px; padding: 6px 14px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 #D9AFC0; }
 ${L} .sb-tile:disabled { opacity: .25; cursor: default; box-shadow: none; }
-${L} .sb-row.ok { background: #D8E2EE; border-color: #355070; }
-${L} .sb-row.ok .sb-line { border-bottom-color: #355070; color: #2A4059; }
-${L} .sb-row.bad { background: #F7D3D4; border-color: #E56B6F; }
+${L} .sb-row.ok { background: #EBD9F0; border-color: #65006E; }
+${L} .sb-row.ok .sb-line { border-bottom-color: #65006E; color: #4E0055; }
+${L} .sb-row.bad { background: #F8C9D2; border-color: #FF4643; }
 @media (max-width: 1000px) { ${L} .cb-grid { grid-template-columns: 1fr; } }
 ${L} .toon { display: block; width: 100%; height: auto; }
 ${L} .toon-wide { max-width: 640px; margin: 4px auto 14px; border-radius: 18px; }
 ${L} .fc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 ${L} .fc-card { display: grid; gap: 8px; align-content: start; padding: 12px; }
-${L} .fc-pic { background: #F6DCCB; border-radius: 14px; overflow: hidden; }
+${L} .fc-pic { background: #F9D9DF; border-radius: 14px; overflow: hidden; }
 ${L} .fc-adj { display: flex; flex-wrap: wrap; gap: 6px; }
-${L} .fc-adj span { background: #E6DDEC; color: #574766; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
-${L} .fc-def { margin: 0; padding: 8px 12px 8px 26px; background: #E6DDEC; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
-${L} .fc-def b { color: #574766; }
+${L} .fc-adj span { background: #EBD9F0; color: #6A003B; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+${L} .fc-def { margin: 0; padding: 8px 12px 8px 26px; background: #EBD9F0; border-radius: 12px; font-size: 13.5px; line-height: 1.45; }
+${L} .fc-def b { color: #6A003B; }
 ${L} .fc-q { font-size: 15.5px; margin: 0; }
 ${L} .of-masonry { columns: 5 190px; column-gap: 14px; }
 ${L} .of-card { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid var(--line-strong); box-shadow: 0 4px 0 var(--line-strong); }
 ${L} .of-card img { display: block; width: 100%; height: auto; }
 ${L} .of-card figcaption { padding: 8px 12px 10px; display: grid; gap: 2px; }
-${L} .of-card figcaption b { font-size: 17px; color: #355070; text-transform: capitalize; }
+${L} .of-card figcaption b { font-size: 17px; color: #65006E; text-transform: capitalize; }
 ${L} .of-card figcaption span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 ${L} .adjchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
-${L} .adjchip { border: 2px solid #B5C6DA; background: #D8E2EE; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+${L} .adjchip { border: 2px solid #C9A0D4; background: #EBD9F0; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; }
 ${L} .adjchip:hover { transform: translateY(-2px); }
-${L} .adjchip.on { background: #355070; color: #fff; border-color: #355070; }
-${L} .adj-def { background: #F6DCCB; border: 2px solid #EAAC8B; border-radius: 14px; padding: 12px 16px; font-size: 17px; min-height: 28px; }
-${L} .rule-card { border-left: 8px solid #355070; }
-${L} .rule-card.r2 { border-left-color: #6D597A; }
-${L} .rule-card.r3 { border-left-color: #B56576; }
-${L} .rule-card.r4 { border-left-color: #E56B6F; }
-${L} .formula { display: inline-block; background: #355070; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
-${L} .r2 .formula { background: #6D597A; }
-${L} .r3 .formula { background: #B56576; }
-${L} .r4 .formula { background: #E56B6F; color: var(--ink); }
+${L} .adjchip.on { background: #65006E; color: #fff; border-color: #65006E; }
+${L} .adj-def { background: #F9D9DF; border: 2px solid #FF4643; border-radius: 14px; padding: 12px 16px; font-size: 17px; min-height: 28px; }
+${L} .rule-card { border-left: 8px solid #65006E; }
+${L} .rule-card.r2 { border-left-color: #88004C; }
+${L} .rule-card.r3 { border-left-color: #B60025; }
+${L} .rule-card.r4 { border-left-color: #FF4643; }
+${L} .formula { display: inline-block; background: #65006E; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
+${L} .r2 .formula { background: #88004C; }
+${L} .r3 .formula { background: #B60025; }
+${L} .r4 .formula { background: #FF4643; color: var(--ink); }
 ${L} .ex { margin: 4px 0; font-size: 16.5px; }
-${L} .ex b { color: #355070; }
+${L} .ex b { color: #65006E; }
 ${L} .cl-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; }
 ${L} .cl-chips span { border-radius: 8px; padding: 5px 12px; font-weight: 800; color: #fff; }
-${L} .cl-chips .a { background: #355070; }
-${L} .cl-chips .b { background: #B56576; }
-${L} .cl-chips .c { background: #6D597A; }
-${L} .cl-chips .d { background: #E56B6F; color: var(--ink); }
+${L} .cl-chips .a { background: #65006E; }
+${L} .cl-chips .b { background: #B60025; }
+${L} .cl-chips .c { background: #88004C; }
+${L} .cl-chips .d { background: #FF4643; color: var(--ink); }
 ${L} .ca-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
 ${L} .pt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 ${L} .twist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 ${L} .tw-card { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; }
 ${L} .tw-card .fc-pic { width: 150px; }
 ${L} .pf-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
-${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F6DCCB; border: 4px solid #fff; box-shadow: 0 8px 0 #D9BFC6; aspect-ratio: 4 / 5; display: grid; place-items: center; max-width: 380px; margin: 0 auto; width: 100%; }
+${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F9D9DF; border: 4px solid #fff; box-shadow: 0 8px 0 #D9AFC0; aspect-ratio: 4 / 5; display: grid; place-items: center; max-width: 380px; margin: 0 auto; width: 100%; }
 ${L} .pf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B56576; }
-${L} .pf-info { background: #F6DCCB; border-color: #EAAC8B; display: grid; gap: 6px; }
-${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #355070; }
+${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B60025; }
+${L} .pf-info { background: #F9D9DF; border-color: #FF4643; display: grid; gap: 6px; }
+${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #65006E; }
 ${L} .pf-credit { font-size: 12px; color: var(--muted); }
 ${L} .pf-info[hidden] { display: none; }
-${L} .pf-hint { background: #E6DDEC; border-radius: 14px; padding: 10px 14px; font-size: 15.5px; }
+${L} .pf-hint { background: #EBD9F0; border-radius: 14px; padding: 10px 14px; font-size: 15.5px; }
 @media (max-width: 1000px) { ${L} .fc-grid, ${L} .ca-grid, ${L} .pt-grid, ${L} .twist-grid, ${L} .pf-stage { grid-template-columns: 1fr; } }
 `;
   const st = document.createElement('style');
@@ -134,34 +135,34 @@ const cueRow = (cue, model) => `<div class="prompt"><span class="cue">${cue}</sp
 /* ============================================================
    Cartoon illustrations (inline SVG, class palette)
    ============================================================ */
-const INKC = '#271F36';
+const INKC = '#2A0F2E';
 const SK = ['#F6D0A8', '#E8B88A', '#CFA582', '#A9764F'];
 
 /* A face with a mood. Moods: smug, trustworthy, intense, innocent, dignified, sympathetic. */
 const cface = (mood, o = {}) => {
-  const skin = o.skin || SK[0], hair = o.hair || '#3B2314', shirt = o.shirt || '#355070', long = !!o.long, bald = !!o.bald;
+  const skin = o.skin || SK[0], hair = o.hair || '#3B2314', shirt = o.shirt || '#65006E', long = !!o.long, bald = !!o.bald;
   const eyeDots = (r = 4, hi = true) => [54, 86].map(x => `<circle cx="${x}" cy="66" r="${r}" fill="${INKC}"/>${hi ? `<circle cx="${x + 1.5}" cy="64.5" r="1.4" fill="#fff"/>` : ''}`).join('');
   const M = {
     smug: `${[54, 86].map(x => `<ellipse cx="${x}" cy="66" rx="8" ry="6" fill="#fff"/><circle cx="${x + 2}" cy="68" r="3.4" fill="${INKC}"/><path d="M${x - 9} 59 h18 v6 h-18z" fill="${skin}"/><path d="M${x - 9} 65 h18" stroke="${INKC}" stroke-width="2.4"/>`).join('')}
       <path d="M44 53 Q54 46 64 52" stroke="${INKC}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M76 56 L96 53" stroke="${INKC}" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M56 88 Q76 98 94 80" stroke="${INKC}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`,
     trustworthy: `${eyeDots(4.2)}<path d="M46 55 Q54 50 62 55 M78 55 Q86 50 94 55" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M50 82 Q70 104 90 82 Z" fill="#fff" stroke="${INKC}" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="80" r="6" fill="#E56B6F" opacity=".35"/><circle cx="98" cy="80" r="6" fill="#E56B6F" opacity=".35"/>`,
+      <path d="M50 82 Q70 104 90 82 Z" fill="#fff" stroke="${INKC}" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="80" r="6" fill="#FF4643" opacity=".35"/><circle cx="98" cy="80" r="6" fill="#FF4643" opacity=".35"/>`,
     intense: `${[54, 86].map(x => `<ellipse cx="${x}" cy="66" rx="8.5" ry="7.5" fill="#fff" stroke="${INKC}" stroke-width="2"/><circle cx="${x}" cy="66" r="3.2" fill="${INKC}"/>`).join('')}
       <path d="M42 50 L64 58 M98 50 L76 58" stroke="${INKC}" stroke-width="5" stroke-linecap="round"/><path d="M56 90 h28" stroke="${INKC}" stroke-width="3.6" stroke-linecap="round"/>`,
     innocent: `${[54, 86].map(x => `<circle cx="${x}" cy="66" r="9.5" fill="#fff" stroke="${INKC}" stroke-width="2.2"/><circle cx="${x}" cy="67" r="5.5" fill="${INKC}"/><circle cx="${x + 2}" cy="64.5" r="2" fill="#fff"/>`).join('')}
       <path d="M44 49 Q54 41 64 49 M76 49 Q86 41 96 49" stroke="${INKC}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M62 88 Q70 95 78 88" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <circle cx="42" cy="82" r="7" fill="#E56B6F" opacity=".4"/><circle cx="98" cy="82" r="7" fill="#E56B6F" opacity=".4"/>`,
+      <circle cx="42" cy="82" r="7" fill="#FF4643" opacity=".4"/><circle cx="98" cy="82" r="7" fill="#FF4643" opacity=".4"/>`,
     dignified: `${[54, 86].map(x => `<ellipse cx="${x}" cy="66" rx="5.5" ry="4" fill="${INKC}"/>`).join('')}
       <path d="M44 55 h20 M76 55 h20" stroke="${INKC}" stroke-width="4" stroke-linecap="round"/>
       <circle cx="54" cy="66" r="12" fill="none" stroke="${INKC}" stroke-width="2.4"/><circle cx="86" cy="66" r="12" fill="none" stroke="${INKC}" stroke-width="2.4"/><path d="M66 66 h8" stroke="${INKC}" stroke-width="2.4"/>
       <path d="M52 86 Q70 80 88 86 Q70 94 52 86Z" fill="${hair}"/><path d="M60 92 Q70 96 80 92" stroke="${INKC}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
     sympathetic: `${eyeDots(4)}<path d="M46 56 L61 50 M94 56 L79 50" stroke="${INKC}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M58 89 Q70 96 82 88" stroke="${INKC}" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="42" cy="82" r="6" fill="#E56B6F" opacity=".3"/><circle cx="98" cy="82" r="6" fill="#E56B6F" opacity=".3"/>`
+      <path d="M58 89 Q70 96 82 88" stroke="${INKC}" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="42" cy="82" r="6" fill="#FF4643" opacity=".3"/><circle cx="98" cy="82" r="6" fill="#FF4643" opacity=".3"/>`
   }[mood];
   const back = long ? `<rect x="26" y="52" width="88" height="70" rx="30" fill="${hair}"/>` : '';
   const front = bald ? '' : long ? `<path d="M30 66 Q26 20 70 20 Q114 20 110 66 Q98 38 70 38 Q42 38 30 66Z" fill="${hair}"/>` : `<path d="M31 60 Q28 20 70 20 Q112 20 109 60 Q96 36 70 38 Q44 36 31 60Z" fill="${hair}"/>`;
-  return `<svg class="toon" viewBox="0 0 140 150" role="img" aria-label="Cartoon face: ${mood}"><rect width="140" height="150" fill="${o.bg || '#F6DCCB'}"/>
+  return `<svg class="toon" viewBox="0 0 140 150" role="img" aria-label="Cartoon face: ${mood}"><rect width="140" height="150" fill="${o.bg || '#F9D9DF'}"/>
     ${back}<path d="M18 150 Q20 112 70 108 Q120 112 122 150Z" fill="${shirt}"/><rect x="60" y="96" width="20" height="16" fill="${skin}"/>
     <circle cx="34" cy="68" r="7" fill="${skin}"/><circle cx="106" cy="68" r="7" fill="${skin}"/><ellipse cx="70" cy="66" rx="36" ry="40" fill="${skin}"/>
     ${front}${M}</svg>`;
@@ -169,30 +170,30 @@ const cface = (mood, o = {}) => {
 
 /* Small person for scenes. */
 const pers = (x, y, o = {}) => {
-  const skin = o.skin || SK[0], shirt = o.shirt || '#355070', hair = o.hair || '#3B2314', f = o.face || 'smile', sc = o.s || 1;
+  const skin = o.skin || SK[0], shirt = o.shirt || '#65006E', hair = o.hair || '#3B2314', f = o.face || 'smile', sc = o.s || 1;
   const mouth = { smile: `<path d="M-8 9 Q0 17 8 9" stroke="${INKC}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`, neutral: `<path d="M-7 11 h14" stroke="${INKC}" stroke-width="2.5" stroke-linecap="round"/>`, wow: `<ellipse cx="0" cy="12" rx="4" ry="5" fill="#7A0020"/>` }[f];
   return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M-26 66 Q-26 30 0 30 Q26 30 26 66Z" fill="${shirt}"/><rect x="-5" y="22" width="10" height="10" fill="${skin}"/><circle r="22" fill="${skin}"/><path d="M-23 -4 Q-22 -26 0 -26 Q22 -26 23 -4 Q10 -16 -23 -4Z" fill="${hair}"/><circle cx="-8" cy="0" r="3" fill="${INKC}"/><circle cx="8" cy="0" r="3" fill="${INKC}"/>${mouth}</g>`;
 };
-const bub = (x, y, w, h, lines, col = '#fff', ink = INKC) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}" stroke="#355070" stroke-width="2.5"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 22 + i * 18}" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="14" fill="${ink}">${t}</text>`).join('')}</g>`;
+const bub = (x, y, w, h, lines, col = '#fff', ink = INKC) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}" stroke="#65006E" stroke-width="2.5"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 22 + i * 18}" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="14" fill="${ink}">${t}</text>`).join('')}</g>`;
 
-const toonMeet = (l, r) => `<svg class="toon toon-wide" viewBox="0 0 520 172" role="img" aria-label="Cartoon of two people meeting for the first time"><rect width="520" height="172" rx="18" fill="#F6DCCB"/>
-  ${pers(110, 92, { face: 'wow', shirt: '#B56576', s: 1.05, hair: '#6B3B1E' })}${pers(410, 92, { face: 'smile', shirt: '#6D597A', skin: SK[2], hair: '#271F36', s: 1.05 })}
+const toonMeet = (l, r) => `<svg class="toon toon-wide" viewBox="0 0 520 172" role="img" aria-label="Cartoon of two people meeting for the first time"><rect width="520" height="172" rx="18" fill="#F9D9DF"/>
+  ${pers(110, 92, { face: 'wow', shirt: '#B60025', s: 1.05, hair: '#6B3B1E' })}${pers(410, 92, { face: 'smile', shirt: '#88004C', skin: SK[2], hair: '#2A0F2E', s: 1.05 })}
   ${bub(14, 8, 246, 14 + l.length * 20, l)}
-  ${bub(268, 8, 240, 14 + r.length * 20, r, '#D8E2EE')}</svg>`;
+  ${bub(268, 8, 240, 14 + r.length * 20, r, '#EBD9F0')}</svg>`;
 
-const toonCompound = () => `<svg class="toon" viewBox="0 0 380 330" role="img" aria-label="Cartoon of a person described with compound adjectives"><rect width="380" height="330" rx="20" fill="#F6DCCB"/>
+const toonCompound = () => `<svg class="toon" viewBox="0 0 380 330" role="img" aria-label="Cartoon of a person described with compound adjectives"><rect width="380" height="330" rx="20" fill="#F9D9DF"/>
   <g transform="translate(190 120)">
-    <path d="M-56 150 Q-56 66 0 62 Q56 66 56 150Z" fill="#3A3350"/><path d="M-14 62 L0 110 L14 62Z" fill="#fff"/><path d="M-4 70 h8 l4 40 -8 8 -8 -8z" fill="#B56576"/>
+    <path d="M-56 150 Q-56 66 0 62 Q56 66 56 150Z" fill="#3A3350"/><path d="M-14 62 L0 110 L14 62Z" fill="#fff"/><path d="M-4 70 h8 l4 40 -8 8 -8 -8z" fill="#B60025"/>
     <rect x="-9" y="40" width="18" height="24" fill="${SK[1]}"/><ellipse cx="0" cy="0" rx="42" ry="46" fill="${SK[1]}"/>
-    <path d="M-43 -6 Q-46 -50 0 -50 Q46 -50 43 -6 Q28 -32 0 -30 Q-28 -32 -43 -6Z" fill="#271F36"/>
+    <path d="M-43 -6 Q-46 -50 0 -50 Q46 -50 43 -6 Q28 -32 0 -30 Q-28 -32 -43 -6Z" fill="#2A0F2E"/>
     <circle cx="-16" cy="2" r="4.5" fill="${INKC}"/><circle cx="16" cy="2" r="4.5" fill="${INKC}"/><path d="M-18 -12 Q-16 -16 -8 -14 M18 -12 Q16 -16 8 -14" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M-14 22 Q0 38 14 22Z" fill="#fff" stroke="${INKC}" stroke-width="3" stroke-linejoin="round"/>
   </g>
   <g font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15" text-anchor="middle">
-    <rect x="12" y="18" width="130" height="30" rx="15" fill="#355070"/><text x="77" y="38" fill="#fff">good-looking</text><path d="M110 48 L152 92" stroke="#355070" stroke-width="3"/>
-    <rect x="236" y="18" width="130" height="30" rx="15" fill="#B56576"/><text x="301" y="38" fill="#fff">kind-hearted</text><path d="M290 48 L226 196" stroke="#B56576" stroke-width="3"/>
-    <rect x="8" y="262" width="136" height="30" rx="15" fill="#6D597A"/><text x="76" y="282" fill="#fff">well-dressed</text><path d="M96 262 L150 214" stroke="#6D597A" stroke-width="3"/>
-    <rect x="236" y="262" width="136" height="30" rx="15" fill="#E56B6F"/><text x="304" y="282" fill="${INKC}">broad-shouldered</text><path d="M290 262 L246 224" stroke="#E56B6F" stroke-width="3"/>
+    <rect x="12" y="18" width="130" height="30" rx="15" fill="#65006E"/><text x="77" y="38" fill="#fff">good-looking</text><path d="M110 48 L152 92" stroke="#65006E" stroke-width="3"/>
+    <rect x="236" y="18" width="130" height="30" rx="15" fill="#B60025"/><text x="301" y="38" fill="#fff">kind-hearted</text><path d="M290 48 L226 196" stroke="#B60025" stroke-width="3"/>
+    <rect x="8" y="262" width="136" height="30" rx="15" fill="#88004C"/><text x="76" y="282" fill="#fff">well-dressed</text><path d="M96 262 L150 214" stroke="#88004C" stroke-width="3"/>
+    <rect x="236" y="262" width="136" height="30" rx="15" fill="#FF4643"/><text x="304" y="282" fill="${INKC}">broad-shouldered</text><path d="M290 262 L246 224" stroke="#FF4643" stroke-width="3"/>
   </g></svg>`;
 
 /* ============================================================
@@ -200,12 +201,12 @@ const toonCompound = () => `<svg class="toon" viewBox="0 0 380 330" role="img" a
    ============================================================ */
 /* Slide 2: faces and first impressions. */
 const FACES = [
-  { m: 'smug', o: { shirt: '#355070' }, who: 'man', adj: ['smug', 'arrogant', 'confident'], model: 'He looks smug: his smirk suggests that he thinks he is better than everybody.' },
-  { m: 'trustworthy', o: { skin: SK[1], hair: '#6B2A12', long: true, shirt: '#B56576' }, who: 'woman', adj: ['trustworthy', 'friendly', 'honest'], model: 'She looks trustworthy: her warm smile makes me feel that I could tell her a secret.' },
-  { m: 'intense', o: { skin: SK[2], hair: '#271F36', shirt: '#6D597A' }, who: 'man', adj: ['intense', 'serious', 'threatening'], model: 'His intense stare makes me nervous: he seems to be looking right through me.' },
-  { m: 'innocent', o: { skin: SK[0], hair: '#E0A040', long: true, shirt: '#E56B6F' }, who: 'woman', adj: ['innocent', 'naive', 'sweet'], model: 'She looks innocent, almost childlike, because of her wide, curious eyes.' },
-  { m: 'dignified', o: { skin: SK[1], hair: '#B8B5C0', shirt: '#2A4059' }, who: 'man', adj: ['dignified', 'intellectual', 'wise'], model: 'He looks dignified and intellectual: the glasses and the calm expression suggest wisdom.' },
-  { m: 'sympathetic', o: { skin: SK[3], hair: '#271F36', shirt: '#EAAC8B' }, who: 'woman', adj: ['sympathetic', 'kind', 'caring'], model: 'She looks sympathetic: her soft expression suggests that she would listen carefully.' }
+  { m: 'smug', o: { shirt: '#65006E' }, who: 'man', adj: ['smug', 'arrogant', 'confident'], model: 'He looks smug: his smirk suggests that he thinks he is better than everybody.' },
+  { m: 'trustworthy', o: { skin: SK[1], hair: '#6B2A12', long: true, shirt: '#B60025' }, who: 'woman', adj: ['trustworthy', 'friendly', 'honest'], model: 'She looks trustworthy: her warm smile makes me feel that I could tell her a secret.' },
+  { m: 'intense', o: { skin: SK[2], hair: '#2A0F2E', shirt: '#88004C' }, who: 'man', adj: ['intense', 'serious', 'threatening'], model: 'His intense stare makes me nervous: he seems to be looking right through me.' },
+  { m: 'innocent', o: { skin: SK[0], hair: '#E0A040', long: true, shirt: '#FF4643' }, who: 'woman', adj: ['innocent', 'naive', 'sweet'], model: 'She looks innocent, almost childlike, because of her wide, curious eyes.' },
+  { m: 'dignified', o: { skin: SK[1], hair: '#B8B5C0', shirt: '#4E0055' }, who: 'man', adj: ['dignified', 'intellectual', 'wise'], model: 'He looks dignified and intellectual: the glasses and the calm expression suggest wisdom.' },
+  { m: 'sympathetic', o: { skin: SK[3], hair: '#2A0F2E', shirt: '#FF4643' }, who: 'woman', adj: ['sympathetic', 'kind', 'caring'], model: 'She looks sympathetic: her soft expression suggests that she would listen carefully.' }
 ];
 const DEF = {
   smug: 'too pleased with yourself', arrogant: 'acting as if you are better than others', confident: 'sure of your own abilities',
@@ -248,10 +249,10 @@ const CA_TYPES = [
 
 /* Slide 9: plot twists. */
 const TWISTS = [
-  { m: 'smug', o: { shirt: '#355070' }, adj: ['arrogant', 'confident', 'intellectual'], who: 'He is a nurse who volunteers at night for free.', model: 'My first impression was that he was arrogant. What I didn’t expect was that he was a kind-hearted volunteer.' },
-  { m: 'intense', o: { skin: SK[1], hair: '#6B2A12', long: true, shirt: '#6D597A' }, adj: ['dangerous', 'serious', 'passionate'], who: 'She is a kindergarten teacher.', model: 'The reason why I felt nervous was her intense stare. The thing that surprised me was her job: she teaches four-year-olds!' },
-  { m: 'dignified', o: { skin: SK[2], hair: '#B8B5C0', shirt: '#2A4059' }, adj: ['wise', 'strict', 'boring'], who: 'He is a stand-up comedian.', model: 'He looked dignified and strict. What I discovered was that he makes thousands of people laugh every night.' },
-  { m: 'innocent', o: { skin: SK[3], hair: '#271F36', shirt: '#E56B6F' }, adj: ['naive', 'sweet', 'harmless'], who: 'He is a boxing world champion.', model: 'I expected him to be shy and harmless. The person who beat everybody in the ring was this sweet-looking man!' }
+  { m: 'smug', o: { shirt: '#65006E' }, adj: ['arrogant', 'confident', 'intellectual'], who: 'He is a nurse who volunteers at night for free.', model: 'My first impression was that he was arrogant. What I didn’t expect was that he was a kind-hearted volunteer.' },
+  { m: 'intense', o: { skin: SK[1], hair: '#6B2A12', long: true, shirt: '#88004C' }, adj: ['dangerous', 'serious', 'passionate'], who: 'She is a kindergarten teacher.', model: 'The reason why I felt nervous was her intense stare. The thing that surprised me was her job: she teaches four-year-olds!' },
+  { m: 'dignified', o: { skin: SK[2], hair: '#B8B5C0', shirt: '#4E0055' }, adj: ['wise', 'strict', 'boring'], who: 'He is a stand-up comedian.', model: 'He looked dignified and strict. What I discovered was that he makes thousands of people laugh every night.' },
+  { m: 'innocent', o: { skin: SK[3], hair: '#2A0F2E', shirt: '#FF4643' }, adj: ['naive', 'sweet', 'harmless'], who: 'He is a boxing world champion.', model: 'I expected him to be shy and harmless. The person who beat everybody in the ring was this sweet-looking man!' }
 ];
 const twistCards = () => `<div class="twist-grid">${TWISTS.map((t, i) => `
   <div class="card tw-card" style="--k:${i}">

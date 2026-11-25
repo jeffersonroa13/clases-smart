@@ -4,110 +4,111 @@
 const CLIPS = {};
 
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#B56576', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#355070', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#6D597A', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#E56B6F', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#B60025', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#65006E', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#88004C', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#FF4643', icon: 'chats-teardrop' }
 };
 
-// Palette (same as Advanced 1.1, 1.2, week 2 and week 3.1): Dusk Blue #355070 · Dusty Lavender #6D597A · Rosewood #B56576 · Light Coral #E56B6F · Light Bronze #EAAC8B
+// Palette: Red #ff0000 · Coral #ff4643 · Crimson #b60025 · Plum #88004c · Purple #65006e · Violet #64009d
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#F6E6DD',
-  '--surface-2': '#FBF3EE',
-  '--line': '#E9D9D3',
-  '--line-strong': '#D9BFC6',
-  '--muted': '#5A5568',
-  '--ink': '#271F36',
-  '--sun': '#F6DCCB',
-  '--key-bg': '#F3CDB4',
-  '--brand': '#355070',
-  '--brand-dark': '#263B54',
-  '--blob-2': '#EAAC8B',
+  '--dots': '#F7E4EA',
+  '--surface-2': '#FCF3F6',
+  '--line': '#EBD3DB',
+  '--line-strong': '#D9AFC0',
+  '--muted': '#5B4A5E',
+  '--ink': '#2A0F2E',
+  '--sun': '#F9D9DF',
+  '--key-bg': '#F8C9D2',
+  '--brand': '#65006E',
+  '--brand-dark': '#4E0055',
+  '--blob-2': '#FF4643',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
 
 (() => {
   const L = 'body.smart[data-lesson="advanced_week_three_point_two"]';
-  const dark = { warm: '#8E3F52', pres: '#2A4059', prac: '#574766', prod: '#B04C50' };
+  const dark = { warm: '#8A001B', pres: '#4E0055', prac: '#6A003B', prod: '#B60025' };
   const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
 ${L}[data-section="prod"] .btn:not(.ghost):not(.line), ${L}[data-section="prod"] .tool:not(.ghost), ${L}[data-section="prod"] .nav-btn.primary,
 ${L}[data-section="prod"] .kicker-chip, ${L}[data-section="prod"] .notes-body .when, ${L}[data-section="prod"] .prow.top .num,
 ${L}[data-section="prod"] .steps li.done::before, ${L}[data-section="prod"] .mcard.sel .tagnum, ${L}[data-section="prod"] .progress button.current > span,
 ${L}[data-section="prod"] .tile-head .tile-n { color: var(--ink); text-shadow: none; }
-${L} .scoreboard b { color: var(--ink); }
-${L} .mcard.sel { border-color: #355070; background: #D8E2EE; box-shadow: 0 4px 0 #355070; }
-${L} .mcard.sel .tagnum { background: #355070; border-color: #355070; color: #fff; }
-${L} .mcard.miss { border-color: #E56B6F; background: #F7D3D4; }
+${L} .scoreboard b { color: #fff; }
+${L}[data-section="prod"] .scoreboard b { color: var(--ink); }
+${L} .mcard.sel { border-color: #65006E; background: #EBD9F0; box-shadow: 0 4px 0 #65006E; }
+${L} .mcard.sel .tagnum { background: #65006E; border-color: #65006E; color: #fff; }
+${L} .mcard.miss { border-color: #FF4643; background: #F8C9D2; }
 ${L} .mcard.matched { background: color-mix(in srgb, var(--pair) 14%, #fff); }
 ${L} .mcard.matched[data-k="4"] .tagnum { color: var(--ink); }
-${L} .mcard.matched[data-k="0"] { --pair: #355070; }
-${L} .mcard.matched[data-k="1"] { --pair: #6D597A; }
-${L} .mcard.matched[data-k="2"] { --pair: #B56576; }
-${L} .mcard.matched[data-k="3"] { --pair: #E56B6F; }
-${L} .mcard.matched[data-k="4"] { --pair: #EAAC8B; }
-${L} .mcard.matched[data-k="5"] { --pair: #2A4059; }
-${L} .mcard.matched[data-k="6"] { --pair: #574766; }
-${L} .mcard.matched[data-k="7"] { --pair: #8E3F52; }
+${L} .mcard.matched[data-k="0"] { --pair: #65006E; }
+${L} .mcard.matched[data-k="1"] { --pair: #88004C; }
+${L} .mcard.matched[data-k="2"] { --pair: #B60025; }
+${L} .mcard.matched[data-k="3"] { --pair: #FF4643; }
+${L} .mcard.matched[data-k="4"] { --pair: #FF4643; }
+${L} .mcard.matched[data-k="5"] { --pair: #4E0055; }
+${L} .mcard.matched[data-k="6"] { --pair: #6A003B; }
+${L} .mcard.matched[data-k="7"] { --pair: #8A001B; }
 ${L} .toon { display: block; width: 100%; height: auto; }
 ${L} .toon-wide { max-width: 640px; margin: 4px auto 14px; border-radius: 18px; }
 ${L} .tr-masonry { columns: 4 220px; column-gap: 14px; }
 ${L} .tr-card { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid var(--line-strong); box-shadow: 0 4px 0 var(--line-strong); }
-${L} .tr-card .tr-pic { display: block; width: 100%; height: auto; background: #F6DCCB; }
+${L} .tr-card .tr-pic { display: block; width: 100%; height: auto; background: #F9D9DF; }
 ${L} .tr-card .tr-body { padding: 8px 12px 10px; display: grid; gap: 4px; }
-${L} .tr-card h4 { margin: 0; font-size: 17px; color: #355070; display: flex; align-items: center; gap: 8px; }
+${L} .tr-card h4 { margin: 0; font-size: 17px; color: #65006E; display: flex; align-items: center; gap: 8px; }
 ${L} .tr-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
 ${L} .trend { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 800; }
-${L} .trend.up { background: #D8E2EE; color: #2A4059; }
-${L} .trend.down { background: #F7D3D4; color: #9A3A3E; }
+${L} .trend.up { background: #EBD9F0; color: #4E0055; }
+${L} .trend.down { background: #F8C9D2; color: #8A001B; }
 ${L} .ad-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-${L} .ad-chip { border: 2px solid #6D597A; background: #E6DDEC; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #574766; }
-${L} .ad-chip.sel { background: #355070; color: #fff; border-color: #355070; transform: translateY(-2px); }
+${L} .ad-chip { border: 2px solid #88004C; background: #EBD9F0; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #6A003B; }
+${L} .ad-chip.sel { background: #65006E; color: #fff; border-color: #65006E; transform: translateY(-2px); }
 ${L} .ad-chip:disabled { opacity: .35; cursor: default; box-shadow: none; }
 ${L} .ad-zones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-${L} .ad-zone { border: 3px dashed #B56576; border-radius: 16px; background: #fff; padding: 10px; min-height: 120px; display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; cursor: pointer; }
-${L} .ad-zone b { color: #355070; font-size: 16px; }
+${L} .ad-zone { border: 3px dashed #B60025; border-radius: 16px; background: #fff; padding: 10px; min-height: 120px; display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; cursor: pointer; }
+${L} .ad-zone b { color: #65006E; font-size: 16px; }
 ${L} .ad-zone small { color: var(--muted); font-size: 12.5px; }
 ${L} .ad-zone .got { display: flex; flex-wrap: wrap; gap: 6px; }
-${L} .ad-zone .got span { background: #355070; color: #fff; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
-${L} .ad-zone.shake { animation: adshake .3s; border-color: #E56B6F; background: #F7D3D4; }
+${L} .ad-zone .got span { background: #65006E; color: #fff; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+${L} .ad-zone.shake { animation: adshake .3s; border-color: #FF4643; background: #F8C9D2; }
 @keyframes adshake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-${L} .rule-card { border-left: 8px solid #355070; }
-${L} .rule-card.r2 { border-left-color: #6D597A; }
-${L} .rule-card.r3 { border-left-color: #B56576; }
-${L} .rule-card.r4 { border-left-color: #E56B6F; }
-${L} .formula { display: inline-block; background: #355070; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
-${L} .r2 .formula { background: #6D597A; }
-${L} .r3 .formula { background: #B56576; }
-${L} .r4 .formula { background: #E56B6F; color: var(--ink); }
+${L} .rule-card { border-left: 8px solid #65006E; }
+${L} .rule-card.r2 { border-left-color: #88004C; }
+${L} .rule-card.r3 { border-left-color: #B60025; }
+${L} .rule-card.r4 { border-left-color: #FF4643; }
+${L} .formula { display: inline-block; background: #65006E; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
+${L} .r2 .formula { background: #88004C; }
+${L} .r3 .formula { background: #B60025; }
+${L} .r4 .formula { background: #FF4643; color: var(--ink); }
 ${L} .ex { margin: 4px 0; font-size: 16.5px; }
-${L} .ex b { color: #355070; }
-${L} b.sn { display: inline-block; min-width: 28px; color: #fff; background: #355070; border-radius: 6px; padding: 0 6px; margin-right: 6px; font-size: 13px; text-align: center; }
+${L} .ex b { color: #65006E; }
+${L} b.sn { display: inline-block; min-width: 28px; color: #fff; background: #65006E; border-radius: 6px; padding: 0 6px; margin-right: 6px; font-size: 13px; text-align: center; }
 ${L} .pt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 ${L} .cl-lad { display: grid; gap: 8px; margin: 8px 0; }
 ${L} .cl-rung { border-radius: 12px; padding: 8px 14px; color: #fff; font-weight: 800; display: flex; justify-content: space-between; gap: 10px; }
-${L} .cl-rung.l1 { background: #355070; width: 100%; }
-${L} .cl-rung.l2 { background: #6D597A; width: 82%; }
-${L} .cl-rung.l3 { background: #B56576; width: 64%; }
-${L} .cl-rung.l4 { background: #E56B6F; width: 46%; color: var(--ink); }
+${L} .cl-rung.l1 { background: #65006E; width: 100%; }
+${L} .cl-rung.l2 { background: #88004C; width: 82%; }
+${L} .cl-rung.l3 { background: #B60025; width: 64%; }
+${L} .cl-rung.l4 { background: #FF4643; width: 46%; color: var(--ink); }
 ${L} .rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 ${L} .rp-card { display: grid; gap: 8px; padding: 12px 14px; }
 ${L} .rp-cat { display: inline-block; border-radius: 6px; padding: 2px 10px; font-weight: 800; font-size: 13px; color: #fff; justify-self: start; }
-${L} .rp-cat.a { background: #355070; }
-${L} .rp-cat.b { background: #6D597A; }
-${L} .rp-cat.c { background: #B56576; }
-${L} .rp-cat.d { background: #E56B6F; color: var(--ink); }
+${L} .rp-cat.a { background: #65006E; }
+${L} .rp-cat.b { background: #88004C; }
+${L} .rp-cat.c { background: #B60025; }
+${L} .rp-cat.d { background: #FF4643; color: var(--ink); }
 ${L} .pf-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
-${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F6DCCB; border: 4px solid #fff; box-shadow: 0 8px 0 #D9BFC6; aspect-ratio: 4 / 3; display: grid; place-items: center; width: 100%; }
+${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F9D9DF; border: 4px solid #fff; box-shadow: 0 8px 0 #D9AFC0; aspect-ratio: 4 / 3; display: grid; place-items: center; width: 100%; }
 ${L} .pf-photo img, ${L} .pf-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B56576; }
-${L} .pf-info { background: #F6DCCB; border-color: #EAAC8B; display: grid; gap: 6px; }
+${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B60025; }
+${L} .pf-info { background: #F9D9DF; border-color: #FF4643; display: grid; gap: 6px; }
 ${L} .pf-info[hidden] { display: none; }
-${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #355070; }
+${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #65006E; }
 ${L} .pf-credit { font-size: 12px; color: var(--muted); margin: 0; }
 ${L} .pf-src li { margin: 4px 0; }
-${L} .fb-card { border: 3px dashed #355070; background: #F6DCCB; text-align: center; display: grid; gap: 10px; justify-items: center; }
+${L} .fb-card { border: 3px dashed #65006E; background: #F9D9DF; text-align: center; display: grid; gap: 10px; justify-items: center; }
 @media (max-width: 1000px) { ${L} .pt-grid, ${L} .rp-grid, ${L} .pf-stage, ${L} .ad-zones { grid-template-columns: 1fr; } }
 `;
   const st = document.createElement('style');
@@ -133,36 +134,36 @@ const resetBtn = (id, label = 'Reset answers') => `<div class="row"><button clas
 /* ============================================================
    Cartoon illustrations (inline SVG, class palette)
    ============================================================ */
-const INKC = '#271F36';
+const INKC = '#2A0F2E';
 const SK = ['#F6D0A8', '#E8B88A', '#CFA582', '#A9764F'];
 const pers = (x, y, o = {}) => {
-  const skin = o.skin || SK[0], shirt = o.shirt || '#355070', hair = o.hair || '#3B2314', f = o.face || 'smile', sc = o.s || 1;
+  const skin = o.skin || SK[0], shirt = o.shirt || '#65006E', hair = o.hair || '#3B2314', f = o.face || 'smile', sc = o.s || 1;
   const mouth = { smile: `<path d="M-8 9 Q0 17 8 9" stroke="${INKC}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`, neutral: `<path d="M-7 11 h14" stroke="${INKC}" stroke-width="2.5" stroke-linecap="round"/>`, wow: `<ellipse cx="0" cy="12" rx="4" ry="5" fill="#7A0020"/>`, talk: `<ellipse cx="0" cy="11" rx="6" ry="4" fill="#7A0020"/>` }[f];
-  const phones = o.phones ? `<path d="M-24 -2 Q-24 -30 0 -30 Q24 -30 24 -2" stroke="${INKC}" stroke-width="4" fill="none"/><rect x="-30" y="-6" width="9" height="16" rx="4" fill="#E56B6F"/><rect x="21" y="-6" width="9" height="16" rx="4" fill="#E56B6F"/>` : '';
+  const phones = o.phones ? `<path d="M-24 -2 Q-24 -30 0 -30 Q24 -30 24 -2" stroke="${INKC}" stroke-width="4" fill="none"/><rect x="-30" y="-6" width="9" height="16" rx="4" fill="#FF4643"/><rect x="21" y="-6" width="9" height="16" rx="4" fill="#FF4643"/>` : '';
   return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M-26 66 Q-26 30 0 30 Q26 30 26 66Z" fill="${shirt}"/><rect x="-5" y="22" width="10" height="10" fill="${skin}"/><circle r="22" fill="${skin}"/><path d="M-23 -4 Q-22 -26 0 -26 Q22 -26 23 -4 Q10 -16 -23 -4Z" fill="${hair}"/><circle cx="-8" cy="0" r="3" fill="${INKC}"/><circle cx="8" cy="0" r="3" fill="${INKC}"/>${mouth}${phones}</g>`;
 };
-const bub = (x, y, w, h, lines, col = '#fff', ink = INKC) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}" stroke="#355070" stroke-width="2.5"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 22 + i * 18}" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="14" fill="${ink}">${t}</text>`).join('')}</g>`;
+const bub = (x, y, w, h, lines, col = '#fff', ink = INKC) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${col}" stroke="#65006E" stroke-width="2.5"/>${lines.map((t, i) => `<text x="${x + w / 2}" y="${y + 22 + i * 18}" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="14" fill="${ink}">${t}</text>`).join('')}</g>`;
 
-const toonSays = (l, r) => `<svg class="toon toon-wide" viewBox="0 0 520 172" role="img" aria-label="Cartoon of two people giving opinions"><rect width="520" height="172" rx="18" fill="#F6DCCB"/>
-  ${pers(100, 94, { face: 'talk', shirt: '#B56576', s: 1.05, hair: '#6B3B1E' })}${pers(420, 94, { face: 'wow', shirt: '#6D597A', skin: SK[2], hair: '#271F36', s: 1.05, phones: true })}
-  ${bub(14, 8, 250, 14 + l.length * 20, l)}${bub(272, 8, 236, 14 + r.length * 20, r, '#D8E2EE')}</svg>`;
+const toonSays = (l, r) => `<svg class="toon toon-wide" viewBox="0 0 520 172" role="img" aria-label="Cartoon of two people giving opinions"><rect width="520" height="172" rx="18" fill="#F9D9DF"/>
+  ${pers(100, 94, { face: 'talk', shirt: '#B60025', s: 1.05, hair: '#6B3B1E' })}${pers(420, 94, { face: 'wow', shirt: '#88004C', skin: SK[2], hair: '#2A0F2E', s: 1.05, phones: true })}
+  ${bub(14, 8, 250, 14 + l.length * 20, l)}${bub(272, 8, 236, 14 + r.length * 20, r, '#EBD9F0')}</svg>`;
 
 /* Three cartoon "photos" for trend cards. viewBox 300 x 200. */
-const cartGlobe = () => `<svg class="tr-pic" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a globe with music notes"><rect width="300" height="200" fill="#F6DCCB"/>
-  <circle cx="150" cy="104" r="62" fill="#D8E2EE" stroke="#355070" stroke-width="4"/><path d="M100 80 q18 -20 40 -6 q16 16 0 36 q-30 12 -40 -30z M160 100 q30 -14 42 14 q-6 30 -32 32 q-20 -26 -10 -46z" fill="#6D9F7A"/>
-  <ellipse cx="150" cy="104" rx="28" ry="62" fill="none" stroke="#355070" stroke-width="2" opacity=".5"/>
-  <g fill="#B56576" font-family="Nunito, Arial" font-weight="900"><text x="38" y="62" font-size="34">♪</text><text x="236" y="52" font-size="40">♫</text><text x="224" y="170" font-size="30">♪</text></g>
-  <path d="M96 40 Q150 -4 204 40" stroke="#271F36" stroke-width="7" fill="none"/><rect x="86" y="34" width="16" height="30" rx="7" fill="#E56B6F"/><rect x="198" y="34" width="16" height="30" rx="7" fill="#E56B6F"/></svg>`;
-const cartTV = () => `<svg class="tr-pic" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a TV with subtitles"><rect width="300" height="200" fill="#F6DCCB"/>
-  <rect x="40" y="26" width="220" height="128" rx="14" fill="#271F36"/><rect x="50" y="36" width="200" height="108" rx="8" fill="#355070"/>
-  <circle cx="110" cy="84" r="20" fill="#E8B88A"/><path d="M80 130 Q110 96 140 130Z" fill="#B56576"/><circle cx="196" cy="86" r="20" fill="#CFA582"/><path d="M166 130 Q196 98 226 130Z" fill="#6D597A"/>
-  <rect x="70" y="120" width="160" height="18" rx="4" fill="#271F36" opacity=".85"/><text x="150" y="133" text-anchor="middle" font-family="Nunito, Arial" font-weight="800" font-size="12" fill="#fff">“Do you understand?”</text>
-  <rect x="120" y="156" width="60" height="10" rx="4" fill="#6D597A"/><rect x="100" y="166" width="100" height="8" rx="4" fill="#574766"/></svg>`;
-const cartHero = () => `<svg class="tr-pic" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a movie clapperboard and popcorn"><rect width="300" height="200" fill="#F6DCCB"/>
-  <rect x="50" y="76" width="130" height="90" rx="6" fill="#271F36"/><path d="M50 58 L180 38 L186 62 L56 82Z" fill="#fff" stroke="#271F36" stroke-width="3"/><path d="M70 55 l22 -3 -6 22 -22 3z M112 49 l22 -3 -6 22 -22 3z M154 43 l22 -3 -6 22 -22 3z" fill="#271F36"/>
+const cartGlobe = () => `<svg class="tr-pic" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a globe with music notes"><rect width="300" height="200" fill="#F9D9DF"/>
+  <circle cx="150" cy="104" r="62" fill="#EBD9F0" stroke="#65006E" stroke-width="4"/><path d="M100 80 q18 -20 40 -6 q16 16 0 36 q-30 12 -40 -30z M160 100 q30 -14 42 14 q-6 30 -32 32 q-20 -26 -10 -46z" fill="#6D9F7A"/>
+  <ellipse cx="150" cy="104" rx="28" ry="62" fill="none" stroke="#65006E" stroke-width="2" opacity=".5"/>
+  <g fill="#B60025" font-family="Nunito, Arial" font-weight="900"><text x="38" y="62" font-size="34">♪</text><text x="236" y="52" font-size="40">♫</text><text x="224" y="170" font-size="30">♪</text></g>
+  <path d="M96 40 Q150 -4 204 40" stroke="#2A0F2E" stroke-width="7" fill="none"/><rect x="86" y="34" width="16" height="30" rx="7" fill="#FF4643"/><rect x="198" y="34" width="16" height="30" rx="7" fill="#FF4643"/></svg>`;
+const cartTV = () => `<svg class="tr-pic" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a TV with subtitles"><rect width="300" height="200" fill="#F9D9DF"/>
+  <rect x="40" y="26" width="220" height="128" rx="14" fill="#2A0F2E"/><rect x="50" y="36" width="200" height="108" rx="8" fill="#65006E"/>
+  <circle cx="110" cy="84" r="20" fill="#E8B88A"/><path d="M80 130 Q110 96 140 130Z" fill="#B60025"/><circle cx="196" cy="86" r="20" fill="#CFA582"/><path d="M166 130 Q196 98 226 130Z" fill="#88004C"/>
+  <rect x="70" y="120" width="160" height="18" rx="4" fill="#2A0F2E" opacity=".85"/><text x="150" y="133" text-anchor="middle" font-family="Nunito, Arial" font-weight="800" font-size="12" fill="#fff">“Do you understand?”</text>
+  <rect x="120" y="156" width="60" height="10" rx="4" fill="#88004C"/><rect x="100" y="166" width="100" height="8" rx="4" fill="#6A003B"/></svg>`;
+const cartHero = () => `<svg class="tr-pic" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a movie clapperboard and popcorn"><rect width="300" height="200" fill="#F9D9DF"/>
+  <rect x="50" y="76" width="130" height="90" rx="6" fill="#2A0F2E"/><path d="M50 58 L180 38 L186 62 L56 82Z" fill="#fff" stroke="#2A0F2E" stroke-width="3"/><path d="M70 55 l22 -3 -6 22 -22 3z M112 49 l22 -3 -6 22 -22 3z M154 43 l22 -3 -6 22 -22 3z" fill="#2A0F2E"/>
   <text x="115" y="130" text-anchor="middle" font-family="Fredoka, Arial" font-weight="700" font-size="22" fill="#fff">SEQUEL 7</text>
-  <path d="M206 84 h56 l-8 84 h-40z" fill="#E56B6F" stroke="#B04C50" stroke-width="3"/><path d="M214 84 l6 84 M230 84 v84 M246 84 l-6 84" stroke="#fff" stroke-width="5" opacity=".8"/>
-  <g fill="#FFF3D0" stroke="#EAAC8B" stroke-width="2"><circle cx="216" cy="76" r="11"/><circle cx="236" cy="70" r="12"/><circle cx="254" cy="78" r="10"/><circle cx="226" cy="62" r="9"/></g></svg>`;
+  <path d="M206 84 h56 l-8 84 h-40z" fill="#FF4643" stroke="#B60025" stroke-width="3"/><path d="M214 84 l6 84 M230 84 v84 M246 84 l-6 84" stroke="#fff" stroke-width="5" opacity=".8"/>
+  <g fill="#FFF3D0" stroke="#FF4643" stroke-width="2"><circle cx="216" cy="76" r="11"/><circle cx="236" cy="70" r="12"/><circle cx="254" cy="78" r="10"/><circle cx="226" cy="62" r="9"/></g></svg>`;
 
 /* ============================================================
    Content data

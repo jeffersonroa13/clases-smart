@@ -26,26 +26,26 @@ const CLIPS = {
    start / dur in minutes from lesson start
    ============================================================ */
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#B56576', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#355070', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#6D597A', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#E56B6F', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#B60025', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#65006E', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#88004C', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#FF4643', icon: 'chats-teardrop' }
 };
 
-// Palette: Dusk Blue #355070 · Dusty Lavender #6D597A · Rosewood #B56576 · Light Coral #E56B6F · Light Bronze #EAAC8B
+// Palette: Red #ff0000 · Coral #ff4643 · Crimson #b60025 · Plum #88004c · Purple #65006e · Violet #64009d
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#F6E6DD',
-  '--surface-2': '#FBF3EE',
-  '--line': '#E9D9D3',
-  '--line-strong': '#D9BFC6',
-  '--muted': '#5A5568',
-  '--ink': '#271F36',
-  '--sun': '#F6DCCB',
-  '--key-bg': '#F3CDB4',
-  '--brand': '#355070',
-  '--brand-dark': '#263B54',
-  '--blob-2': '#EAAC8B',
+  '--dots': '#F7E4EA',
+  '--surface-2': '#FCF3F6',
+  '--line': '#EBD3DB',
+  '--line-strong': '#D9AFC0',
+  '--muted': '#5B4A5E',
+  '--ink': '#2A0F2E',
+  '--sun': '#F9D9DF',
+  '--key-bg': '#F8C9D2',
+  '--brand': '#65006E',
+  '--brand-dark': '#4E0055',
+  '--blob-2': '#FF4643',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
@@ -54,33 +54,34 @@ const THEME = {
 // Darker shades of each section colour are used for outlines and text on white.
 (() => {
   const L = 'body.smart[data-lesson="advanced_week_one_point_one"]';
-  const dark = { warm: '#8E3F52', pres: '#2A4059', prac: '#574766', prod: '#B04C50' };
+  const dark = { warm: '#8A001B', pres: '#4E0055', prac: '#6A003B', prod: '#B60025' };
   const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
 ${L}[data-section="prod"] .btn:not(.ghost):not(.line), ${L}[data-section="prod"] .tool:not(.ghost), ${L}[data-section="prod"] .nav-btn.primary,
 ${L}[data-section="prod"] .kicker-chip, ${L}[data-section="prod"] .notes-body .when, ${L}[data-section="prod"] .prow.top .num,
 ${L}[data-section="prod"] .steps li.done::before, ${L}[data-section="prod"] .mcard.sel .tagnum, ${L}[data-section="prod"] .progress button.current > span,
 ${L}[data-section="prod"] .tile-head .tile-n { color: var(--ink); text-shadow: none; }
-${L} .flip-front { background: #F6DCCB; border-color: #EAAC8B; border-bottom-color: #D98E67; }
-${L} .flip-back, ${L} .flip-back.ok { background: #E6DDEC; border-color: #6D597A; border-bottom-color: #574766; }
-${L} .flip-back b, ${L} .flip-back.ok b { color: #355070; }
+${L} .flip-front { background: #F9D9DF; border-color: #FF4643; border-bottom-color: #D93A38; }
+${L} .flip-back, ${L} .flip-back.ok { background: #EBD9F0; border-color: #88004C; border-bottom-color: #6A003B; }
+${L} .flip-back b, ${L} .flip-back.ok b { color: #65006E; }
 ${L} .riddles .flip, ${L} .riddles .flip-in { min-height: 150px; }
 ${L} .riddles .flip-front { font-size: clamp(14px, 1.15vw, 16px); font-weight: 700; }
 ${L} .pv { border-radius: 6px; transition: background .2s, color .2s; }
-${L} .show-pv .pv { padding: 1px 5px; background: #F3CDB4; border-bottom: 3px solid #E56B6F; cursor: pointer; font-weight: 800; }
-${L} .show-pv .pv:hover { background: #EAAC8B; }
-${L} .show-pv .pv.on { background: #355070; color: #fff; border-bottom-color: #355070; }
+${L} .show-pv .pv { padding: 1px 5px; background: #F8C9D2; border-bottom: 3px solid #FF4643; cursor: pointer; font-weight: 800; }
+${L} .show-pv .pv:hover { background: #FF4643; }
+${L} .show-pv .pv.on { background: #65006E; color: #fff; border-bottom-color: #65006E; }
 ${L} .pv-pass { font-size: clamp(17px, 1.5vw, 20px); line-height: 2; }
 ${L} .pv-tag { display: inline-block; border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 800; margin-right: 6px; }
-${L} .pv-tag.t { background: #E6DDEC; color: #574766; }
-${L} .pv-tag.s { background: #F6DCCB; color: #8A4A2A; }
-${L} .pv-tag.i { background: #D8E2EE; color: #2A4059; }
-${L} .pv-tag.n { background: #F7D3D4; color: #9A3A3E; }
-${L} .scoreboard b { color: var(--ink); }
+${L} .pv-tag.t { background: #EBD9F0; color: #6A003B; }
+${L} .pv-tag.s { background: #F9D9DF; color: #8A001B; }
+${L} .pv-tag.i { background: #EBD9F0; color: #4E0055; }
+${L} .pv-tag.n { background: #F8C9D2; color: #8A001B; }
+${L} .scoreboard b { color: #fff; }
+${L}[data-section="prod"] .scoreboard b { color: var(--ink); }
 ${L} .srt-bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 52px; }
-${L} .srt-chip { border: 2px solid var(--line-strong); background: #F6DCCB; color: var(--ink); border-radius: 999px; padding: 8px 18px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 #D98E67; transition: transform .15s; }
+${L} .srt-chip { border: 2px solid var(--line-strong); background: #F9D9DF; color: var(--ink); border-radius: 999px; padding: 8px 18px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 #D93A38; transition: transform .15s; }
 ${L} .srt-chip:hover { transform: translateY(-2px); }
-${L} .srt-chip.sel { background: #355070; color: #fff; border-color: #355070; box-shadow: 0 3px 0 #263B54; transform: translateY(-2px); }
-${L} .srt-chip.bad { background: #F7D3D4; border-color: #E56B6F; }
+${L} .srt-chip.sel { background: #65006E; color: #fff; border-color: #65006E; box-shadow: 0 3px 0 #4E0055; transform: translateY(-2px); }
+${L} .srt-chip.bad { background: #F8C9D2; border-color: #FF4643; }
 ${L} .srt-chip.ok { box-shadow: none; cursor: default; font-size: 15px; padding: 6px 14px; }
 ${L} .srt-zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 ${L} .srt-zone { border: 2px dashed var(--line-strong); border-radius: 18px; padding: 14px; background: var(--surface-2); cursor: pointer; display: grid; gap: 4px; align-content: start; min-height: 190px; }
