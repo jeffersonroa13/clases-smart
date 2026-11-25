@@ -30,6 +30,8 @@ intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t m
 intermediate_one_week_seven/   SMART ONLINE · Intermediate 1, week 7 (Express your point of view: past modals, anger idioms, tag questions, for and against)
 advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we work in: phrasal verbs at work, job interview)
 advanced_week_one_point_two/   SMART ONLINE · Advanced, week 1.2 (Gerund and infinitive, meaning-change verbs, -ing clauses)
+advanced_week_two/             SMART ONLINE · Advanced C1, week 2 (My first impression was: verb patterns, cleft sentences, compound adjectives)
+advanced_week_three_point_one/ SMART ONLINE · Advanced C1, week 3.1 (Global issues: active and passive reporting clauses, debating news stories)
 ```
 
 To open a class, double-click its `index.html`. When sharing a class, copy (or zip) the class folder **and** `shared/`, keeping them side by side.
