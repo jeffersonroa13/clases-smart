@@ -224,11 +224,11 @@ SKILL_COLOR = {'Writing': ROSE, 'Speaking': LAV, 'Reading': VIOLET, 'Listening':
 
 
 BANDS = {
-    'A1': {'label': 'Level A1', 'levels': ['A1'], 'levels_options': ['Below A1', 'A1', 'A2'], 'scale': 'Linguaskill scale: A1 100-119  |  A2 120-139  |  B1 140-159'},
-    'A2': {'label': 'Level A2', 'levels': ['A2'], 'levels_options': ['Below A2', 'A2', 'B1'], 'scale': 'Linguaskill scale: A1 100-119  |  A2 120-139  |  B1 140-159'},
-    'B1': {'label': 'Level B1', 'levels': ['B1'], 'levels_options': ['Below B1', 'B1', 'B2']},
-    'B2': {'label': 'Level B2', 'levels': ['B2'], 'levels_options': ['Below B1', 'B1', 'B2', 'C1']},
-    'C1': {'label': 'Level C1', 'levels': ['C1'], 'levels_options': ['Below B2', 'B2', 'C1', 'Above C1']},
+    'A1': {'label': 'Level A1', 'levels': ['A1'], 'levels_options': ['Below A1', 'A1', 'A1+ (upper A1)', 'A2'], 'scale': 'Linguaskill scale: A1 100-119  |  A2 120-139  |  B1 140-159'},
+    'A2': {'label': 'Level A2', 'levels': ['A2'], 'levels_options': ['Below A2', 'A2', 'A2+ (upper A2)', 'B1'], 'scale': 'Linguaskill scale: A1 100-119  |  A2 120-139  |  B1 140-159'},
+    'B1': {'label': 'Level B1', 'levels': ['B1'], 'levels_options': ['Below B1', 'B1', 'B1+ (upper B1)', 'B2']},
+    'B2': {'label': 'Level B2', 'levels': ['B2'], 'levels_options': ['Below B1', 'B1', 'B2', 'B2+ (upper B2)', 'C1']},
+    'C1': {'label': 'Level C1', 'levels': ['C1'], 'levels_options': ['Below B2', 'B2', 'B2+ (upper B2)', 'C1', 'C1+ (upper C1)', 'Above C1']},
 }
 
 STYLE = ParagraphStyle('d', fontName='Helvetica', fontSize=8.6, leading=10.6, textColor=INK)
@@ -335,7 +335,7 @@ def table(c, band, skill, rows_by_level, y, accent):
     return y
 
 
-def skill_page(c, band, skill, accent, page, pages, with_ids, fill=False):
+def skill_page(c, band, skill, accent, page, pages, with_ids, fill=False, reserve=100):
     header(c, band, page, pages, accent, f'{skill} assessment')
     y = H - 96
     if with_ids:
@@ -373,7 +373,8 @@ def skill_page(c, band, skill, accent, page, pages, with_ids, fill=False):
     y = table(c, band, skill, rows_by_level, y, accent)
     y -= 12
     # strengths / next steps boxes
-    box_h = min(150, max(92, int(y - 64))) if fill else 92
+    # Strengths / next steps boxes: as tall as the page allows (room for 2-3 sentences), keeping `reserve` points free below
+    box_h = min(160, max(110, int(y - 62 - reserve)))
     gap = 12
     w2 = (CW - gap) / 2
     label(c, M, y - 2, 'Strengths')
@@ -401,7 +402,7 @@ def make(band, out=None, only=None):
     c.setAuthor('SMART ONLINE')
     c.setSubject('Editable Linguaskill assessment report with can-do descriptors')
     if only != 'speaking':
-        skill_page(c, band, 'Writing', ROSE, 1, 2, True, fill=True)
+        skill_page(c, band, 'Writing', ROSE, 1, 2, True, fill=True, reserve=20)
         footer(c, band)
         c.showPage()
     if only != 'writing':
