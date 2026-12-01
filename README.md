@@ -26,6 +26,7 @@ intermediate_two_week_seven_point_one/  SMART ONLINE · Intermediate 2, week 7.1
 intermediate_two_week_eight/  SMART ONLINE · Intermediate 2, week 8 (Moving abroad)
 basic_two_week_six_point_one/  SMART ONLINE · Basic 2, week 6.1 (My computer crashed: purpose, compound nouns, imperatives)
 basic_two_week_six_point_two/  SMART ONLINE · Basic 2, week 6.2 (My computer crashed: first conditional, troubleshooting, design a gadget)
+basic_two_week_nine/          SMART ONLINE · Basic 2, week 9 (Movies, books and TV: participle adjectives, relative pronouns, present perfect simple and continuous)
 intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t make the same mistakes: time clauses, third conditional, purpose, reasons)
 intermediate_one_week_seven/   SMART ONLINE · Intermediate 1, week 7 (Express your point of view: past modals, anger idioms, tag questions, for and against)
 advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we work in: phrasal verbs at work, job interview)
@@ -34,6 +35,7 @@ advanced_week_two/             SMART ONLINE · Advanced C1, week 2 (My first imp
 advanced_week_three_point_one/ SMART ONLINE · Advanced C1, week 3.1 (Global issues: active and passive reporting clauses, debating news stories)
 advanced_week_three_point_two/ SMART ONLINE · Advanced C1, week 3.2 (Global issues: sentence adverbs, pop culture trends)
 advanced_week_four/            SMART ONLINE · Advanced C1, week 4 (Arts and entertainment: double comparatives, will and would for habits and general truths, both, either and neither)
+advanced_week_five_point_one/ SMART ONLINE · Advanced C1, week 5.1 (Health and fitness: required and optional relative pronouns, whom and whose)
 ```
 
 To open a class, double-click its `index.html`. When sharing a class, copy (or zip) the class folder **and** `shared/`, keeping them side by side.
