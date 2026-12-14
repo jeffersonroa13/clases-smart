@@ -41,21 +41,26 @@ const EMMA_TOM = [
    start / dur in minutes from lesson start
    ============================================================ */
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#FF6B4A', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#0EA5A4', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#7C5CFF', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#E8488A', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#38A3A5', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#57CC99', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#80ED99', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#57CC99', icon: 'chats-teardrop' }
 };
 
 // Cool, airy palette for this class (light mode).
 const THEME = {
-  '--bg': '#F1F5FF',
-  '--dots': '#DCE4F7',
-  '--surface-2': '#F3F6FD',
-  '--line': '#DCE3F1',
-  '--line-strong': '#C5D0E6',
-  '--muted': '#5F6680',
-  '--sun': '#FFC53D'
+  '--bg': '#FFFFFF',
+  '--dots': '#DDF5E3',
+  '--surface-2': '#F0FBF3',
+  '--line': '#CDEBD6',
+  '--line-strong': '#9FD9B8',
+  '--muted': '#46606F',
+  '--sun': '#C7F9CC',
+  '--ink': '#12293A',
+  '--key-bg': '#C7F9CC',
+  '--brand': '#22577A',
+  '--brand-dark': '#163D57',
+  '--blob-2': '#80ED99'
 };
 
 const hl = w => `<span class="mk mk-key">${w}</span>`;
@@ -67,35 +72,35 @@ function townMap() {
   const block = (x, y, w, h, label, fill, sub = '') => `
     <g>
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" style="fill:${fill};stroke:rgba(0,0,0,.18);stroke-width:2"/>
-      <text x="${x + w / 2}" y="${y + h / 2 + (sub ? -4 : 6)}" text-anchor="middle" style="font:700 17px Poppins,sans-serif;fill:#1E1B2E">${label}</text>
-      ${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 18}" text-anchor="middle" style="font:500 12px Poppins,sans-serif;fill:#4A4560">${sub}</text>` : ''}
+      <text x="${x + w / 2}" y="${y + h / 2 + (sub ? -4 : 6)}" text-anchor="middle" style="font:700 17px Poppins,sans-serif;fill:#132D40">${label}</text>
+      ${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 18}" text-anchor="middle" style="font:500 12px Poppins,sans-serif;fill:#215577">${sub}</text>` : ''}
     </g>`;
   return `
   <div class="card" style="padding:12px">
     <svg viewBox="0 0 720 420" role="img" aria-label="Town map" style="width:100%;height:auto;display:block;border-radius:16px">
-      <rect width="720" height="420" rx="16" style="fill:#E7F3DC"/>
-      <rect x="0" y="180" width="720" height="40" style="fill:#CFC8BD"/>
-      <rect x="210" y="0" width="40" height="420" style="fill:#CFC8BD"/>
-      <rect x="460" y="0" width="40" height="420" style="fill:#CFC8BD"/>
+      <rect width="720" height="420" rx="16" style="fill:#D7FADC"/>
+      <rect x="0" y="180" width="720" height="40" style="fill:#96F1A8"/>
+      <rect x="210" y="0" width="40" height="420" style="fill:#96F1A8"/>
+      <rect x="460" y="0" width="40" height="420" style="fill:#96F1A8"/>
       <line x1="0" y1="200" x2="720" y2="200" style="stroke:#fff;stroke-width:3;stroke-dasharray:14 12"/>
-      <rect x="300" y="190" width="110" height="20" rx="10" style="fill:#CFC8BD"/>
+      <rect x="300" y="190" width="110" height="20" rx="10" style="fill:#96F1A8"/>
       <text x="355" y="205" text-anchor="middle" style="font:700 13px Poppins,sans-serif;fill:#fff;letter-spacing:.08em">MAIN STREET</text>
       <text x="235" y="110" text-anchor="middle" transform="rotate(-90 235 110)" style="font:700 12px Poppins,sans-serif;fill:#fff;letter-spacing:.06em">FIRST AVENUE</text>
       <text x="485" y="110" text-anchor="middle" transform="rotate(-90 485 110)" style="font:700 12px Poppins,sans-serif;fill:#fff;letter-spacing:.06em">SECOND AVENUE</text>
-      ${block(30, 30, 160, 130, 'Museum', '#FFD98A', 'opens at 9:00')}
-      ${block(270, 30, 85, 130, 'Bank', '#BFD7FF')}
-      ${block(365, 30, 80, 130, 'Café', '#FFC9B5')}
-      ${block(520, 30, 170, 130, 'Train station', '#D9C8FF')}
-      ${block(30, 240, 160, 150, 'Supermarket', '#FFE7A8', 'bus tickets')}
-      ${block(270, 240, 175, 150, 'Park', '#A8E6B8')}
-      ${block(520, 260, 170, 130, 'Hospital', '#FFD1DC')}
-      <rect x="560" y="226" width="90" height="26" rx="13" style="fill:#3D7BFF"/>
+      ${block(30, 30, 160, 130, 'Museum', '#92F0A6', 'opens at 9:00')}
+      ${block(270, 30, 85, 130, 'Bank', '#CCF9D1')}
+      ${block(365, 30, 80, 130, 'Café', '#C4F8CA')}
+      ${block(520, 30, 170, 130, 'Train station', '#D2FAD7')}
+      ${block(30, 240, 160, 150, 'Supermarket', '#B5F6BF', 'bus tickets')}
+      ${block(270, 240, 175, 150, 'Park', '#98F1AA')}
+      ${block(520, 260, 170, 130, 'Hospital', '#D8FADD')}
+      <rect x="560" y="226" width="90" height="26" rx="13" style="fill:#5DD199"/>
       <text x="605" y="244" text-anchor="middle" style="font:700 12px Poppins,sans-serif;fill:#fff">BUS STOP</text>
       <g transform="translate(26 200)">
-        <circle r="17" style="fill:#E5484D;stroke:#fff;stroke-width:3"/>
+        <circle r="17" style="fill:#55C99A;stroke:#fff;stroke-width:3"/>
         <text y="5" text-anchor="middle" style="font:800 13px Poppins,sans-serif;fill:#fff">YOU</text>
       </g>
-      <text x="8" y="172" style="font:700 12px Poppins,sans-serif;fill:#E5484D">You are here</text>
+      <text x="8" y="172" style="font:700 12px Poppins,sans-serif;fill:#55C99A">You are here</text>
     </svg>
   </div>`;
 }
@@ -592,3 +597,20 @@ Useful patterns
   I wish + past: had, were, could, lived
   Could you tell me / Do you know + where the station IS? (no "does": where the bus STOPS)
 `;
+
+/* Palette (all Basic 2 classes): Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC */
+(() => {
+  const L = 'body.smart[data-lesson="basic_two_week_two"]';
+  const dark = { warm: '#2A7F81', pres: '#3E9E74', prac: '#4DAE62', prod: '#3E9E74' };
+  const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
+${L} .btn:not(.ghost):not(.line), ${L} .tool:not(.ghost), ${L} .nav-btn.primary, ${L} .kicker-chip,
+${L} .notes-body .when, ${L} .prow.top .num, ${L} .steps li.done::before, ${L} .opt.selected .letter,
+${L} .mcard.sel .tagnum, ${L} .gf-opts button.on, ${L} .conf button.on, ${L} .progress button.current > span,
+${L} .so-tip .so-av, ${L} .so-class span.topic, ${L} .tile-head .tile-n, ${L} .mock-tab.on, ${L} .icon-badge { color: var(--ink); text-shadow: none; }
+${L} .scoreboard b { color: var(--ink); }
+`;
+  const st = document.createElement('style');
+  st.id = 'palette-basic2';
+  st.textContent = css;
+  document.head.appendChild(st);
+})();

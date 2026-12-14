@@ -4,34 +4,34 @@
 const CLIPS = {};
 
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#B60025', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#65006E', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#88004C', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#FF4643', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#38A3A5', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#57CC99', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#80ED99', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#57CC99', icon: 'chats-teardrop' }
 };
 
-// Palette: Red #ff0000 · Coral #ff4643 · Crimson #b60025 · Plum #88004c · Purple #65006e · Violet #64009d
+// Palette: Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#F7E4EA',
-  '--surface-2': '#FCF3F6',
-  '--line': '#EBD3DB',
-  '--line-strong': '#D9AFC0',
-  '--muted': '#5B4A5E',
-  '--ink': '#2A0F2E',
-  '--sun': '#F9D9DF',
-  '--key-bg': '#F8C9D2',
-  '--brand': '#65006E',
-  '--brand-dark': '#4E0055',
-  '--blob-2': '#FF4643',
+  '--dots': '#DDF5E3',
+  '--surface-2': '#F0FBF3',
+  '--line': '#CDEBD6',
+  '--line-strong': '#9FD9B8',
+  '--muted': '#46606F',
+  '--ink': '#12293A',
+  '--sun': '#C7F9CC',
+  '--key-bg': '#C7F9CC',
+  '--brand': '#22577A',
+  '--brand-dark': '#163D57',
+  '--blob-2': '#80ED99',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
 
 (() => {
   const L = 'body.smart[data-lesson="basic_two_week_nine"]';
-  const dark = { warm: '#8A001B', pres: '#4E0055', prac: '#6A003B', prod: '#B60025' };
-  const pairs = ['#65006E', '#88004C', '#B60025', '#FF4643', '#4E0055', '#6A003B'];
+  const dark = { warm: '#1A4663', pres: '#143145', prac: '#15384F', prod: '#276884' };
+  const pairs = ['#153951', '#1A4561', '#276884', '#60D399', '#143145', '#15384F'];
   const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
 ${L}[data-section="prod"] .btn:not(.ghost):not(.line), ${L}[data-section="prod"] .tool:not(.ghost), ${L}[data-section="prod"] .nav-btn.primary,
 ${L}[data-section="prod"] .kicker-chip, ${L}[data-section="prod"] .notes-body .when, ${L}[data-section="prod"] .prow.top .num,
@@ -40,80 +40,80 @@ ${L}[data-section="prod"] .tile-head .tile-n { color: var(--ink); text-shadow: n
 ${L} .scoreboard b { color: #fff; }
 ${L}[data-section="prod"] .scoreboard b { color: var(--ink); }
 ${L} .toon { display: block; width: 100%; height: auto; }
-${L} .banner { width: 100%; height: 160px; border-radius: 18px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 0 #D9AFC0; max-width: 760px; margin: 4px auto 16px; }
+${L} .banner { width: 100%; height: 160px; border-radius: 18px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 0 #91F0A5; max-width: 760px; margin: 4px auto 16px; }
 ${L} .banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 ${L} .wm-masonry { columns: 3 260px; column-gap: 14px; }
 ${L} .wm-card { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: #fff; border: 2px solid var(--line-strong); box-shadow: 0 4px 0 var(--line-strong); }
 ${L} .wm-card > img, ${L} .wm-card > svg { display: block; width: 100%; height: auto; }
 ${L} .wm-body { padding: 8px 12px 10px; display: grid; gap: 6px; }
 ${L} .wm-body p { margin: 0; font-size: 15px; }
-${L} .wm-tag { display: inline-block; justify-self: start; background: #65006E; color: #fff; border-radius: 6px; padding: 1px 9px; font-weight: 800; font-size: 12px; letter-spacing: .04em; }
+${L} .wm-tag { display: inline-block; justify-self: start; background: #153951; color: #fff; border-radius: 6px; padding: 1px 9px; font-weight: 800; font-size: 12px; letter-spacing: .04em; }
 ${L} .genre-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 ${L} .genre-card { border-radius: 16px; overflow: hidden; background: #fff; border: 2px solid var(--line-strong); box-shadow: 0 4px 0 var(--line-strong); }
 ${L} .genre-card svg { display: block; width: 100%; height: auto; }
 ${L} .genre-card .g-body { padding: 6px 10px 10px; }
-${L} .genre-card h4 { margin: 0; font-size: 17px; color: #65006E; }
+${L} .genre-card h4 { margin: 0; font-size: 17px; color: #153951; }
 ${L} .genre-card p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 ${L} .mv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
-${L} .mv-chip { border: 2px solid #C9A0D4; background: #EBD9F0; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+${L} .mv-chip { border: 2px solid #7DEB99; background: #D3FAD8; color: var(--ink); border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 800; cursor: pointer; }
 ${L} .mv-chip:hover { transform: translateY(-2px); }
-${L} .mv-chip.on { background: #65006E; color: #fff; border-color: #65006E; }
-${L} .term-def { background: #F9D9DF; border: 2px solid #FF4643; border-radius: 14px; padding: 12px 16px; font-size: 17px; min-height: 28px; }
+${L} .mv-chip.on { background: #153951; color: #fff; border-color: #153951; }
+${L} .term-def { background: #DAFADE; border: 2px solid #60D399; border-radius: 14px; padding: 12px 16px; font-size: 17px; min-height: 28px; }
 ${L} .face-row2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 6px auto 14px; }
 ${L} .face-row2 figure { margin: 0; border-radius: 16px; overflow: hidden; background: #fff; border: 2px solid var(--line-strong); }
-${L} .face-row2 figcaption { padding: 4px 8px 8px; text-align: center; font-weight: 800; color: #65006E; font-size: 14px; line-height: 1.3; }
+${L} .face-row2 figcaption { padding: 4px 8px 8px; text-align: center; font-weight: 800; color: #153951; font-size: 14px; line-height: 1.3; }
 ${L} .face-row2 figcaption small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
-${L} .rule-card { border-left: 8px solid #65006E; }
-${L} .rule-card.r2 { border-left-color: #88004C; }
-${L} .rule-card.r3 { border-left-color: #B60025; }
-${L} .rule-card.r4 { border-left-color: #FF4643; }
-${L} .rule-card.r5 { border-left-color: #4E0055; }
-${L} .formula { display: inline-block; background: #65006E; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
-${L} .r2 .formula { background: #88004C; }
-${L} .r3 .formula { background: #B60025; }
-${L} .r4 .formula { background: #FF4643; color: var(--ink); }
+${L} .rule-card { border-left: 8px solid #153951; }
+${L} .rule-card.r2 { border-left-color: #1A4561; }
+${L} .rule-card.r3 { border-left-color: #276884; }
+${L} .rule-card.r4 { border-left-color: #60D399; }
+${L} .rule-card.r5 { border-left-color: #143145; }
+${L} .formula { display: inline-block; background: #153951; color: #fff; padding: 3px 14px; border-radius: 8px; font-weight: 800; margin: 2px 0 6px; }
+${L} .r2 .formula { background: #1A4561; }
+${L} .r3 .formula { background: #276884; }
+${L} .r4 .formula { background: #60D399; color: var(--ink); }
 ${L} .ex { margin: 4px 0; font-size: 16.5px; }
-${L} .ex b { color: #65006E; }
-${L} b.sn { display: inline-block; min-width: 28px; color: #fff; background: #65006E; border-radius: 6px; padding: 0 6px; margin-right: 6px; font-size: 13px; text-align: center; }
+${L} .ex b { color: #153951; }
+${L} b.sn { display: inline-block; min-width: 28px; color: #fff; background: #153951; border-radius: 6px; padding: 0 6px; margin-right: 6px; font-size: 13px; text-align: center; }
 ${L} .pt-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 ${L} .pt-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-${L} .mcard.sel { border-color: #65006E; background: #EBD9F0; box-shadow: 0 4px 0 #65006E; }
-${L} .mcard.sel .tagnum { background: #65006E; border-color: #65006E; color: #fff; }
-${L} .mcard.miss { border-color: #FF4643; background: #F8C9D2; }
+${L} .mcard.sel { border-color: #153951; background: #D3FAD8; box-shadow: 0 4px 0 #153951; }
+${L} .mcard.sel .tagnum { background: #153951; border-color: #153951; color: #fff; }
+${L} .mcard.miss { border-color: #60D399; background: #CEF9D3; }
 ${L} .mcard.matched { background: color-mix(in srgb, var(--pair) 14%, #fff); }
 ${L} .mcard.matched[data-k="3"] .tagnum { color: var(--ink); }
 ` + pairs.map((c, i) => `${L} .mcard.matched[data-k="${i}"] { --pair: ${c}; }`).join('\n') + `
 ${L} .so-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
-${L} .so-chip { border: 2px solid #88004C; background: #EBD9F0; color: var(--ink); border-radius: 14px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #6A003B; text-align: left; }
-${L} .so-chip.sel { background: #65006E; color: #fff; border-color: #65006E; transform: translateY(-2px); }
+${L} .so-chip { border: 2px solid #1A4561; background: #D3FAD8; color: var(--ink); border-radius: 14px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #15384F; text-align: left; }
+${L} .so-chip.sel { background: #153951; color: #fff; border-color: #153951; transform: translateY(-2px); }
 ${L} .so-chip:disabled { opacity: .3; cursor: default; box-shadow: none; }
 ${L} .so-zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-${L} .so-zone { border: 3px dashed #B60025; border-radius: 16px; background: #fff; padding: 12px; min-height: 140px; display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; cursor: pointer; }
-${L} .so-zone b { color: #65006E; font-size: 17px; }
+${L} .so-zone { border: 3px dashed #276884; border-radius: 16px; background: #fff; padding: 12px; min-height: 140px; display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; cursor: pointer; }
+${L} .so-zone b { color: #153951; font-size: 17px; }
 ${L} .so-zone small { color: var(--muted); font-size: 12.5px; }
 ${L} .so-zone .got { display: grid; gap: 6px; }
-${L} .so-zone .got span { background: #65006E; color: #fff; border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
-${L} .so-zone.shake { animation: soshake .3s; border-color: #FF4643; background: #F8C9D2; }
+${L} .so-zone .got span { background: #153951; color: #fff; border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+${L} .so-zone.shake { animation: soshake .3s; border-color: #60D399; background: #CEF9D3; }
 @keyframes soshake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 ${L} .sb-list { display: grid; gap: 12px; }
 ${L} .sb-row { display: grid; grid-template-columns: 38px 1fr 48px; gap: 12px; align-items: center; padding: 12px 14px; transition: border-color .2s, background .2s; }
-${L} .sb-num { width: 34px; height: 34px; border-radius: 10px; background: #EBD9F0; display: grid; place-items: center; font-weight: 800; color: #6A003B; }
+${L} .sb-num { width: 34px; height: 34px; border-radius: 10px; background: #D3FAD8; display: grid; place-items: center; font-weight: 800; color: #15384F; }
 ${L} .sb-line { min-height: 36px; border-bottom: 3px solid var(--line-strong); font-size: 19px; font-weight: 700; padding: 4px 2px; margin-bottom: 8px; }
 ${L} .sb-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
-${L} .sb-tile { border: 2px solid var(--line-strong); background: #F9D9DF; color: var(--ink); border-radius: 10px; padding: 6px 14px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 #D9AFC0; }
+${L} .sb-tile { border: 2px solid var(--line-strong); background: #DAFADE; color: var(--ink); border-radius: 10px; padding: 6px 14px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 3px 0 #91F0A5; }
 ${L} .sb-tile:disabled { opacity: .25; cursor: default; box-shadow: none; }
-${L} .sb-row.ok { background: #EBD9F0; border-color: #65006E; }
-${L} .sb-row.ok .sb-line { border-bottom-color: #65006E; color: #4E0055; }
-${L} .sb-row.bad { background: #F8C9D2; border-color: #FF4643; }
+${L} .sb-row.ok { background: #D3FAD8; border-color: #153951; }
+${L} .sb-row.ok .sb-line { border-bottom-color: #153951; color: #143145; }
+${L} .sb-row.bad { background: #CEF9D3; border-color: #60D399; }
 ${L} .pf-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
-${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #F9D9DF; border: 4px solid #fff; box-shadow: 0 8px 0 #D9AFC0; aspect-ratio: 4 / 3; display: grid; place-items: center; width: 100%; max-width: 480px; margin: 0 auto; }
+${L} .pf-photo { position: relative; border-radius: 20px; overflow: hidden; background: #DAFADE; border: 4px solid #fff; box-shadow: 0 8px 0 #91F0A5; aspect-ratio: 4 / 3; display: grid; place-items: center; width: 100%; max-width: 480px; margin: 0 auto; }
 ${L} .pf-photo img, ${L} .pf-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #B60025; }
-${L} .pf-info { background: #F9D9DF; border-color: #FF4643; display: grid; gap: 6px; }
-${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #65006E; }
+${L} .pf-q { font-family: var(--title-font); font-weight: 700; font-size: 96px; color: #276884; }
+${L} .pf-info { background: #DAFADE; border-color: #60D399; display: grid; gap: 6px; }
+${L} .pf-name { margin: 0; font-size: clamp(22px, 2.4vw, 30px); color: #153951; }
 ${L} .pf-credit { font-size: 12px; color: var(--muted); margin: 0; }
 ${L} .pf-src li { margin: 5px 0; }
-${L} .fb-card { border: 3px dashed #65006E; background: #F9D9DF; text-align: center; display: grid; gap: 10px; justify-items: center; }
+${L} .fb-card { border: 3px dashed #153951; background: #DAFADE; text-align: center; display: grid; gap: 10px; justify-items: center; }
 @media (max-width: 1000px) { ${L} .genre-grid, ${L} .face-row2, ${L} .pt-grid3, ${L} .pt-grid2, ${L} .so-zones { grid-template-columns: 1fr 1fr; } ${L} .pf-stage { grid-template-columns: 1fr; } }
 `;
   const st = document.createElement('style');
@@ -150,12 +150,12 @@ const credit = k => `${CR[k][0]} · ${CR[k][1]}`;
 const photo = (k, alt = '') => `<img src="assets/img/${k}.jpg" alt="${alt}">`;
 const CREDITS_NOTE = `<li><b>Photo credits (Wikimedia Commons):</b> cinema: ${credit('cinema')} · popcorn: ${credit('popcorn')} · books: ${credit('books')} · reading: ${credit('reading')}. The other pictures are cartoons.</li>`;
 
-const INKC = '#2A0F2E';
+const INKC = '#12293A';
 const SKINS = ['#F6D0A8', '#E8B88A', '#CFA582', '#A9764F'];
 
 /* Cartoon faces: moods for -ed adjectives. */
 const mFace = (mood, o = {}) => {
-  const skin = o.skin || SKINS[0], hair = o.hair || '#3B2314', bg = o.bg || '#F9D9DF';
+  const skin = o.skin || SKINS[0], hair = o.hair || '#3B2314', bg = o.bg || '#DAFADE';
   const eyes = {
     bored: `<path d="M34 46 h12 M54 46 h12" stroke="${INKC}" stroke-width="4" stroke-linecap="round"/><path d="M34 41 h12 M54 41 h12" stroke="${skin}" stroke-width="5"/>`,
     excited: `<circle cx="38" cy="45" r="6" fill="#fff" stroke="${INKC}" stroke-width="2"/><circle cx="62" cy="45" r="6" fill="#fff" stroke="${INKC}" stroke-width="2"/><circle cx="38" cy="45" r="3" fill="${INKC}"/><circle cx="62" cy="45" r="3" fill="${INKC}"/>`,
@@ -166,10 +166,10 @@ const mFace = (mood, o = {}) => {
   }[mood];
   const mouth = {
     bored: `<path d="M40 70 h20" stroke="${INKC}" stroke-width="3.5" stroke-linecap="round"/>`,
-    excited: `<path d="M34 64 Q50 86 66 64 Z" fill="#7A0020" stroke="${INKC}" stroke-width="2.5" stroke-linejoin="round"/>`,
+    excited: `<path d="M34 64 Q50 86 66 64 Z" fill="#163D57" stroke="${INKC}" stroke-width="2.5" stroke-linejoin="round"/>`,
     scared: `<path d="M40 74 q5 -8 10 0 q5 -8 10 0" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-    surprised: `<ellipse cx="50" cy="72" rx="6" ry="8" fill="#7A0020"/>`,
-    tired: `<ellipse cx="50" cy="72" rx="8" ry="9" fill="#7A0020"/>`,
+    surprised: `<ellipse cx="50" cy="72" rx="6" ry="8" fill="#163D57"/>`,
+    tired: `<ellipse cx="50" cy="72" rx="8" ry="9" fill="#163D57"/>`,
     interested: `<path d="M38 66 Q50 76 62 66" stroke="${INKC}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
   }[mood];
   const brows = {
@@ -178,33 +178,33 @@ const mFace = (mood, o = {}) => {
     surprised: `<path d="M30 30 q8 -8 16 0 M54 30 q8 -8 16 0" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
     tired: '', interested: `<path d="M30 36 l14 -2 M54 32 q8 -6 16 0" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/>`
   }[mood];
-  const extra = { scared: `<path d="M80 30 q5 9 0 12 q-5 -3 0 -12z" fill="#9DD0F2"/>`, excited: `<path d="M14 16 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M84 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFC400"/>`, tired: `<text x="74" y="26" font-family="Nunito, Arial" font-weight="900" font-size="16" fill="#65006E">z</text><text x="82" y="16" font-family="Nunito, Arial" font-weight="900" font-size="12" fill="#65006E">z</text>` }[mood] || '';
-  return `<svg class="toon" viewBox="0 0 100 100" role="img" aria-label="Cartoon face: ${mood}"><rect width="100" height="100" fill="${bg}"/><path d="M12 100 Q14 82 50 80 Q86 82 88 100Z" fill="${o.shirt || '#65006E'}"/><circle cx="50" cy="52" r="34" fill="${skin}"/><path d="M16 46 Q14 14 50 14 Q86 14 84 46 Q72 28 50 30 Q28 28 16 46Z" fill="${hair}"/>${brows}${eyes}${mouth}${extra}</svg>`;
+  const extra = { scared: `<path d="M80 30 q5 9 0 12 q-5 -3 0 -12z" fill="#9DD0F2"/>`, excited: `<path d="M14 16 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M84 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#42B1A1"/>`, tired: `<text x="74" y="26" font-family="Nunito, Arial" font-weight="900" font-size="16" fill="#153951">z</text><text x="82" y="16" font-family="Nunito, Arial" font-weight="900" font-size="12" fill="#153951">z</text>` }[mood] || '';
+  return `<svg class="toon" viewBox="0 0 100 100" role="img" aria-label="Cartoon face: ${mood}"><rect width="100" height="100" fill="${bg}"/><path d="M12 100 Q14 82 50 80 Q86 82 88 100Z" fill="${o.shirt || '#153951'}"/><circle cx="50" cy="52" r="34" fill="${skin}"/><path d="M16 46 Q14 14 50 14 Q86 14 84 46 Q72 28 50 30 Q28 28 16 46Z" fill="${hair}"/>${brows}${eyes}${mouth}${extra}</svg>`;
 };
 
 /* Cartoon genre cards, viewBox 120 x 90. */
 const GENRE = {
-  comedy: `<rect width="120" height="90" fill="#F9D9DF"/><circle cx="60" cy="46" r="32" fill="#FFC400" stroke="#B60025" stroke-width="3"/><path d="M42 36 q6 -6 12 0 M66 36 q6 -6 12 0" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 52 Q60 82 80 52 Z" fill="#7A0020" stroke="${INKC}" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 46 q-5 6 0 10 q5 -4 0 -10z M87 46 q5 6 0 10 q-5 -4 0 -10z" fill="#9DD0F2"/>`,
-  horror: `<rect width="120" height="90" fill="#4E0055"/><path d="M32 78 V40 Q32 12 60 12 Q88 12 88 40 V78 l-9 -8 -9 8 -10 -8 -10 8 -9 -8z" fill="#fff"/><circle cx="48" cy="38" r="6" fill="${INKC}"/><circle cx="72" cy="38" r="6" fill="${INKC}"/><ellipse cx="60" cy="56" rx="8" ry="10" fill="${INKC}"/><g fill="#FFC400"><circle cx="16" cy="18" r="3"/><circle cx="104" cy="28" r="3"/><circle cx="100" cy="72" r="2.5"/></g>`,
-  romance: `<rect width="120" height="90" fill="#F9D9DF"/><path d="M60 78 C14 46 28 12 52 26 Q60 32 60 38 Q60 32 68 26 C92 12 106 46 60 78Z" fill="#B60025" stroke="#8A001B" stroke-width="3"/><path d="M96 24 c-10 -8 -20 4 -10 12 c10 -8 20 -20 10 -12z" fill="#FF4643"/><path d="M20 70 c-8 -6 -15 3 -8 9 c8 -6 15 -15 8 -9z" fill="#FF4643"/>`,
-  action: `<rect width="120" height="90" fill="#4E0055"/><path d="M60 6 l10 22 24 -10 -10 24 22 6 -20 14 14 20 -26 -6 -8 22 -14 -20 -22 12 6 -24 -22 -6 22 -14 -10 -22 20 8z" fill="#FF4643"/><path d="M60 24 l6 14 15 -3 -9 13 12 11 -16 -1 -3 15 -9 -12 -14 6 3 -15 -14 -6 15 -7z" fill="#FFC400"/>`,
-  scifi: `<rect width="120" height="90" fill="#2A0F2E"/><g fill="#fff"><circle cx="14" cy="14" r="2"/><circle cx="104" cy="12" r="2.5"/><circle cx="92" cy="76" r="2"/><circle cx="26" cy="72" r="1.8"/></g><circle cx="46" cy="52" r="24" fill="#88004C"/><ellipse cx="46" cy="52" rx="38" ry="8" fill="none" stroke="#FF4643" stroke-width="4" transform="rotate(-18 46 52)"/><g transform="translate(84 28) rotate(40)"><path d="M0 -20 Q10 -6 8 14 H-8 Q-10 -6 0 -20Z" fill="#fff"/><circle cy="-3" r="4" fill="#65006E"/><path d="M-8 14 l-8 8 8 -2z M8 14 l8 8 -8 -2z" fill="#B60025"/><path d="M-4 16 q4 12 8 0z" fill="#FFC400"/></g>`,
-  animated: `<rect width="120" height="90" fill="#F9D9DF"/><circle cx="34" cy="26" r="12" fill="#B07A4F"/><circle cx="86" cy="26" r="12" fill="#B07A4F"/><circle cx="34" cy="26" r="6" fill="#E3B88E"/><circle cx="86" cy="26" r="6" fill="#E3B88E"/><circle cx="60" cy="50" r="34" fill="#B07A4F"/><ellipse cx="60" cy="62" rx="16" ry="12" fill="#E3B88E"/><circle cx="48" cy="44" r="5" fill="${INKC}"/><circle cx="72" cy="44" r="5" fill="${INKC}"/><circle cx="46" cy="42" r="1.6" fill="#fff"/><circle cx="70" cy="42" r="1.6" fill="#fff"/><ellipse cx="60" cy="58" rx="6" ry="4" fill="${INKC}"/><path d="M54 66 Q60 72 66 66" stroke="${INKC}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-  documentary: `<rect width="120" height="90" fill="#F9D9DF"/><circle cx="60" cy="46" r="34" fill="#EBD9F0" stroke="#65006E" stroke-width="3.5"/><path d="M38 34 q12 -10 24 -2 q6 10 -4 18 q-14 4 -20 -16z M62 52 q14 -6 20 6 q-4 14 -16 16 q-10 -10 -4 -22z" fill="#6D9F7A"/><ellipse cx="60" cy="46" rx="14" ry="34" fill="none" stroke="#65006E" stroke-width="2" opacity=".5"/><g transform="translate(86 62)"><rect width="26" height="18" rx="4" fill="#2A0F2E"/><circle cx="13" cy="9" r="5" fill="#EBD9F0"/><rect x="-4" y="3" width="6" height="4" fill="#2A0F2E"/></g>`,
-  thriller: `<rect width="120" height="90" fill="#2A0F2E"/><path d="M8 46 Q60 -4 112 46 Q60 96 8 46Z" fill="#fff"/><circle cx="60" cy="46" r="20" fill="#88004C"/><circle cx="60" cy="46" r="10" fill="${INKC}"/><circle cx="55" cy="41" r="4" fill="#fff"/><path d="M10 18 l8 8 M110 18 l-8 8 M14 78 l8 -6 M106 78 l-8 -6" stroke="#FF4643" stroke-width="3" stroke-linecap="round"/>`
+  comedy: `<rect width="120" height="90" fill="#DAFADE"/><circle cx="60" cy="46" r="32" fill="#42B1A1" stroke="#276884" stroke-width="3"/><path d="M42 36 q6 -6 12 0 M66 36 q6 -6 12 0" stroke="${INKC}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 52 Q60 82 80 52 Z" fill="#163D57" stroke="${INKC}" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 46 q-5 6 0 10 q5 -4 0 -10z M87 46 q5 6 0 10 q-5 -4 0 -10z" fill="#9DD0F2"/>`,
+  horror: `<rect width="120" height="90" fill="#143145"/><path d="M32 78 V40 Q32 12 60 12 Q88 12 88 40 V78 l-9 -8 -9 8 -10 -8 -10 8 -9 -8z" fill="#fff"/><circle cx="48" cy="38" r="6" fill="${INKC}"/><circle cx="72" cy="38" r="6" fill="${INKC}"/><ellipse cx="60" cy="56" rx="8" ry="10" fill="${INKC}"/><g fill="#42B1A1"><circle cx="16" cy="18" r="3"/><circle cx="104" cy="28" r="3"/><circle cx="100" cy="72" r="2.5"/></g>`,
+  romance: `<rect width="120" height="90" fill="#DAFADE"/><path d="M60 78 C14 46 28 12 52 26 Q60 32 60 38 Q60 32 68 26 C92 12 106 46 60 78Z" fill="#276884" stroke="#1A4663" stroke-width="3"/><path d="M96 24 c-10 -8 -20 4 -10 12 c10 -8 20 -20 10 -12z" fill="#60D399"/><path d="M20 70 c-8 -6 -15 3 -8 9 c8 -6 15 -15 8 -9z" fill="#60D399"/>`,
+  action: `<rect width="120" height="90" fill="#143145"/><path d="M60 6 l10 22 24 -10 -10 24 22 6 -20 14 14 20 -26 -6 -8 22 -14 -20 -22 12 6 -24 -22 -6 22 -14 -10 -22 20 8z" fill="#60D399"/><path d="M60 24 l6 14 15 -3 -9 13 12 11 -16 -1 -3 15 -9 -12 -14 6 3 -15 -14 -6 15 -7z" fill="#42B1A1"/>`,
+  scifi: `<rect width="120" height="90" fill="#12293A"/><g fill="#fff"><circle cx="14" cy="14" r="2"/><circle cx="104" cy="12" r="2.5"/><circle cx="92" cy="76" r="2"/><circle cx="26" cy="72" r="1.8"/></g><circle cx="46" cy="52" r="24" fill="#1A4561"/><ellipse cx="46" cy="52" rx="38" ry="8" fill="none" stroke="#60D399" stroke-width="4" transform="rotate(-18 46 52)"/><g transform="translate(84 28) rotate(40)"><path d="M0 -20 Q10 -6 8 14 H-8 Q-10 -6 0 -20Z" fill="#fff"/><circle cy="-3" r="4" fill="#153951"/><path d="M-8 14 l-8 8 8 -2z M8 14 l8 8 -8 -2z" fill="#276884"/><path d="M-4 16 q4 12 8 0z" fill="#42B1A1"/></g>`,
+  animated: `<rect width="120" height="90" fill="#DAFADE"/><circle cx="34" cy="26" r="12" fill="#B07A4F"/><circle cx="86" cy="26" r="12" fill="#B07A4F"/><circle cx="34" cy="26" r="6" fill="#E3B88E"/><circle cx="86" cy="26" r="6" fill="#E3B88E"/><circle cx="60" cy="50" r="34" fill="#B07A4F"/><ellipse cx="60" cy="62" rx="16" ry="12" fill="#E3B88E"/><circle cx="48" cy="44" r="5" fill="${INKC}"/><circle cx="72" cy="44" r="5" fill="${INKC}"/><circle cx="46" cy="42" r="1.6" fill="#fff"/><circle cx="70" cy="42" r="1.6" fill="#fff"/><ellipse cx="60" cy="58" rx="6" ry="4" fill="${INKC}"/><path d="M54 66 Q60 72 66 66" stroke="${INKC}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  documentary: `<rect width="120" height="90" fill="#DAFADE"/><circle cx="60" cy="46" r="34" fill="#D3FAD8" stroke="#153951" stroke-width="3.5"/><path d="M38 34 q12 -10 24 -2 q6 10 -4 18 q-14 4 -20 -16z M62 52 q14 -6 20 6 q-4 14 -16 16 q-10 -10 -4 -22z" fill="#6D9F7A"/><ellipse cx="60" cy="46" rx="14" ry="34" fill="none" stroke="#153951" stroke-width="2" opacity=".5"/><g transform="translate(86 62)"><rect width="26" height="18" rx="4" fill="#12293A"/><circle cx="13" cy="9" r="5" fill="#D3FAD8"/><rect x="-4" y="3" width="6" height="4" fill="#12293A"/></g>`,
+  thriller: `<rect width="120" height="90" fill="#12293A"/><path d="M8 46 Q60 -4 112 46 Q60 96 8 46Z" fill="#fff"/><circle cx="60" cy="46" r="20" fill="#1A4561"/><circle cx="60" cy="46" r="10" fill="${INKC}"/><circle cx="55" cy="41" r="4" fill="#fff"/><path d="M10 18 l8 8 M110 18 l-8 8 M14 78 l8 -6 M106 78 l-8 -6" stroke="#60D399" stroke-width="3" stroke-linecap="round"/>`
 };
 const genreSvg = k => `<svg viewBox="0 0 120 90" role="img" aria-label="Cartoon for ${k}">${GENRE[k]}</svg>`;
 
 /* TV and streaming cartoons, viewBox 300 x 200. */
-const cartTV = () => `<svg class="toon" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a TV and a remote control"><rect width="300" height="200" fill="#F9D9DF"/>
-  <rect x="40" y="22" width="190" height="124" rx="14" fill="#2A0F2E"/><rect x="50" y="32" width="170" height="104" rx="8" fill="#65006E"/>
-  <circle cx="104" cy="80" r="18" fill="#E8B88A"/><path d="M76 124 Q104 92 132 124Z" fill="#B60025"/><circle cx="170" cy="82" r="18" fill="#F6D0A8"/><path d="M142 124 Q170 94 198 124Z" fill="#88004C"/>
-  <path d="M110 22 L88 4 M150 22 L174 4" stroke="#2A0F2E" stroke-width="4" stroke-linecap="round"/><rect x="100" y="146" width="70" height="10" rx="4" fill="#88004C"/><rect x="80" y="156" width="110" height="8" rx="4" fill="#6A003B"/>
-  <g transform="translate(246 70) rotate(12)"><rect width="34" height="86" rx="10" fill="#2A0F2E"/><circle cx="17" cy="16" r="7" fill="#FF4643"/><circle cx="9" cy="38" r="4" fill="#fff"/><circle cx="25" cy="38" r="4" fill="#fff"/><circle cx="9" cy="52" r="4" fill="#fff"/><circle cx="25" cy="52" r="4" fill="#fff"/><circle cx="17" cy="68" r="4" fill="#FFC400"/></g></svg>`;
-const cartStream = () => `<svg class="toon" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a phone and a laptop with a play button"><rect width="300" height="200" fill="#F9D9DF"/>
-  <rect x="38" y="30" width="170" height="108" rx="10" fill="#2A0F2E"/><rect x="46" y="38" width="154" height="92" rx="5" fill="#88004C"/><circle cx="123" cy="84" r="26" fill="#fff"/><path d="M114 70 L140 84 L114 98Z" fill="#B60025"/><path d="M20 138 H226 l-10 14 H30z" fill="#6A003B"/>
-  <g transform="translate(228 52) rotate(8)"><rect width="52" height="92" rx="10" fill="#2A0F2E"/><rect x="5" y="9" width="42" height="70" rx="4" fill="#65006E"/><circle cx="26" cy="44" r="12" fill="#fff"/><path d="M22 38 L33 44 L22 50Z" fill="#B60025"/><circle cx="26" cy="85" r="3" fill="#fff"/></g>
-  <g fill="#FFC400"><path d="M258 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g></svg>`;
+const cartTV = () => `<svg class="toon" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a TV and a remote control"><rect width="300" height="200" fill="#DAFADE"/>
+  <rect x="40" y="22" width="190" height="124" rx="14" fill="#12293A"/><rect x="50" y="32" width="170" height="104" rx="8" fill="#153951"/>
+  <circle cx="104" cy="80" r="18" fill="#E8B88A"/><path d="M76 124 Q104 92 132 124Z" fill="#276884"/><circle cx="170" cy="82" r="18" fill="#F6D0A8"/><path d="M142 124 Q170 94 198 124Z" fill="#1A4561"/>
+  <path d="M110 22 L88 4 M150 22 L174 4" stroke="#12293A" stroke-width="4" stroke-linecap="round"/><rect x="100" y="146" width="70" height="10" rx="4" fill="#1A4561"/><rect x="80" y="156" width="110" height="8" rx="4" fill="#15384F"/>
+  <g transform="translate(246 70) rotate(12)"><rect width="34" height="86" rx="10" fill="#12293A"/><circle cx="17" cy="16" r="7" fill="#60D399"/><circle cx="9" cy="38" r="4" fill="#fff"/><circle cx="25" cy="38" r="4" fill="#fff"/><circle cx="9" cy="52" r="4" fill="#fff"/><circle cx="25" cy="52" r="4" fill="#fff"/><circle cx="17" cy="68" r="4" fill="#42B1A1"/></g></svg>`;
+const cartStream = () => `<svg class="toon" viewBox="0 0 300 200" role="img" aria-label="Cartoon of a phone and a laptop with a play button"><rect width="300" height="200" fill="#DAFADE"/>
+  <rect x="38" y="30" width="170" height="108" rx="10" fill="#12293A"/><rect x="46" y="38" width="154" height="92" rx="5" fill="#1A4561"/><circle cx="123" cy="84" r="26" fill="#fff"/><path d="M114 70 L140 84 L114 98Z" fill="#276884"/><path d="M20 138 H226 l-10 14 H30z" fill="#15384F"/>
+  <g transform="translate(228 52) rotate(8)"><rect width="52" height="92" rx="10" fill="#12293A"/><rect x="5" y="9" width="42" height="70" rx="4" fill="#153951"/><circle cx="26" cy="44" r="12" fill="#fff"/><path d="M22 38 L33 44 L22 50Z" fill="#276884"/><circle cx="26" cy="85" r="3" fill="#fff"/></g>
+  <g fill="#42B1A1"><path d="M258 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g></svg>`;
 
 /* ============================================================
    Content data
@@ -355,14 +355,14 @@ const SLIDES = [
         { s: 'Ana', t: 'Oh no! Friday is the day [[key|when]] I watch a good film. You can come!' },
         { s: 'Leo', t: 'Great! Is the actor [[key|who]] plays the detective good?' },
         { s: 'Ana', t: 'He is great, and the ending is [[key|surprising]]. I was very [[key|surprised]]!' }
-      ], { right: 'Ana', avatars: { Leo: mFace('interested', { skin: SKINS[1], hair: '#2A1A10', shirt: '#88004C' }), Ana: mFace('excited', { shirt: '#B60025' }) }, title: 'Ana and Leo', compact: true })}
+      ], { right: 'Ana', avatars: { Leo: mFace('interested', { skin: SKINS[1], hair: '#2A1A10', shirt: '#1A4561' }), Ana: mFace('excited', { shirt: '#276884' }) }, title: 'Ana and Leo', compact: true })}
 
       <h2 style="margin:26px 0 4px">${ic('number-circle-one')} Part 1: describe it</h2>
       <div class="face-row2">
         <figure>${mFace('bored')}<figcaption>bored<small>The film is boring.</small></figcaption></figure>
-        <figure>${mFace('excited', { skin: SKINS[1], hair: '#2A1A10', shirt: '#B60025' })}<figcaption>excited<small>The story is exciting.</small></figcaption></figure>
-        <figure>${mFace('scared', { skin: SKINS[2], hair: '#6B2A12', shirt: '#88004C' })}<figcaption>scared<small>The film is scary.</small></figcaption></figure>
-        <figure>${mFace('surprised', { skin: SKINS[3], hair: '#271F36', shirt: '#4E0055' })}<figcaption>surprised<small>The ending is surprising.</small></figcaption></figure>
+        <figure>${mFace('excited', { skin: SKINS[1], hair: '#2A1A10', shirt: '#276884' })}<figcaption>excited<small>The story is exciting.</small></figcaption></figure>
+        <figure>${mFace('scared', { skin: SKINS[2], hair: '#6B2A12', shirt: '#1A4561' })}<figcaption>scared<small>The film is scary.</small></figcaption></figure>
+        <figure>${mFace('surprised', { skin: SKINS[3], hair: '#271F36', shirt: '#143145' })}<figcaption>surprised<small>The ending is surprising.</small></figcaption></figure>
       </div>
       <p class="lead big"><b>Look at the examples in each group.</b> What do you notice about the highlighted words?</p>
       <div class="pt-grid2">
@@ -750,3 +750,20 @@ Useful patterns
       trends      Streaming has become very popular. / People have been watching more films at home.
    Vocabulary: comedy, horror, romance, action, sci-fi, animated film, documentary, thriller; series, soap opera, reality show, game show, talk show, the news, cartoon; novel, biography, comic book, fairy tale, mystery, author.
 `;
+
+/* Palette (all Basic 2 classes): Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC */
+(() => {
+  const L = 'body.smart[data-lesson="basic_two_week_nine"]';
+  const dark = { warm: '#2A7F81', pres: '#3E9E74', prac: '#4DAE62', prod: '#3E9E74' };
+  const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
+${L} .btn:not(.ghost):not(.line), ${L} .tool:not(.ghost), ${L} .nav-btn.primary, ${L} .kicker-chip,
+${L} .notes-body .when, ${L} .prow.top .num, ${L} .steps li.done::before, ${L} .opt.selected .letter,
+${L} .mcard.sel .tagnum, ${L} .gf-opts button.on, ${L} .conf button.on, ${L} .progress button.current > span,
+${L} .so-tip .so-av, ${L} .so-class span.topic, ${L} .tile-head .tile-n, ${L} .mock-tab.on, ${L} .icon-badge { color: var(--ink); text-shadow: none; }
+${L} .scoreboard b { color: var(--ink); }
+`;
+  const st = document.createElement('style');
+  st.id = 'palette-basic2';
+  st.textContent = css;
+  document.head.appendChild(st);
+})();

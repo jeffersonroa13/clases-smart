@@ -24,26 +24,26 @@ const CLIPS = {
    start / dur in minutes from lesson start
    ============================================================ */
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#A14DA0', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#7E1F86', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#8CA0D7', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#9D79BC', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#38A3A5', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#57CC99', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#80ED99', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#57CC99', icon: 'chats-teardrop' }
 };
 
-// Palette: Baby Blue Ice #91C4F2 · Wisteria Blue #8CA0D7 · Amethyst Smoke #9D79BC · Amethyst #A14DA0 · Dark Magenta #7E1F86
+// Palette: Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#E4EEFA',
-  '--surface-2': '#EEF5FD',
-  '--line': '#DCD3EC',
-  '--line-strong': '#C4B5DF',
-  '--muted': '#5E5873',
-  '--ink': '#24163A',
-  '--sun': '#DCEBFB',
-  '--key-bg': '#D3E6FA',
-  '--brand': '#7E1F86',
-  '--brand-dark': '#5A1460',
-  '--blob-2': '#91C4F2',
+  '--dots': '#DDF5E3',
+  '--surface-2': '#F0FBF3',
+  '--line': '#CDEBD6',
+  '--line-strong': '#9FD9B8',
+  '--muted': '#46606F',
+  '--ink': '#12293A',
+  '--sun': '#C7F9CC',
+  '--key-bg': '#C7F9CC',
+  '--brand': '#22577A',
+  '--brand-dark': '#163D57',
+  '--blob-2': '#80ED99',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
@@ -558,3 +558,20 @@ Collocations
    have a good time
    set the table
 `;
+
+/* Palette (all Basic 2 classes): Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC */
+(() => {
+  const L = 'body.smart[data-lesson="basic_two_week_five"]';
+  const dark = { warm: '#2A7F81', pres: '#3E9E74', prac: '#4DAE62', prod: '#3E9E74' };
+  const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
+${L} .btn:not(.ghost):not(.line), ${L} .tool:not(.ghost), ${L} .nav-btn.primary, ${L} .kicker-chip,
+${L} .notes-body .when, ${L} .prow.top .num, ${L} .steps li.done::before, ${L} .opt.selected .letter,
+${L} .mcard.sel .tagnum, ${L} .gf-opts button.on, ${L} .conf button.on, ${L} .progress button.current > span,
+${L} .so-tip .so-av, ${L} .so-class span.topic, ${L} .tile-head .tile-n, ${L} .mock-tab.on, ${L} .icon-badge { color: var(--ink); text-shadow: none; }
+${L} .scoreboard b { color: var(--ink); }
+`;
+  const st = document.createElement('style');
+  st.id = 'palette-basic2';
+  st.textContent = css;
+  document.head.appendChild(st);
+})();

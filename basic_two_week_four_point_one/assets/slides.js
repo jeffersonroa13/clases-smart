@@ -25,26 +25,26 @@ const OFFICE_CHAT = [
    start / dur in minutes from lesson start
    ============================================================ */
 const SECTIONS = {
-  warm: { name: 'Warm-up', color: '#C1121F', icon: 'fire' },
-  pres: { name: 'Presentation', color: '#003049', icon: 'magnifying-glass' },
-  prac: { name: 'Practice', color: '#669BBC', icon: 'pencil-simple-line' },
-  prod: { name: 'Production', color: '#780000', icon: 'chats-teardrop' }
+  warm: { name: 'Warm-up', color: '#38A3A5', icon: 'fire' },
+  pres: { name: 'Presentation', color: '#57CC99', icon: 'magnifying-glass' },
+  prac: { name: 'Practice', color: '#80ED99', icon: 'pencil-simple-line' },
+  prod: { name: 'Production', color: '#57CC99', icon: 'chats-teardrop' }
 };
 
-// Palette: Molten Lava #780000 · Brick Red #C1121F · Papaya Whip #FDF0D5 · Deep Space Blue #003049 · Steel Blue #669BBC
+// Palette: Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC
 const THEME = {
   '--bg': '#FFFFFF',
-  '--dots': '#E9EEF2',
-  '--surface-2': '#FDF0D5',
-  '--line': '#EFDDBB',
-  '--line-strong': '#E2C998',
-  '--muted': '#5C6470',
-  '--ink': '#14212B',
-  '--sun': '#FDF0D5',
-  '--key-bg': '#D9E7F1',
-  '--brand': '#003049',
-  '--brand-dark': '#001A28',
-  '--blob-2': '#C1121F',
+  '--dots': '#DDF5E3',
+  '--surface-2': '#F0FBF3',
+  '--line': '#CDEBD6',
+  '--line-strong': '#9FD9B8',
+  '--muted': '#46606F',
+  '--ink': '#12293A',
+  '--sun': '#C7F9CC',
+  '--key-bg': '#C7F9CC',
+  '--brand': '#22577A',
+  '--brand-dark': '#163D57',
+  '--blob-2': '#80ED99',
   '--title-font': '"Fredoka", "Nunito", system-ui, sans-serif',
   '--title-weight': '600'
 };
@@ -554,3 +554,20 @@ Useful patterns
    Say no:    Sorry, I can't. I'm busy. · I'm sorry, but I can't + a reason.
    Friendly: can  →  polite: could / would  →  very polite: would you mind
 `;
+
+/* Palette (all Basic 2 classes): Baltic Blue #22577A · Tropical Teal #38A3A5 · Emerald #57CC99 · Light Green #80ED99 · Tea Green #C7F9CC */
+(() => {
+  const L = 'body.smart[data-lesson="basic_two_week_four_point_one"]';
+  const dark = { warm: '#2A7F81', pres: '#3E9E74', prac: '#4DAE62', prod: '#3E9E74' };
+  const css = Object.entries(dark).map(([k, v]) => `${L}[data-section="${k}"] { --accent-dark: ${v}; }`).join('\n') + `
+${L} .btn:not(.ghost):not(.line), ${L} .tool:not(.ghost), ${L} .nav-btn.primary, ${L} .kicker-chip,
+${L} .notes-body .when, ${L} .prow.top .num, ${L} .steps li.done::before, ${L} .opt.selected .letter,
+${L} .mcard.sel .tagnum, ${L} .gf-opts button.on, ${L} .conf button.on, ${L} .progress button.current > span,
+${L} .so-tip .so-av, ${L} .so-class span.topic, ${L} .tile-head .tile-n, ${L} .mock-tab.on, ${L} .icon-badge { color: var(--ink); text-shadow: none; }
+${L} .scoreboard b { color: var(--ink); }
+`;
+  const st = document.createElement('style');
+  st.id = 'palette-basic2';
+  st.textContent = css;
+  document.head.appendChild(st);
+})();
