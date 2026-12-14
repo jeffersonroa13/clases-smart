@@ -21,23 +21,24 @@ The clock in the top bar starts the lesson timer. It turns green when you are ah
 
 ## Audio
 
-All clips are pre-recorded MP3s in `audio/`, made with macOS voices, so they sound the same on any computer:
+All clips are pre-recorded MP3s in `audio/`, made with natural neural voices (Microsoft Edge TTS), so they sound the same on any computer:
 
 | Role | Voice | Used in |
 | --- | --- | --- |
-| American female | Ava (Premium) | W1, the woman in P3, the interviewer in E1, I1 (speaker B), A2, A5 |
-| American female 2 | Allison (Enhanced) | P1, A3 |
-| American male | Alex | G1, Tomás in E1, A4 |
-| British male | Daniel (Enhanced) | S1, P2, I1 (speaker A), the man in P3, A1 |
+| American female | Ava | W1, the woman in P3, the interviewer in E1, I1 (speaker B), A2, A5 |
+| American female 2 | Emma | P1, A3 |
+| American male | Andrew | G1, Tomás in E1, A4 |
+| British male | Ryan | S1, P2, I1 (speaker A), the man in P3, A1 |
 
-To change a script or a voice, edit `CLIPS` in `assets/slides.js` (or `VOICES` in `shared/tools/generate-audio.js`), then regenerate from the project root:
+To change a script or a voice, edit `CLIPS` in `assets/slides.js` (or `VOICES` in `shared/tools/generate-audio-neural.py`), then regenerate from the project root:
 
 ```sh
-node shared/tools/generate-audio.js linguaskill_listening          # all clips
-node shared/tools/generate-audio.js linguaskill_listening E1 A4    # only some clips
+pip install edge-tts                                                     # once
+python3 shared/tools/generate-audio-neural.py linguaskill_listening          # all clips
+python3 shared/tools/generate-audio-neural.py linguaskill_listening E1 A4    # only some clips
 ```
 
-This needs macOS (`say`) and `ffmpeg`. Extra voices can be downloaded free in System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.
+This needs an internet connection, `ffmpeg` and Google Chrome (it reads the scripts from `slides.js`). The older macOS-voice tool (`shared/tools/generate-audio.js`) still works for other lessons.
 
 Each player has:
 

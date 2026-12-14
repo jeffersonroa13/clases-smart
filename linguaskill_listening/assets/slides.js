@@ -4,30 +4,30 @@
    Audio scripts
    v = voice role: f (American female), m (British male),
        f2 (Australian female), f3 (American female 2), m2 (American male)
-   Recorded MP3s live in audio/ (node tools/generate-audio.js).
+   Recorded MP3s live in audio/ (python3 shared/tools/generate-audio-neural.py).
    ============================================================ */
 const CLIPS = {
   W1: {
-    title: 'Mystery clip: who, where, how?', level: 'B2', length: '24 s', rate: 1,
+    title: 'Mystery clip: who, where, how?', level: 'B2', length: '25 s', rate: 1,
     lines: [{ v: 'f', t: "Right, so, if everyone could just [[key|grab a seat]]... I know some of you have come straight from the airport, so thanks for making it. Before we start, a quick bit of [[key|housekeeping]]: the fire exits are at the back, and coffee will be served outside at eleven. Our [[key|first speaker]] has been delayed, [[key|unfortunately]], so we're going to [[key|swap things round]] a little and start with the [[key|panel discussion]] instead." }]
   },
   G1: {
-    title: 'Gist clip: a difficult decision', level: 'B2', length: '19 s', rate: .95,
+    title: 'Gist clip: a difficult decision', level: 'B2', length: '17 s', rate: .95,
     lines: [{ v: 'm2', t: "I've been [[key|going back and forth]] on this for weeks. The salary's better, no question, and the office is closer to home. But I'd be leaving a team I really like, and I'm not sure the new role would challenge me. I suppose I just need to [[key|make a decision]] and stop overthinking it." }]
   },
   S1: {
-    title: 'Detail clip: when is the meeting?', level: 'B2', length: '13 s', rate: 1,
+    title: 'Detail clip: when is the meeting?', level: 'B2', length: '14 s', rate: 1,
     lines: [{ v: 'm', t: "We'd pencilled it in for [[mr|Tuesday]], [[key|but]] half the team are at the trade fair then, so it's going to be [[mr|Thursday]]. [[key|Oh, no, sorry]], Thursday's the holiday. [[key|Friday morning, then]], first thing." }]
   },
   I1: {
-    title: 'Inference clip: the new restaurant', level: 'C1', length: '4 s', rate: .95,
+    title: 'Inference clip: the new restaurant', level: 'C1', length: '8 s', rate: .95,
     lines: [
       { s: 'A', v: 'm', t: 'So how was the new restaurant?' },
       { s: 'B', v: 'f', t: '[[key|Well...]] the [[key|view]] was lovely.' }
     ]
   },
   P1: {
-    title: 'Voicemail', level: 'B2', length: '23 s', rate: 1,
+    title: 'Voicemail', level: 'B2', length: '26 s', rate: 1,
     lines: [{
       v: 'f3',
       t: "Hi, this is Laura Méndez. I've got a dental check-up booked with Dr Patel on Thursday at ten. I'm afraid something's come up at work and [[mr|I won't make it in the morning after all]]. [[key|I definitely still want to come in this week]], though. Is there any chance of [[key|something in the afternoon]], say after three? [[wm|Sorry for the short notice]]. You can reach me on 07700 900482. Thanks.",
@@ -35,11 +35,11 @@ const CLIPS = {
     }]
   },
   P2: {
-    title: 'Training course', level: 'B2+', length: '23 s', rate: 1,
+    title: 'Training course', level: 'B2+', length: '26 s', rate: 1,
     lines: [{ v: 'm', t: "[[wm|Everyone told me the online modules would be the highlight]], and they were well designed, I'll give them that. [[ws|The group discussions were lively too, if a bit chaotic at times]]. But honestly, [[key|what made the difference for me]] was [[key|sitting down one-to-one with Marta]] at the end of each week. She'd go through everything I'd done and [[key|point out exactly where I was going wrong]]. That's what I've actually taken back to the office." }]
   },
   P3: {
-    title: 'New office layout', level: 'C1', length: '28 s', rate: 1.05,
+    title: 'New office layout', level: 'C1', length: '33 s', rate: 1.05,
     lines: [
       { s: 'Man', v: 'm', t: 'So, what do you make of the open-plan thing, then?' },
       { s: 'Woman', v: 'f', t: "Well, it certainly looks impressive. Very light. [[key|I'm sure it'll photograph beautifully for the annual report]]." },
@@ -50,7 +50,7 @@ const CLIPS = {
     ]
   },
   E1: {
-    title: 'Radio interview: the repair café', level: 'B2–C1', length: '2 min 15 s', rate: 1,
+    title: 'Radio interview: the repair café', level: 'B2–C1', length: '2 min 7 s', rate: 1,
     lines: [
       { s: 'Interviewer', v: 'f', t: "My guest today is Tomás Ferreira, who set up one of the city's first repair cafés, places where volunteers help people fix broken things for free. Tomás, how did it all start?" },
       { s: 'Tomás', v: 'm2', t: "Honestly, by accident. [[wm|I'd been made redundant from an engineering firm]], so I had a lot of time on my hands. [[mr|My neighbour's toaster had died, and she was about to throw it away]]. I took it apart on my kitchen table, and [[key|it was a two-euro fuse. That got me thinking]] about how much we throw out simply because we don't know what's wrong." },
@@ -66,12 +66,99 @@ const CLIPS = {
       { s: 'Tomás', v: 'm2', t: "We're talking to two secondary schools about running sessions with teenagers. If we can reach people [[key|before the habit of throwing things away sets in]], I think that's worth more than anything we fix on a Saturday." }
     ]
   },
-  A1: { title: 'Clip 1', level: 'C1', length: '4 s', rate: .9, lines: [{ v: 'm', t: 'Oh, brilliant. Another meeting that could have been an email.' }] },
+  A1: { title: 'Clip 1', level: 'C1', length: '6 s', rate: .9, lines: [{ v: 'm', t: 'Oh, brilliant. Another meeting that could have been an email.' }] },
   A2: { title: 'Clip 2', level: 'C1', length: '5 s', rate: .95, lines: [{ v: 'f', t: "I wouldn't go so far as to call it a disaster, but I won't be recommending it." }] },
   A3: { title: 'Clip 3', level: 'C1', length: '4 s', rate: .95, lines: [{ v: 'f3', t: "I'd been dreading it, to be honest, but it was over before I knew it." }] },
-  A4: { title: 'Clip 4', level: 'C1', length: '4 s', rate: .85, lines: [{ v: 'm2', t: "Well... it's certainly... ambitious." }] },
+  A4: { title: 'Clip 4', level: 'C1', length: '7 s', rate: .85, lines: [{ v: 'm2', t: "Well... it's certainly... ambitious." }] },
   A5: { title: 'Clip 5', level: 'C1', length: '5 s', rate: 1, lines: [{ v: 'f', t: "You could've told me you'd already booked it. I've just spent an hour comparing prices." }] }
 };
+
+/* Slide 17: the six extended-listening questions (also shown on the full-screen question wall). */
+const E1Q = [
+  { s: 'The idea for the café', q: 'What first gave Tomás the idea for the repair café?', o: { A: 'He wanted to use his engineering skills in a new career.', B: 'A neighbour asked him to help her with a broken appliance.', C: 'He found out how small the fault in a discarded item was.' }, a: 'C', k: 'it was a two-euro fuse. That got me thinking', w: { A: 'Redundancy gave him time, not a career plan.', B: 'She was about to throw it away; she didn’t ask.', C: 'A tiny fault, an item nearly thrown away: that started it.' } },
+  { s: 'Why every other Saturday', q: 'Why are sessions held every other Saturday?', o: { A: 'There wasn’t enough demand for weekly sessions.', B: 'Volunteers couldn’t keep up a weekly schedule.', C: 'The venue is only available every two weeks.' }, a: 'B', k: 'the volunteers burnt out pretty quickly', w: { A: '“We had plenty of people coming” contradicts it.', B: '“Burnt out” = couldn’t keep it up.', C: 'The venue is never mentioned.' } },
+  { s: 'Phones and laptops', q: 'What does Tomás say about phones and laptops?', o: { A: 'They are the items people bring most often.', B: 'The way they are made makes repair difficult.', C: 'Volunteers don’t have the skills to repair them.' }, a: 'B', k: 'Manufacturers glue everything shut', w: { A: '“You’d expect…” sets up an idea he rejects. Lamps and appliances are the bulk.', B: 'Design (glue) is the problem.', C: 'He blames the design, not the volunteers.' } },
+  { s: 'The story of the radio', q: 'Tomás tells the story of the radio to show that…', o: { A: 'repairs can matter for emotional reasons.', B: 'most faults are simpler than people think.', C: 'older people benefit most from the café.' }, a: 'A', k: 'it’s not really about the objects', w: { A: 'The man’s silent half hour and the late wife: emotion is the point.', B: 'The simple wire is true but not the point of the story.', C: 'The man’s age is a detail, not the message.' } },
+  { s: 'Reply to the critics', q: 'How does Tomás respond to critics of repair cafés?', o: { A: 'He questions the figures they use.', B: 'He accepts part of their point but stresses long-term impact.', C: 'He says reducing waste was never the café’s aim.' }, a: 'B', k: 'They’re not entirely wrong… That’s where the change happens', w: { A: 'He accepts the figures: “a drop in the ocean”.', B: '“Not entirely wrong” = partly agree; “but… slowly” = long-term change.', C: 'He never says waste isn’t the aim.' } },
+  { s: 'Plans with schools', q: 'What does Tomás hope to achieve with schools?', o: { A: 'Train teenagers for jobs in the repair industry.', B: 'Stop wasteful habits before they develop.', C: 'Find a new generation of volunteers.' }, a: 'B', k: 'before the habit of throwing things away sets in', w: { A: 'Jobs are never mentioned.', B: '“Before the habit… sets in” = before it develops.', C: 'Volunteers aren’t mentioned here.' } }
+];
+
+/* Full-screen "question wall": all six questions at once, readable on a shared screen (Google Meet). */
+const questionWall = (id, label) => `<button class="btn" data-wall="${id}">${ic('corners-out')} Show all 6 questions on one screen</button>
+<div class="qwall" data-qwall="${id}" hidden>
+  <div class="qw-top"><b class="qw-title">${label}</b>${timerDemo(45, 'Preparation · 45 s', 'Read all six questions and options.')}<button class="btn ghost" data-qw-close>${ic('x')} Close</button></div>
+  <div class="qw-grid">${E1Q.map((x, i) => `<div class="qw-card"><p class="qw-q"><b>${i + 1}</b>${x.q}</p>${Object.entries(x.o).map(([k, t]) => `<p class="qw-o"><b>${k}</b><span>${t}</span></p>`).join('')}</div>`).join('')}</div>
+</div>`;
+function mountQuestionWall(root) {
+  $$('[data-wall]', root).forEach(btn => {
+    const wall = $(`[data-qwall="${btn.dataset.wall}"]`, root);
+    const home = wall.parentNode;
+    let watch = null;
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    function close() {
+      wall.hidden = true;
+      if (home.isConnected) home.appendChild(wall); else wall.remove();
+      document.removeEventListener('keydown', esc, true);
+      clearInterval(watch);
+    }
+    // The slide area is transformed, so the wall lives in <body> while it is open (a true full-screen overlay).
+    btn.addEventListener('click', () => {
+      document.body.appendChild(wall);
+      wall.hidden = false;
+      document.addEventListener('keydown', esc, true);
+      watch = setInterval(() => { if (!btn.isConnected) close(); }, 300); // the slide changed while the wall was open
+    });
+    $('[data-qw-close]', wall).addEventListener('click', close);
+  });
+}
+(() => {
+  const css = `
+.qwall { position: fixed; inset: 0; z-index: 45; background: var(--bg); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding: 14px 20px 18px; }
+.qwall[hidden] { display: none; }
+.qw-top { display: flex; align-items: center; gap: 16px; }
+.qw-top .timer { flex: 1; margin: 0; padding: 8px 16px; }
+.qw-title { font-size: 20px; white-space: nowrap; }
+.qw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; min-height: 0; }
+.qw-card { background: var(--surface); border: 2px solid var(--line-strong); border-radius: 18px; box-shadow: 0 4px 0 var(--line-strong); padding: 12px 16px; display: grid; align-content: start; gap: 6px; overflow: hidden; font-size: clamp(13px, min(1.45vw, 2.5vh), 24px); line-height: 1.3; }
+.qw-card p { margin: 0; }
+.qw-q { font-weight: 800; color: var(--ink); display: flex; gap: 8px; align-items: flex-start; }
+.qw-q b { flex: none; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--prac); color: #fff; font-size: .85em; }
+.qw-o { display: flex; gap: 8px; align-items: flex-start; background: var(--surface-2); border-radius: 10px; padding: 4px 10px; }
+.qw-o b { flex: none; color: var(--prac); }
+`;
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+})();
+
+/* ============================================================
+   Distractors: every wrong option of the three "Listen and select" tasks (slides 13-15)
+   and the trap type behind it. Used on slides 13, 14, 15 and again on the summary (16).
+   ============================================================ */
+const TRAPS = {
+  wm: ['Word match', 'Repeats words you hear, but the meaning is different'],
+  mr: ['Mentioned but rejected', 'Said, then corrected or contradicted'],
+  ws: ['Wrong speaker / partial', 'The other speaker’s idea, or only a small part']
+};
+const DISTRACTORS = {
+  P1: { slide: 13, title: 'Voicemail', q: 'Why is she calling?', answer: 'B · to change the time of an appointment', items: [
+    { o: 'A', opt: 'to cancel a booking', trap: 'mr', hear: '“I won’t make it in the morning after all”', why: 'It sounds like cancelling, but she corrects it straight away: “I definitely still want to come in this week.”' },
+    { o: 'C', opt: 'to complain about a service', trap: 'wm', hear: '“Sorry for the short notice”', why: 'Problem words (“something’s come up”, “sorry”) sound like a complaint, but she is apologizing, not complaining.' }] },
+  P2: { slide: 14, title: 'Training course', q: 'What was the most useful part?', answer: 'B · the feedback from the trainer', items: [
+    { o: 'A', opt: 'the online modules', trap: 'wm', hear: '“Everyone told me the online modules would be the highlight”', why: 'The exact words are in the audio, but they are other people’s opinion. He says what “made the difference” was something else.' },
+    { o: 'C', opt: 'the group discussions', trap: 'ws', hear: '“The group discussions were lively too, if a bit chaotic at times”', why: 'Only a partial, mixed opinion (“lively… a bit chaotic”). It is not “the most useful”.' }] },
+  P3: { slide: 15, title: 'New office layout', q: 'What is the woman’s main feeling?', answer: 'B · staff should have been consulted earlier', items: [
+    { o: 'A', opt: 'wants to try it before judging', trap: 'mr', hear: '“I’m not saying it won’t work”', why: 'A polite softener at the end. Her main feeling is the complaint about not being asked.' },
+    { o: 'C', opt: 'worried it will reduce productivity', trap: 'ws', hear: '“We’ll get more done without all those walls”', why: 'The man says this, and he says productivity will go up. The woman does not disagree about it.' }] }
+};
+const trapTag = t => `<span class="mk mk-${t}">${TRAPS[t][0]}</span>`;
+/* A card with the clip's distractors, hidden behind a button so students answer first. */
+const distractorCard = id => reveal('Show the distractors', `<div class="card tint"><h4>Distractors in this clip</h4>
+  <p class="small">Correct answer: <b>${DISTRACTORS[id].answer}</b>. Each wrong option has a trap:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Option</th><th>Trap</th><th>What you hear</th><th>Why it is wrong</th></tr>
+    ${DISTRACTORS[id].items.map(d => `<tr><td><b>${d.o}</b> ${d.opt}</td><td>${trapTag(d.trap)}</td><td><i>${d.hear}</i></td><td>${d.why}</td></tr>`).join('')}
+  </table></div></div>`, 'btn line');
 
 /* ============================================================
    Slides
@@ -508,7 +595,7 @@ const SLIDES = [
       <div class="row"><span class="tag b2">B2</span><span class="tag">Gist & purpose</span></div>
       <h1>Listen and select <em>1</em></h1>
       <div class="split">
-        <div style="display:grid;gap:14px">${player('P1', { preview: 10 })}${transcript('P1')}</div>
+        <div style="display:grid;gap:14px">${timerDemo(10, 'Preparation · 10 s', 'Read the question and options. At the chime, play the clip.')}${player('P1', { preview: 10 })}${transcript('P1')}</div>
         ${mcq({
           id: 'p1', q: 'You hear a woman leaving a voicemail. Why is she calling?',
           options: { A: 'to cancel a booking', B: 'to change the time of an appointment', C: 'to complain about a service' },
@@ -516,13 +603,15 @@ const SLIDES = [
           why: { A: '“I won’t make it” sounds like cancelling, but “I definitely still want to come in” rules it out.', B: 'She keeps the appointment but asks for a different time.', C: '“Sorry” is her apology, not a complaint about the service.' }
         })}
       </div>
+      ${distractorCard('P1')}
       <div class="row"><button class="btn ghost" data-go="4">${ic('arrow-left')} Back to the task types (slide 5)</button></div>`,
     notes: `
       <p class="when">0:52–0:58 · 6 min · Explainer S1</p>
       <ul>
         <li>Before playing: “Which option will probably be the trap?” (most say A)</li>
-        <li>Exam mode. Chat waterfall after each listening. Confidence fingers.</li>
+        <li><b>Exam timing:</b> click <b>Start</b> on the 10-second preparation timer. Students read the question and options in silence. At the chime, press <b>Play</b> twice (or use <b>Exam mode</b> for the whole sequence: 10 s preview, listening, 5 s pause, listening). Chat waterfall after each listening. Confidence fingers.</li>
         <li>Reveal transcript: green = key, pink = mentioned but rejected, yellow = word match.</li>
+        <li>Click <b>Show the distractors</b>: option A is a <i>mentioned but rejected</i> trap, option C is a <i>word match</i> trap. Ask: “Which words almost made you choose it?”</li>
       </ul>
       <h4>If…</h4>
       <ul><li>Someone switched from A to B on the 2nd send: ask what made them change. Their answer teaches the group.</li></ul>`
@@ -536,6 +625,7 @@ const SLIDES = [
       <h1>Listen and select <em>2</em></h1>
       <div class="split">
         <div style="display:grid;gap:14px">
+          ${timerDemo(10, 'Preparation · 10 s', 'Read the question and options. At the chime, play the clip.')}
           ${player('P2', { preview: 10 })}
           <div class="card"><h4>Which words mean “feedback”?</h4>${chips('feedback', 'Type the words you heard…')}</div>
           ${transcript('P2')}
@@ -546,13 +636,16 @@ const SLIDES = [
           answer: 'B', key: 'what made the difference for me was sitting down one-to-one with Marta… point out exactly where I was going wrong',
           why: { A: 'Praised, but “everyone told me” shows it’s other people’s opinion. Exact word match = classic trap.', B: '“One-to-one with Marta… point out where I was going wrong” paraphrases “feedback from the trainer”.', C: '“Lively, if a bit chaotic” is a mixed opinion, not “most useful”.' }
         })}
-      </div>`,
+      </div>
+      ${distractorCard('P2')}`,
     notes: `
       <p class="when">0:58–1:04 · 6 min · Explainer S2</p>
       <ul>
+        <li><b>Exam timing:</b> start the 10-second preparation timer; students read the question and options in silence. At the chime, play the clip twice (or press <b>Exam mode</b>).</li>
         <li>Ask: “What’s the key question word?” (most useful)</li>
         <li>After answering: “The word ‘feedback’ never appears. Type the words that mean feedback.”</li>
         <li>Link to Strategy 3, step 2: matching words are often the trap.</li>
+        <li>Click <b>Show the distractors</b>: A is a <i>word match</i> trap (“online modules”), C is a <i>wrong speaker / partial</i> trap (a mixed opinion).</li>
       </ul>`
   },
 
@@ -564,10 +657,12 @@ const SLIDES = [
       <h1>Listen and select <em>3</em></h1>
       <div class="split">
         <div style="display:grid;gap:14px">
+          ${timerDemo(10, 'Preparation · 10 s', 'Read the question and options. At the chime, play the clip.')}
           ${player('P3', { preview: 10 })}
           <div class="card">
             <h4>“I’m sure it’ll photograph beautifully for the annual report.”</h4>
             ${choices('irony', [{ t: 'Compliment or criticism?', a: 'B', fb: 'Criticism. It praises how it <i>looks</i>, not how it <i>works</i>. That’s irony.' }], ['Compliment', 'Criticism'])}
+            <div class="row"><button class="btn ghost" data-reset-choices="irony">${ic('arrow-counter-clockwise')} Reset</button></div>
           </div>
           ${transcript('P3')}
         </div>
@@ -577,12 +672,14 @@ const SLIDES = [
           answer: 'B', key: 'it would’ve been nice if someone had asked… The survey went out after the builders had already started',
           why: { A: '“I’m not saying it won’t work” is a polite softener at the end, not her main feeling.', B: 'Two lines say staff weren’t asked in time.', C: 'Productivity is the man’s topic (“we’ll get more done”). She doesn’t disagree.' }
         })}
-      </div>`,
+      </div>
+      ${distractorCard('P3')}`,
     notes: `
       <p class="when">1:04–1:10 · 6 min · Explainer S3</p>
       <ul>
-        <li>Only 10 s: “What’s the difference between A, B and C?” (A = wait, B = process, C = result)</li>
+        <li><b>Exam timing:</b> start the 10-second preparation timer. Use only these 10 s to ask: “What’s the difference between A, B and C?” (A = wait, B = process, C = result). At the chime, play the clip twice (or press <b>Exam mode</b>).</li>
         <li>After answering, do the irony question.</li>
+        <li>Click <b>Show the distractors</b>: A is a <i>mentioned but rejected</i> trap (a polite softener), C is a <i>wrong speaker</i> trap (the man’s idea).</li>
       </ul>
       <h4>If the group splits</h4>
       <ul><li>Don’t reveal. One A-voter and one B-voter argue for 30 s each, then everyone sends again. Then check.</li></ul>`
@@ -594,16 +691,17 @@ const SLIDES = [
     body: () => `
       <h1>Distractor <em>clinic</em></h1>
       <p class="lead">Click every phrase that supports a <b>wrong</b> option. Then reveal the traps.</p>
-      <div class="table-wrap"><table>
-        <tr><th>Trap type</th><th>What it does</th><th>Example today</th></tr>
-        <tr><td><span class="mk mk-wm">Word match</span></td><td>Repeats words you hear, but the meaning is different</td><td>“online modules” (slide 14)</td></tr>
-        <tr><td><span class="mk mk-mr">Mentioned but rejected</span></td><td>Said, then corrected or contradicted</td><td>“won’t make it” vs “still want to come in” (slide 13)</td></tr>
-        <tr><td><span class="mk mk-ws">Wrong speaker / partial</span></td><td>The other speaker’s idea, or only a small part</td><td>“get more done”, said by the man (slide 15)</td></tr>
-      </table></div>
+      <p class="small">Three trap types: ${Object.keys(TRAPS).map(t => `${trapTag(t)} ${TRAPS[t][1].toLowerCase()}`).join(' · ')}.</p>
       <div class="clinic" style="display:grid;gap:14px">
         ${['P1', 'P2', 'P3'].map(id => `<div class="card"><span class="tag">${CLIPS[id].title}</span><div style="margin-top:10px">${transcriptHTML(id, true)}</div></div>`).join('')}
         <div class="row"><button class="btn" data-act="clinic">Reveal traps</button><button class="btn ghost" data-act="clinic-reset">Clear</button><span class="result" aria-live="polite"></span></div>
         <div style="display:none" data-legend>${legend()}</div>
+      </div>
+      <div class="card tint" data-summary style="display:none"><h4>Summary: every distractor in slides 13, 14 and 15</h4>
+      <div class="table-wrap"><table>
+        <tr><th>Clip</th><th>Wrong option</th><th>Trap</th><th>What you hear</th></tr>
+        ${['P1', 'P2', 'P3'].map(id => DISTRACTORS[id].items.map((d, i) => `<tr>${i ? '' : `<td rowspan="${DISTRACTORS[id].items.length}"><b>${DISTRACTORS[id].title}</b><br><span class="small muted">slide ${DISTRACTORS[id].slide}</span></td>`}<td><b>${d.o}</b> ${d.opt}</td><td>${trapTag(d.trap)}</td><td><i>${d.hear}</i></td></tr>`).join('')).join('')}
+      </table></div>
       </div>
       <div class="card"><h4>My personal rule</h4>${chips('rules', 'e.g. Wait for the “but”…')}</div>`,
     mount: root => {
@@ -618,6 +716,7 @@ const SLIDES = [
       $('[data-act=clinic]', clinic).addEventListener('click', () => {
         clinic.classList.add('revealed');
         $('[data-legend]', clinic).style.display = 'block';
+        $('[data-summary]', root).style.display = 'block';
         const traps = $$('.mk:not(.mk-key)', clinic);
         const found = traps.filter(t => t.classList.contains('marked')).length;
         const extra = $$('.marked', clinic).length - found;
@@ -627,6 +726,7 @@ const SLIDES = [
       $('[data-act=clinic-reset]', clinic).addEventListener('click', () => {
         clinic.classList.remove('revealed');
         $('[data-legend]', clinic).style.display = 'none';
+        $('[data-summary]', root).style.display = 'none';
         targets.forEach(t => t.classList.remove('marked'));
         result.textContent = '';
       });
@@ -635,7 +735,7 @@ const SLIDES = [
       <p class="when">1:10–1:18 · 8 min · Explainers S4, S5</p>
       <ul>
         <li>Give students annotation rights in your platform; each uses one colour and underlines trap phrases on your shared screen (2 min). Mirror their marks here by clicking.</li>
-        <li>Reveal. For each trap: “Which trap type is this?”</li>
+        <li>Reveal. The summary table appears with <b>every wrong option</b> of the three clips (two per clip: slides 13, 14 and 15) and its trap type. For each trap: “Which trap type is this? Which words almost made you choose it?”</li>
         <li>Chat waterfall: “Write your personal rule in one sentence.” Add the best as chips.</li>
       </ul>
       <h4>Push C1 students</h4>
@@ -649,25 +749,22 @@ const SLIDES = [
       <div class="row"><span class="tag b2">B2</span><span class="tag c1">C1</span><span class="tag">Extended listening · 6 questions</span></div>
       <h1>The <em>repair café</em> interview</h1>
       <p class="lead">You hear a radio interview with Tomás Ferreira, who set up a repair café. You have 45 seconds to read the questions.</p>
+      ${timerDemo(45, 'Preparation · 45 s', 'Read the six questions and options. At the chime, play the clip.')}
+      <div class="row" style="align-items:center">${questionWall('E1', 'The repair café interview · 6 questions')}<span class="small muted">Sharing your screen? Open the wall so everyone can read all six questions at once. Press Esc to close it.</span></div>
       <div class="row" style="justify-content:space-between">
         <div style="flex:1;min-width:280px">${player('E1', { preview: 45 })}</div>
         <div class="scoreboard" data-score="E1">Score <b>0/6</b></div>
       </div>
       <div class="grid-2">
-        ${[
-          { q: 'What first gave Tomás the idea for the repair café?', o: { A: 'He wanted to use his engineering skills in a new career.', B: 'A neighbour asked him to help her with a broken appliance.', C: 'He found out how small the fault in a discarded item was.' }, a: 'C', k: 'it was a two-euro fuse. That got me thinking', w: { A: 'Redundancy gave him time, not a career plan.', B: 'She was about to throw it away; she didn’t ask.', C: 'A tiny fault, an item nearly thrown away: that started it.' } },
-          { q: 'Why are sessions held every other Saturday?', o: { A: 'There wasn’t enough demand for weekly sessions.', B: 'Volunteers couldn’t keep up a weekly schedule.', C: 'The venue is only available every two weeks.' }, a: 'B', k: 'the volunteers burnt out pretty quickly', w: { A: '“We had plenty of people coming” contradicts it.', B: '“Burnt out” = couldn’t keep it up.', C: 'The venue is never mentioned.' } },
-          { q: 'What does Tomás say about phones and laptops?', o: { A: 'They are the items people bring most often.', B: 'The way they are made makes repair difficult.', C: 'Volunteers don’t have the skills to repair them.' }, a: 'B', k: 'Manufacturers glue everything shut', w: { A: '“You’d expect…” sets up an idea he rejects. Lamps and appliances are the bulk.', B: 'Design (glue) is the problem.', C: 'He blames the design, not the volunteers.' } },
-          { q: 'Tomás tells the story of the radio to show that…', o: { A: 'repairs can matter for emotional reasons.', B: 'most faults are simpler than people think.', C: 'older people benefit most from the café.' }, a: 'A', k: 'it’s not really about the objects', w: { A: 'The man’s silent half hour and the late wife: emotion is the point.', B: 'The simple wire is true but not the point of the story.', C: 'The man’s age is a detail, not the message.' } },
-          { q: 'How does Tomás respond to critics of repair cafés?', o: { A: 'He questions the figures they use.', B: 'He accepts part of their point but stresses long-term impact.', C: 'He says reducing waste was never the café’s aim.' }, a: 'B', k: 'They’re not entirely wrong… That’s where the change happens', w: { A: 'He accepts the figures: “a drop in the ocean”.', B: '“Not entirely wrong” = partly agree; “but… slowly” = long-term change.', C: 'He never says waste isn’t the aim.' } },
-          { q: 'What does Tomás hope to achieve with schools?', o: { A: 'Train teenagers for jobs in the repair industry.', B: 'Stop wasteful habits before they develop.', C: 'Find a new generation of volunteers.' }, a: 'B', k: 'before the habit of throwing things away sets in', w: { A: 'Jobs are never mentioned.', B: '“Before the habit… sets in” = before it develops.', C: 'Volunteers aren’t mentioned here.' } }
-        ].map((x, i) => mcq({ id: 'e1q' + (i + 1), group: 'E1', n: i + 1, q: x.q, options: x.o, answer: x.a, key: x.k, why: x.w })).join('')}
+        ${E1Q.map((x, i) => mcq({ id: 'e1q' + (i + 1), group: 'E1', n: i + 1, q: x.q, options: x.o, answer: x.a, key: x.k, why: x.w })).join('')}
       </div>
       ${transcript('E1', 'Reveal full transcript')}`,
+    mount: root => mountQuestionWall(root),
     notes: `
       <p class="when">1:18–1:36 · 18 min</p>
+      <p class="small"><b>Sharing your screen (Google Meet):</b> only two questions fit on a shared screen at a time. Click <b>Show all 6 questions on one screen</b>: a full-screen wall shows all six questions and options in a 3 × 2 grid, with its own 45-second preparation timer. Start the timer, let students read, then press <b>Close</b> (or Esc) and play the clip. Use the wall again between the listenings if students want to re-read.</p>
       <ul>
-        <li><b>1:18–1:21</b> Exam mode starts the 45 s preview. Stop after the preview if you want 2 extra min of group prediction: S1 owns Q1–2, S2 Q3, S3 Q4, S4 Q5, S5 Q6 (“What’s the difference between the options?”), then press Exam mode again.</li>
+        <li><b>1:18–1:21</b> Click <b>Start</b> on the 45-second preparation timer (students read the six questions and options in silence); at the chime, press <b>Play</b> twice, or use Exam mode, which runs the 45 s preview, the two listenings and the 5 s pause by itself. Stop after the preview if you want 2 extra min of group prediction: S1 owns Q1–2, S2 Q3, S3 Q4, S4 Q5, S5 Q6 (“What’s the difference between the options?”), then press Exam mode again.</li>
         <li><b>1:21–1:24</b> 1st listening. No pausing.</li>
         <li><b>1:24–1:25</b> First chat waterfall: everyone types all six letters in one message (e.g. “C B B A B B”), 3-2-1-send. Note split questions; don’t comment.</li>
         <li><b>1:25–1:28</b> 2nd listening: “Focus on your split questions.”</li>
@@ -688,6 +785,7 @@ const SLIDES = [
     body: () => `
       <h1>Transcript <em>forensics</em></h1>
       <p class="lead">Each question owner finds the signpost, the paraphrase and the trap. Reveal row by row.</p>
+      ${timerDemo(45, 'Preparation · 45 s', 'Read the questions again. At the chime, listen and check the signposts.')}
       ${player('E1', { preview: 45 })}
       <div class="table-wrap"><table>
         <tr><th>Q</th><th>Signpost</th><th>Paraphrase</th><th>Trap</th></tr>
@@ -705,6 +803,7 @@ const SLIDES = [
     notes: `
       <p class="when">1:36–1:44 · 8 min</p>
       <ul>
+        <li>Start the 45-second timer: students re-read the questions and the signposts they noted before replaying the clip if you want a third listen.</li>
         <li>Same owners as slide 17. Each fills the three columns aloud or by annotating (3 min).</li>
         <li>Round-robin report, 45 s each; others add one thing they would have missed.</li>
         <li>Chat waterfall on the “changed” question: shows the value of the 2nd listening.</li>
@@ -720,6 +819,7 @@ const SLIDES = [
       <div class="row"><span class="tag c1">C1 push</span><span class="tag">One listening only!</span></div>
       <h1>Attitude <em>speed round</em></h1>
       <p class="lead">How does the speaker feel? Type A, B or C in the chat after ONE listening. 3-2-1, send!</p>
+      ${timerDemo(45, 'Preparation · 45 s', 'Read the five questions and options. At the chime, play each clip once.')}
       <div class="grid-2">
         ${[
           ['A1', ['pleased', 'annoyed', 'surprised'], 'B', 'Sarcasm: “brilliant” said flat + “could have been an email”.'],
@@ -741,6 +841,7 @@ const SLIDES = [
     notes: `
       <p class="when">1:44–1:50 · 6 min · one clip per explainer</p>
       <ul>
+        <li><b>Exam timing:</b> start the 45-second preparation timer; students read the five questions and options in silence. At the chime, start the clips.</li>
         <li>Synthetic voices can’t do sarcasm well: <b>perform these live</b> or record your own (see README).</li>
         <li>Play once, chat waterfall (A, B or C), check: ~1 min per clip. The explainer names the clue (a word, a hedge, a contrast, a pause).</li>
       </ul>
