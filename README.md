@@ -12,6 +12,7 @@ shared/                       global styles and engine (used by every class)
   components.js               audio players, quizzes, polls, word walls, effects
   app.js                      navigation, clock, teacher notes, shortcuts
   tools/generate-audio.js     turns the scripts into MP3s with macOS voices
+  tools/generate-audio-neural.py  turns the scripts into MP3s with natural neural voices (Edge TTS)
 linguaskill_listening/        Linguaskill Listening workshop (B2–C1, 120 min)
 linguaskill_reading/          Linguaskill Reading workshop (B2–C1, 120 min)
 linguaskill_writing/          SMART ONLINE · Linguaskill Writing workshop (B2–C1, 100 min)
@@ -27,6 +28,9 @@ intermediate_two_week_eight/  SMART ONLINE · Intermediate 2, week 8 (Moving abr
 basic_two_week_six_point_one/  SMART ONLINE · Basic 2, week 6.1 (My computer crashed: purpose, compound nouns, imperatives)
 basic_two_week_six_point_two/  SMART ONLINE · Basic 2, week 6.2 (My computer crashed: first conditional, troubleshooting, design a gadget)
 basic_two_week_nine/          SMART ONLINE · Basic 2, week 9 (Movies, books and TV: participle adjectives, relative pronouns, present perfect simple and continuous)
+basic_two_week_ten/           SMART ONLINE · Basic 2, week 10 (Do it now: imperatives, negative imperatives, collocations, household activities)
+intermediate_two_week_one_point_one/  SMART ONLINE · Intermediate 2, week 1.1 (Friends, family and beyond: verbs followed by gerunds and infinitives, noun clauses after be)
+intermediate_two_week_one_point_two/  SMART ONLINE · Intermediate 2, week 1.2 (Friends, family and beyond: past modals and phrasal modals of obligation, modals with multiple uses)
 intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t make the same mistakes: time clauses, third conditional, purpose, reasons)
 intermediate_one_week_seven/   SMART ONLINE · Intermediate 1, week 7 (Express your point of view: past modals, anger idioms, tag questions, for and against)
 advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we work in: phrasal verbs at work, job interview)
@@ -36,6 +40,8 @@ advanced_week_three_point_one/ SMART ONLINE · Advanced C1, week 3.1 (Global iss
 advanced_week_three_point_two/ SMART ONLINE · Advanced C1, week 3.2 (Global issues: sentence adverbs, pop culture trends)
 advanced_week_four/            SMART ONLINE · Advanced C1, week 4 (Arts and entertainment: double comparatives, will and would for habits and general truths, both, either and neither)
 advanced_week_five_point_one/ SMART ONLINE · Advanced C1, week 5.1 (Health and fitness: required and optional relative pronouns, whom and whose)
+advanced_week_five_point_two/ SMART ONLINE · Advanced C1, week 5.2 (Health and fitness: as if, as though, as, the way and like; whenever, wherever, whoever and whatever)
+advanced_week_six_point_two/  SMART ONLINE · Advanced C1, week 6.2 (Funds and finances: the subjunctive, subject-verb agreement with quantifiers, money idioms)
 ```
 
 To open a class, double-click its `index.html`. When sharing a class, copy (or zip) the class folder **and** `shared/`, keeping them side by side.
