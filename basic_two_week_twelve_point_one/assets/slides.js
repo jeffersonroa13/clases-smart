@@ -49,8 +49,8 @@ ${L} .pf-credit { font-size: 12px; color: var(--muted); margin: 0; }
 ${L} .fb-card { border: 3px dashed #38A3A5; background: #C7F9CC; text-align: center; display: grid; gap: 10px; justify-items: center; }
 /* Slide 2: who said what */
 ${L} .sw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-${L} .sw-card { background: #fff; border: 3px solid #38A3A5; border-radius: 20px; box-shadow: 0 6px 0 #22577A; padding: 14px; display: grid; gap: 10px; justify-items: center; text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
-${L} .sw-card:hover { transform: translateY(-3px); }
+${L} .sw-card { background: #fff; border: 3px solid #38A3A5; border-radius: 20px; box-shadow: 0 6px 0 #22577A; padding: 14px; display: grid; gap: 10px; justify-items: center; text-align: center; font: inherit; color: var(--ink); }
+${L} .sw-play, ${L} .sw-show { width: 100%; justify-content: center; }
 ${L} .sw-av { font-size: 64px; line-height: 1; }
 ${L} .sw-name { font-weight: 800; font-size: 18px; color: #22577A; }
 ${L} .sw-name small { display: block; font-weight: 600; color: var(--muted); font-size: 13px; }
@@ -127,7 +127,21 @@ ${L} .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); g
 ${L} .tally button { border: 2px solid #38A3A5; background: #E0FBE4; border-radius: 14px; padding: 8px 6px; font: inherit; font-weight: 800; cursor: pointer; display: grid; gap: 2px; justify-items: center; color: var(--ink); }
 ${L} .tally button b { font-size: 28px; color: #22577A; font-family: var(--title-font); }
 ${L} .tally button small { font-weight: 600; color: var(--muted); }
-@media (max-width: 1000px) { ${L} .sw-grid, ${L} .rv-grid { grid-template-columns: 1fr 1fr; } ${L} .pf-stage { grid-template-columns: 1fr; } }
+/* Slide 4: sort by pattern */
+${L} .so-items { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; }
+${L} .so-chip { border: 2px solid #38A3A5; background: #fff; color: var(--ink); border-radius: 12px; padding: 7px 14px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 3px 0 #22577A; }
+${L} .so-chip:hover { transform: translateY(-2px); }
+${L} .so-chip.sel { background: #80ED99; border-color: #22577A; transform: translateY(-2px); }
+${L} .so-bins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+${L} .so-bin { border: 3px dashed #57CC99; background: #F0FBF3; border-radius: 16px; padding: 10px; display: grid; gap: 6px; align-content: start; min-height: 150px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+${L} .so-bin:hover { background: #C7F9CC; }
+${L} .so-bin b { color: #22577A; font-size: 16px; }
+${L} .so-bin small { color: var(--muted); font-weight: 600; }
+${L} .so-bin.no { animation: soshake .3s; border-color: #FB8500; }
+${L} .so-bin .so-in { background: #C7F9CC; border: 2px solid #57CC99; border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 15.5px; }
+@keyframes soshake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+${L} .so-msg { min-height: 24px; font-weight: 800; color: #22577A; margin: 6px 0 0; }
+@media (max-width: 1000px) { ${L} .so-bins { grid-template-columns: 1fr; } ${L} .sw-grid, ${L} .rv-grid { grid-template-columns: 1fr 1fr; } ${L} .pf-stage { grid-template-columns: 1fr; } }
 `;
   const st = document.createElement('style');
   st.textContent = css;
@@ -191,7 +205,11 @@ const CLIPS = {
     lines: [
       { s: 'Lucy', v: 'f3', t: 'Hi Dan, it’s Lucy. [[key|I’m waiting]] at the airport, and my phone is almost dead. [[key|My flight was late]], and [[key|I was sitting]] at the gate for two hours. [[key|Can you pick me up]] at six, please? [[key|Bring my coat]]. It’s cold here. And [[key|don’t forget]] the keys! [[key|I like]] our old car, so please drive it, not Dad’s new one. Thanks! Bye!' }
     ]
-  }
+  },
+  W1: { title: 'Ms. Green', level: 'A2', length: '3 s', rate: .95, lines: [{ s: 'Ms. Green', v: 'f4', t: 'Open your books, please.' }] },
+  W2: { title: 'Mr. Lee', level: 'A2', length: '4 s', rate: .95, lines: [{ s: 'Mr. Lee', v: 'm2', t: 'I’m working on a big project.' }] },
+  W3: { title: 'Dr. Ruiz', level: 'A2', length: '3 s', rate: .95, lines: [{ s: 'Dr. Ruiz', v: 'm', t: 'Drink more water.' }] },
+  W4: { title: 'Mom', level: 'A2', length: '4 s', rate: .95, lines: [{ s: 'Mom', v: 'f3', t: 'Can you help me with dinner?' }] }
 };
 const FC = [
   { q: 'What did Lucy say about the airport?', o: { A: 'She said she was waiting at the airport.', B: 'She said she waits at the airport.', C: 'She said she is waiting at the airport.' }, a: 'A', why: '“I’m waiting” → she was waiting. Present continuous → past continuous.' },
@@ -202,10 +220,32 @@ const FC = [
 
 /* Slide 2: who said what */
 const WHO = [
-  { av: '👩‍🏫', n: 'Ms. Green', r: 'the teacher', q: '“Open your books, please.”' },
-  { av: '👨‍💼', n: 'Mr. Lee', r: 'your boss', q: '“I’m working on a big project.”' },
-  { av: '🧑‍⚕️', n: 'Dr. Ruiz', r: 'the doctor', q: '“Drink more water.”' },
-  { av: '👩', n: 'Mom', r: 'at home', q: '“Can you help me with dinner?”' }
+  { av: '👩‍🏫', n: 'Ms. Green', r: 'the teacher', id: 'W1', v: 'f4', q: '“Open your books, please.”' },
+  { av: '👨‍💼', n: 'Mr. Lee', r: 'your boss', id: 'W2', v: 'm2', q: '“I’m working on a big project.”' },
+  { av: '🧑‍⚕️', n: 'Dr. Ruiz', r: 'the doctor', id: 'W3', v: 'm', q: '“Drink more water.”' },
+  { av: '👩', n: 'Mom', r: 'at home', id: 'W4', v: 'f3', q: '“Can you help me with dinner?”' }
+];
+
+/* Slide 3: match the quote with the report */
+const REQ_PAIRS = [
+  ['Anna: <b>“Can you help me, please?”</b>', 'Anna asked me <b>to help</b> her.'],
+  ['Tom: <b>“Could you close the door?”</b>', 'Tom asked me <b>to close</b> the door.'],
+  ['Dad: <b>“Will you pass the salt?”</b>', 'Dad asked me <b>to pass</b> the salt.'],
+  ['The teacher: <b>“Sit down!”</b>', 'The teacher told us <b>to sit</b> down.'],
+  ['The teacher: <b>“Don’t talk!”</b>', 'The teacher told us <b>not to talk</b>.'],
+  ['Mom: <b>“Please don’t be late.”</b>', 'Mom asked me <b>not to be</b> late.']
+];
+
+/* Slide 4: sort sentences by the pattern after the reporting verb */
+const SORT_BINS = [
+  ['verb + sentence', 'no person: say, reply, explain'],
+  ['verb + person + sentence', 'tell, warn'],
+  ['verb + person + to + verb', 'ask, tell, warn']
+];
+const SORT_ITEMS = [
+  ['He <b>said</b> he was tired.', 0], ['She <b>replied</b> that she was busy.', 0], ['They <b>explained</b> that the bus was late.', 0],
+  ['He <b>told me</b> he was hungry.', 1], ['She <b>warned us</b> that it was dangerous.', 1],
+  ['He <b>asked me to</b> wait.', 2], ['The teacher <b>told us to</b> sit down.', 2], ['She <b>warned him not to</b> touch it.', 2]
 ];
 
 /* Slide 4: reporting verbs */
@@ -287,22 +327,30 @@ const SLIDES = [
     section: 'warm', start: 2, dur: 2, title: 'Warm-up: who said what?',
     body: () => `
       <h1>Who said <em>what?</em></h1>
-      <p class="lead big"><b>Click a person to hear what they said to you today.</b> Then tell the class in your own words: what do they want you to do?</p>
-      <div class="sw-grid">${WHO.map((w, i) => `<button class="sw-card" data-i="${i}"><span class="sw-av">${w.av}</span><span class="sw-name">${w.n}<small>${w.r}</small></span><span class="sw-bubble">Click to listen…</span></button>`).join('')}</div>
+      <p class="lead big"><b>Click Listen to hear what each person said to you today.</b> Then tell the class in your own words: what do they want you to do? Click <b>Show the text</b> to check.</p>
+      <div class="sw-grid">${WHO.map((w, i) => `<div class="sw-card" data-i="${i}"><span class="sw-av">${w.av}</span><span class="sw-name">${w.n}<small>${w.r}</small></span><button class="btn sw-play" data-i="${i}">${ic('speaker-high')} Listen</button><span class="sw-bubble">Listen first…</span><button class="btn ghost sw-show" data-i="${i}">${ic('eye')} Show the text</button></div>`).join('')}</div>
       <div class="row"><button class="btn ghost" id="sw-reset">${ic('arrow-counter-clockwise')} Hide all</button></div>
       <div class="card"><h4>${ic('chat-circle-dots')} Quick talk</h4><p class="small">Think of the last time someone asked you to do something. <b>Who</b> was it? <b>What</b> did the person say? Type it in the chat.</p></div>
       ${picker('warm', { label: 'Who answers?' })}`,
     mount: root => {
-      $$('.sw-card', root).forEach(c => c.addEventListener('click', () => {
-        const w = WHO[+c.dataset.i];
-        c.classList.add('on'); $('.sw-bubble', c).textContent = w.q;
+      const play = w => {
+        stopAudio();
+        const txt = w.q.replace(/[“”]/g, '');
+        const a = new Audio(`audio/${w.id}.mp3`);
+        a.addEventListener('error', () => Speech.say(txt, w.v));
+        a.play().catch(() => Speech.say(txt, w.v));
+      };
+      $$('.sw-play', root).forEach(b => b.addEventListener('click', () => play(WHO[+b.dataset.i])));
+      $$('.sw-show', root).forEach(b => b.addEventListener('click', () => {
+        const c = b.closest('.sw-card');
+        c.classList.add('on'); $('.sw-bubble', c).textContent = WHO[+b.dataset.i].q;
       }));
-      $('#sw-reset', root).addEventListener('click', () => $$('.sw-card', root).forEach(c => { c.classList.remove('on'); $('.sw-bubble', c).textContent = 'Click to listen…'; }));
+      $('#sw-reset', root).addEventListener('click', () => $$('.sw-card', root).forEach(c => { c.classList.remove('on'); $('.sw-bubble', c).textContent = 'Listen first…'; }));
     },
     notes: `
       <p class="when">0:02–0:04 · 2 min · warm-up: say what people ask you to do (no grammar explanation)</p>
       <ul>
-        <li>Click each person. A student reads the words aloud, then says in their own words what the person wants. Accept any way of saying it (<i>She wants us to… · She said… · She told us…</i>).</li>
+        <li>Click <b>Listen</b> on each person (share the computer sound in Meet; click again to replay). A student says in their own words what the person wants, then click <b>Show the text</b> to check. If the audio does not play, click Show the text and read it aloud. Accept any way of saying it (<i>She wants us to… · She said… · She told us…</i>).</li>
         <li>Spin the wheel for the quick talk. Don’t correct grammar. Listen for <i>asked me to…</i> and <i>told me…</i>: they come back on slide 3.</li>
       </ul>
       <h4>Expected responses</h4>
@@ -314,14 +362,8 @@ const SLIDES = [
     section: 'pres', start: 4, dur: 5, title: 'Discover: what did she ask?',
     body: () => `
       <h1>What did <em>they ask?</em></h1>
-      <p class="lead big"><b>Read what each person said.</b> Then click the correct way to tell another person. Look at the words after <i>asked me</i> and <i>told us</i>.</p>
-      ${icq('rq', [
-        qd('Anna', '“Can you help me, please?”', 'Anna asked me {{to help|help}} her.'),
-        qd('Tom', '“Could you close the door?”', 'Tom asked me {{to close|closing}} the door.'),
-        qd('Dad', '“Will you pass the salt?”', 'Dad asked me {{to pass|passed}} the salt.'),
-        qd('The teacher', '“Sit down!”', 'The teacher told us {{to sit|sit}} down.'),
-        qd('The teacher', '“Don’t talk!”', 'The teacher told us {{not to talk|don’t talk}}.'),
-        qd('Mom', '“Please don’t be late.”', 'Mom asked me {{not to be|not be}} late.')])}
+      <p class="lead big"><b>Match what each person said with how we report it.</b> Click a number, then a letter. Look at the words after <i>asked me</i> and <i>told us</i>.</p>
+      ${match('rq', REQ_PAIRS, { left: 'What they said', right: 'What we report' })}
       <div class="card"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">What happened to <i>can, could, will</i> and <i>please</i>? What word comes before the verb? How do we say “don’t” in the reported sentence? When do we use <b>asked</b> and when <b>told</b>? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
       ${reveal('Show what we discovered', `<div class="card tint discovery"><h4>${ic('lightbulb')} What we discovered: reported requests and commands</h4>
         <div class="grid-2">
@@ -340,11 +382,10 @@ const SLIDES = [
         <p class="note"><b>ask</b> for a request (polite) · <b>tell</b> for a command (an order or an instruction). We drop <i>can, could, will, please</i> and <i>Don’t</i>. The people change too: <i>me → him / her</i>, <i>my → his / her</i>.</p>
       </div>`)}
       ${picker('req', { label: 'Who answers?' })}`,
-    mount: root => mountIcq(root),
     notes: `
       <p class="when">0:04–0:09 · 5 min · presentation (inductive): reported requests and commands</p>
       <ul>
-        <li><b>Notice (2 min):</b> students read each quote and click the correct reported sentence (green or red). Don’t explain yet; ask “Why did you choose that one?”</li>
+        <li><b>Notice (2 min):</b> a matching game: students click a quote (number), then its reported sentence (letter). Wrong pairs flash red. Don’t explain yet; ask “Why do these two go together?”</li>
         <li><b>Think and talk (1 min):</b> in pairs (breakout) or the chat. Collect ideas <b>without</b> confirming.</li>
         <li><b>Discover (1.5 min):</b> click <b>Show what we discovered</b>. Read the two boxes: what a <b>request</b> is (modals + please) and what a <b>command</b> is (imperative). Then the table and the formula: <i>asked / told + person + (not) to + base verb</i>.</li>
         <li><b>Check (30 s):</b> spin the wheel: “‘Could you help me?’ — report it.” (She asked me to help her.) · “‘Don’t run!’ — report it.” (She told me not to run.)</li>
@@ -358,26 +399,54 @@ const SLIDES = [
     section: 'pres', start: 9, dur: 3, title: 'Reporting verbs',
     body: () => `
       <h1>Reporting <em>verbs</em></h1>
-      <p class="lead big"><b>These are the most common verbs for reporting.</b> Look at the pattern after each verb. Then choose <b>say</b>, <b>tell</b> or <b>ask</b>.</p>
+      <p class="lead big"><b>These are the most common verbs for reporting.</b> Look at the pattern after each verb. Then sort the example sentences by their pattern.</p>
       <div class="rv-grid">${VERBS.map(v => `<div class="rv-card"><h4>${v.v}</h4><p class="pt">${v.p}</p><p class="ex">${v.e}</p></div>`).join('')}</div>
-      ${icq('rv', [
-        'She {{told|said}} me that she was tired.',
-        'He {{said|told}} that he was hungry.',
-        'The doctor {{told|said}} me to rest.',
-        'My friend {{said|told}} he liked the movie.',
-        'Mom {{asked|said}} me to wash the dishes.'])}
+      <div class="card" id="so">
+        <div class="row"><span class="scoreboard">Sorted <b id="so-n">0/${SORT_ITEMS.length}</b></span><button class="btn ghost" id="so-reset">${ic('arrow-counter-clockwise')} Reset</button></div>
+        <p class="small" style="margin:6px 0 8px"><b>Sort the sentences.</b> Click a sentence, then click the box with the same pattern after the verb.</p>
+        <div class="so-items" id="so-items"></div>
+        <p class="so-msg" id="so-msg"></p>
+        <div class="so-bins">${SORT_BINS.map(([t, h], k) => `<button class="so-bin" data-k="${k}"><b>${t}</b><small>${h}</small></button>`).join('')}</div>
+      </div>
       ${reveal('Show the tip', `<div class="card tint"><p class="small" style="margin:0"><b>say</b> + sentence (no person): <i>He said he was tired.</i> · <b>tell</b> + <u>person</u>: <i>He told me he was tired.</i> · <b>ask</b> = a request: <i>He asked me to wait.</i> Never <i>said me</i>.</p></div>`, 'btn ghost')}
       ${picker('rv', { label: 'Who answers?' })}`,
-    mount: root => mountIcq(root),
+    mount: root => {
+      const box = $('#so', root), items = $('#so-items', root), msg = $('#so-msg', root), nEl = $('#so-n', root);
+      let sel = null, ok = 0;
+      const build = () => {
+        ok = 0; sel = null; nEl.textContent = `0/${SORT_ITEMS.length}`; msg.textContent = '';
+        items.innerHTML = '';
+        $$('.so-bin', box).forEach(b => $$('.so-in', b).forEach(x => x.remove()));
+        shuffle(SORT_ITEMS.map((it, k) => ({ t: it[0], b: it[1], k }))).forEach(it => {
+          const c = document.createElement('button');
+          c.className = 'so-chip'; c.innerHTML = it.t; c.dataset.b = it.b;
+          c.addEventListener('click', () => { $$('.so-chip', items).forEach(x => x.classList.remove('sel')); sel = c; c.classList.add('sel'); msg.textContent = ''; });
+          items.appendChild(c);
+        });
+      };
+      $$('.so-bin', box).forEach(bin => bin.addEventListener('click', () => {
+        if (!sel) { msg.textContent = 'First click a sentence.'; return; }
+        if (+sel.dataset.b === +bin.dataset.k) {
+          const d = document.createElement('span'); d.className = 'so-in'; d.innerHTML = sel.innerHTML; bin.appendChild(d);
+          sel.remove(); sel = null; ok++; nEl.textContent = `${ok}/${SORT_ITEMS.length}`; msg.textContent = '';
+          if (ok === SORT_ITEMS.length) { msg.textContent = 'All sorted! Look at the word after the verb.'; confetti(30); }
+        } else {
+          bin.classList.remove('no'); void bin.offsetWidth; bin.classList.add('no');
+          msg.textContent = 'Not that pattern. Is there a person after the verb? Is there “to”?';
+        }
+      }));
+      $('#so-reset', root).addEventListener('click', build);
+      build();
+    },
     notes: `
       <p class="when">0:09–0:12 · 3 min · presentation: the reporting verbs list</p>
       <ul>
         <li><b>Read (1 min):</b> students take turns reading a verb and its example (spin the wheel). Point out the pattern: some verbs take a <b>sentence</b> (<i>say, explain, answer, reply</i>), some a <b>person + to + verb</b> (<i>ask, tell, warn</i>), and <i>promise</i> and <i>suggest</i> have their own patterns.</li>
-        <li><b>Say or tell? (1.5 min):</b> students click the correct verb in the five sentences.</li>
+        <li><b>Sort (1.5 min):</b> a sorting game. Students click a sentence, then the box with the same pattern after the verb. Wrong boxes shake. Let the class explain why.</li>
         <li><b>Tip (30 s):</b> click <b>Show the tip</b>: <i>say</i> has no person, <i>tell</i> needs a person.</li>
       </ul>
       <h4>Expected responses</h4>
-      <ul><li>told · said · told · said · asked. Typical errors: <i>said me</i>, <i>told that he was…</i> (needs a person), <i>asked to me do</i>.</li></ul>`
+      <ul><li>verb + sentence: said, replied, explained · verb + person + sentence: told me, warned us · verb + person + to + verb: asked me to, told us to, warned him not to. Typical errors: <i>said me</i>, <i>told that he was…</i> (needs a person), <i>asked to me do</i>.</li></ul>`
   },
 
   /* ---------------- 5 ---------------- */

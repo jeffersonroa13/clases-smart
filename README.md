@@ -32,6 +32,7 @@ basic_two_week_ten/           SMART ONLINE · Basic 2, week 10 (Do it now: imper
 basic_two_week_twelve_point_one/  SMART ONLINE · Basic 2, week 12.1 (He told me that…: reported requests, reporting verbs, reported statements with backshift)
 intermediate_two_week_one_point_one/  SMART ONLINE · Intermediate 2, week 1.1 (Friends, family and beyond: verbs followed by gerunds and infinitives, noun clauses after be)
 intermediate_two_week_one_point_two/  SMART ONLINE · Intermediate 2, week 1.2 (Friends, family and beyond: past modals and phrasal modals of obligation, modals with multiple uses)
+intermediate_two_week_three_point_one/  SMART ONLINE · Intermediate 2, week 3.1 (What do you know about…?: infinitive and gerund phrases, reported speech and general facts)
 intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t make the same mistakes: time clauses, third conditional, purpose, reasons)
 intermediate_one_week_seven/   SMART ONLINE · Intermediate 1, week 7 (Express your point of view: past modals, anger idioms, tag questions, for and against)
 advanced_week_one_point_one/   SMART ONLINE · Advanced, week 1.1 (The world we work in: phrasal verbs at work, job interview)

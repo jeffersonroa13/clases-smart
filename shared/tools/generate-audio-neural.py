@@ -23,6 +23,7 @@ VOICES = {
     'f2': 'en-AU-NatashaNeural',  # Australian female
     'f3': 'en-US-EmmaNeural',     # American female, second voice
     'm2': 'en-US-AndrewNeural',   # American male
+    'f4': 'en-US-JennyNeural',    # American female, third voice
 }
 BASE_SLOWDOWN = -5   # % relative to the voice's default speed at clip.rate = 1
 LINE_GAP = 0.5       # seconds between speakers
@@ -31,12 +32,12 @@ ELLIPSIS_GAP = 0.55  # seconds of silence for "..." inside a line
 
 def load_clips(lesson):
     page = Path(tempfile.mkdtemp()) / 'extract.html'
-    page.write_text(f'''<!doctype html><html><body><pre id="o"></pre>
-<script src="file://{ROOT}/shared/components.js"></script>
-<script src="file://{ROOT}/{lesson}/assets/slides.js"></script>
+    page.write_text(f'''<!doctype html><html><head><meta charset="utf-8"></head><body><pre id="o"></pre>
+<script charset="utf-8" src="file://{ROOT}/shared/components.js"></script>
+<script charset="utf-8" src="file://{ROOT}/{lesson}/assets/slides.js"></script>
 <script>document.getElementById('o').textContent = '@@' + JSON.stringify({{ CLIPS, MARK: MARK_RE.source }}) + '@@';</script></body></html>''')
     dom = subprocess.run([CHROME, '--headless', '--disable-gpu', '--dump-dom', f'file://{page}'],
-                         capture_output=True, text=True).stdout
+                         capture_output=True, text=True, encoding='utf-8').stdout
     m = re.search(r'<pre id="o">@@(.*?)@@</pre>', dom, re.S)
     if not m:
         sys.exit('Could not read CLIPS from slides.js (is Chrome installed? set CHROME=...).')
@@ -45,6 +46,8 @@ def load_clips(lesson):
 
 
 def clean(text):
+    # curly apostrophes/quotes make the neural voices misread contractions (it’s, don’t): use plain ones
+    text = text.replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
     return re.sub(r'\bDr\b\.?', 'Doctor', text).strip()
 
 
