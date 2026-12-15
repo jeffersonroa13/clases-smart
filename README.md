@@ -29,6 +29,7 @@ basic_two_week_six_point_one/  SMART ONLINE · Basic 2, week 6.1 (My computer cr
 basic_two_week_six_point_two/  SMART ONLINE · Basic 2, week 6.2 (My computer crashed: first conditional, troubleshooting, design a gadget)
 basic_two_week_nine/          SMART ONLINE · Basic 2, week 9 (Movies, books and TV: participle adjectives, relative pronouns, present perfect simple and continuous)
 basic_two_week_ten/           SMART ONLINE · Basic 2, week 10 (Do it now: imperatives, negative imperatives, collocations, household activities)
+basic_two_week_twelve_point_one/  SMART ONLINE · Basic 2, week 12.1 (He told me that…: reported requests, reporting verbs, reported statements with backshift)
 intermediate_two_week_one_point_one/  SMART ONLINE · Intermediate 2, week 1.1 (Friends, family and beyond: verbs followed by gerunds and infinitives, noun clauses after be)
 intermediate_two_week_one_point_two/  SMART ONLINE · Intermediate 2, week 1.2 (Friends, family and beyond: past modals and phrasal modals of obligation, modals with multiple uses)
 intermediate_one_week_six/     SMART ONLINE · Intermediate 1, week 6 (Don’t make the same mistakes: time clauses, third conditional, purpose, reasons)
@@ -42,6 +43,7 @@ advanced_week_four/            SMART ONLINE · Advanced C1, week 4 (Arts and ent
 advanced_week_five_point_one/ SMART ONLINE · Advanced C1, week 5.1 (Health and fitness: required and optional relative pronouns, whom and whose)
 advanced_week_five_point_two/ SMART ONLINE · Advanced C1, week 5.2 (Health and fitness: as if, as though, as, the way and like; whenever, wherever, whoever and whatever)
 advanced_week_six_point_two/  SMART ONLINE · Advanced C1, week 6.2 (Funds and finances: the subjunctive, subject-verb agreement with quantifiers, money idioms)
+advanced_week_seven/         SMART ONLINE · Advanced C1, week 7 (Witty inventions: superlative compound adjectives, word formation, role models, scientists and inventors)
 ```
 
 To open a class, double-click its `index.html`. When sharing a class, copy (or zip) the class folder **and** `shared/`, keeping them side by side.
