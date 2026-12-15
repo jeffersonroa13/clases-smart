@@ -143,6 +143,7 @@ document.addEventListener('click', e => {
     case 'waterfall': runFlash('waterfall'); break;
     case 'next-explainer': nextExplainer(); break;
     case 'clock': toggleClock(); break;
+    case 'clock-reset': resetClock(); break;
   }
 });
 $('#clock').addEventListener('dblclick', e => { if (!e.target.closest('button')) resetClock(); });
