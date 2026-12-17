@@ -64,6 +64,63 @@ ${L} .ic-b { border: 2px solid #219EBC; background: #DCEFF8; color: var(--ink); 
 ${L} .ic-b:hover { transform: translateY(-2px); }
 ${L} .ic-b.good { background: #8ECAE6; border-color: #023047; color: var(--ink); }
 ${L} .ic-b.bad { background: #FFE08A; border-color: #FB8500; color: #6B3A00; text-decoration: line-through; }
+/* Slide 4: find the mistake */
+${L} .od-list { display: grid; gap: 12px; }
+${L} .od-row { display: grid; gap: 8px; padding: 10px 14px; border: 2px solid var(--line-strong); border-radius: 16px; background: #fff; }
+${L} .od-opts { display: grid; gap: 6px; }
+${L} .od-opt { display: block; text-align: left; border: 2px solid #219EBC; background: #DCEFF8; color: var(--ink); border-radius: 12px; padding: 7px 14px; font: inherit; font-weight: 700; font-size: 17.5px; cursor: pointer; }
+${L} .od-opt:hover { transform: translateY(-1px); }
+${L} .od-opt.good { background: #FFE08A; border-color: #FB8500; text-decoration: line-through; color: #6B3A00; }
+${L} .od-opt.bad { animation: soshake .3s; border-color: #FB8500; }
+${L} .od-opt.ok { background: #8ECAE6; border-color: #023047; }
+${L} .od-fb { margin: 0; font-weight: 700; color: #023047; min-height: 1.3em; font-size: 15.5px; }
+/* Slide 5: spot the changes */
+${L} .sp-list { display: grid; gap: 12px; }
+${L} .sp-row { display: grid; gap: 6px; padding: 10px 14px; border: 2px solid var(--line-strong); border-radius: 16px; background: #fff; }
+${L} .sp-q { margin: 0; font-weight: 800; color: #023047; font-size: 17px; }
+${L} .sp-q small { font-weight: 700; color: var(--muted); margin-right: 6px; }
+${L} .sp-sent { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+${L} .sp-w { border: 2px solid transparent; background: #F1F9FD; color: var(--ink); border-radius: 10px; padding: 3px 10px; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
+${L} .sp-w:hover { border-color: #219EBC; }
+${L} .sp-w.sel { background: #8ECAE6; border-color: #023047; }
+${L} .sp-w.good { background: #8ECAE6; border-color: #023047; color: var(--ink); }
+${L} .sp-w.bad { background: #FFE08A; border-color: #FB8500; text-decoration: line-through; }
+${L} .sp-w.miss { border: 2px dashed #023047; background: #fff; }
+${L} .sp-fb { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--muted); min-height: 1.3em; }
+/* Slide 6: sort the quotes */
+${L} .so-items { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; }
+${L} .so-chip { border: 2px solid #219EBC; background: #fff; color: var(--ink); border-radius: 12px; padding: 7px 14px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 3px 0 #023047; }
+${L} .so-chip:hover { transform: translateY(-2px); }
+${L} .so-chip.sel { background: #FFE08A; border-color: #023047; transform: translateY(-2px); }
+${L} .so-bins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+${L} .so-bin { border: 3px dashed #219EBC; background: #F1F9FD; border-radius: 16px; padding: 10px; display: grid; gap: 6px; align-content: start; min-height: 160px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+${L} .so-bin:hover { background: #DCEFF8; }
+${L} .so-bin b { color: #023047; font-size: 16.5px; }
+${L} .so-bin small { color: var(--muted); font-weight: 600; }
+${L} .so-bin.no { animation: soshake .3s; border-color: #FB8500; }
+${L} .so-bin .so-in { background: #DCEFF8; border: 2px solid #219EBC; border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 15px; }
+${L} .so-bin .so-in small { display: block; color: #023047; font-weight: 700; }
+${L} .so-msg { min-height: 24px; font-weight: 800; color: #023047; margin: 6px 0 0; }
+/* big text for the talk questions (readable when the screen is shared) */
+${L} .talk { padding: 22px 28px; border-width: 3px; border-color: #FB8500; background: #FFF9E6; }
+${L} .talk h4 { font-size: 30px; margin: 0 0 8px; color: #023047; }
+${L} .talk h4 svg, ${L} .talk h4 i { font-size: 34px; width: 34px; height: 34px; }
+${L} .talk p.small { font-size: 26px; line-height: 1.5; font-weight: 600; color: var(--ink); margin: 0; }
+${L} .talk p.small b, ${L} .talk p.small i { font-size: inherit; }
+/* backshift cards */
+${L} .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0; }
+${L} .bk-card { background: #fff; border: 2px solid var(--line-strong); border-radius: 16px; padding: 10px 12px 12px; display: grid; gap: 6px; box-shadow: 0 4px 0 var(--line-strong); }
+${L} .bk-tag { justify-self: start; background: #023047; color: #fff; border-radius: 8px; padding: 2px 12px; font-weight: 800; font-size: 14.5px; }
+${L} .bk-lbl { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2px 0 -2px; }
+${L} .bk-say, ${L} .bk-rep { border-radius: 14px; padding: 8px 14px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+${L} .bk-say { background: #DCEFF8; border: 2px solid #8ECAE6; color: var(--ink); }
+${L} .bk-rep { background: #FFF1CC; border: 2px solid #FFB703; color: var(--ink); }
+${L} .bk-say b { background: #8ECAE6; border-radius: 6px; padding: 0 6px; }
+${L} .bk-rep b { background: #FFB703; border-radius: 6px; padding: 0 6px; }
+${L} .bk-arrow { text-align: center; font-weight: 900; color: #FB8500; font-size: 20px; line-height: 1; }
+${L} .bk-mod { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+${L} .bk-mod span { background: #fff; border: 2px solid #219EBC; border-radius: 12px; padding: 5px 14px; font-weight: 800; font-size: 17px; color: #023047; }
+${L} .bk-mod span em { font-style: normal; color: #FB8500; margin: 0 6px; }
 ${L} .tbl-rep td:first-child { font-weight: 700; }
 ${L} .tbl-rep .arrow { color: #023047; font-weight: 900; }
 ${L} .ph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -81,6 +138,17 @@ ${L} .fc-opt.good { background: #8ECAE6; border-color: #023047; color: var(--ink
 ${L} .fc-opt.bad { background: #FFB703; border-color: #B35C00; color: #3A2B00; }
 ${L} .fc-card.done .fc-opt { pointer-events: none; }
 ${L} .fc-why { margin: 0; font-weight: 600; color: var(--muted); min-height: 1.4em; }
+${L} .fc-review { background: #fff; border: 3px solid #023047; border-radius: 20px; padding: 14px 20px; display: grid; gap: 10px; animation: fc-in .45s ease-out; }
+${L} .fc-review h2 { margin: 0; text-align: center; color: #023047; }
+${L} .fc-rv { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+${L} .fc-rv li { border: 2px solid var(--line-strong); border-radius: 14px; padding: 8px 14px; display: grid; gap: 4px; background: #F1F9FD; }
+${L} .fc-rq { margin: 0; font-weight: 800; font-size: 19px; color: #023047; }
+${L} .fc-ra { margin: 0; padding: 4px 12px; border-radius: 10px; font-weight: 700; font-size: 18px; border: 2px solid; }
+${L} .fc-ra b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #023047; color: #fff; margin-right: 8px; font-size: 14px; }
+${L} .fc-ra span { float: right; font-size: 14px; font-weight: 800; }
+${L} .fc-ra.good { background: #8ECAE6; border-color: #023047; color: var(--ink); }
+${L} .fc-ra.bad { background: #FFE08A; border-color: #FB8500; color: #6B3A00; }
+${L} .fc-rw { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--muted); }
 ${L} .fc-end { text-align: center; display: grid; gap: 8px; justify-items: center; animation: fc-in .45s ease-out; }
 @keyframes fc-in { from { transform: translateY(40px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fc-out { to { transform: translate(120%, -60%) rotate(18deg); opacity: 0; } }
@@ -115,7 +183,7 @@ ${L} .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); g
 ${L} .tally button { border: 2px solid #219EBC; background: #DCEFF8; border-radius: 14px; padding: 8px 6px; font: inherit; font-weight: 800; cursor: pointer; display: grid; gap: 2px; justify-items: center; color: var(--ink); }
 ${L} .tally button b { font-size: 28px; color: #023047; font-family: var(--title-font); }
 ${L} .tally button small { font-weight: 600; color: var(--muted); }
-@media (max-width: 1000px) { ${L} .pf-stage, ${L} .ph-row { grid-template-columns: 1fr; } ${L} .hero-strip { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1000px) { ${L} .bk-grid { grid-template-columns: 1fr; } ${L} .so-bins { grid-template-columns: 1fr; } ${L} .pf-stage, ${L} .ph-row { grid-template-columns: 1fr; } ${L} .hero-strip { grid-template-columns: 1fr 1fr; } }
 `;
   const st = document.createElement('style');
   st.textContent = css;
@@ -224,6 +292,55 @@ const SOCIAL_EX = [
   'Shake hands firmly to make a good impression.', 'A little small talk about the weather can break the ice.'
 ];
 
+/* Slide 5 reveal: backshift cards [tense change, direct speech, reported speech] (<b> = the word that changes) */
+const BACKSHIFT = [
+  ['am / is / are  →  was / were', 'I <b>am</b> a reporter.', 'She said she <b>was</b> a reporter.'],
+  ['simple present  →  simple past', 'I <b>don’t like</b> sushi.', 'He said he <b>didn’t like</b> sushi.'],
+  ['present continuous  →  past continuous', 'We <b>are watching</b> TV.', 'They said they <b>were watching</b> TV.'],
+  ['present perfect  →  past perfect', 'I <b>have spent</b> a lot of money.', 'She said she <b>had spent</b> a lot of money.'],
+  ['simple past  →  past perfect', 'I <b>visited</b> Rio.', 'He said he <b>had visited</b> Rio.'],
+  ['past continuous  →  past perfect continuous', 'I <b>was running</b> in the park.', 'He said he <b>had been running</b> in the park.'],
+  ['am going to  →  was going to', 'I <b>am going to</b> travel.', 'She said she <b>was going to</b> travel.'],
+  ['will  →  would', 'I <b>will</b> call you.', 'He said he <b>would</b> call me.']
+];
+const MODALS = [['can', 'could'], ['may', 'might / could'], ['must', 'must / had to'], ['could · might · would · should', 'no change']];
+
+/* Slide 4: find the mistake (the last item of each group is the mistake; order is shuffled on screen) */
+const ODD = [
+  { s: ['It’s a good idea to bring a small gift.', 'Bringing a small gift is a good idea.', 'Bring a small gift is a good idea.'], why: 'A gerund phrase starts the sentence: <i>Bringing a small gift is a good idea.</i>' },
+  { s: ['It’s considered impolite to arrive without calling.', 'Arriving without calling is considered impolite.', 'To arriving without calling is considered impolite.'], why: 'Use the gerund alone: <i>Arriving</i> (not <i>To arriving</i>).' },
+  { s: ['It’s rude not to say thank you.', 'Not saying thank you is rude.', 'It’s rude to not saying thank you.'], why: 'The negative is <i>not to say</i> or <i>Not saying</i>.' },
+  { s: ['It’s customary for guests to take off their shoes.', 'It’s difficult for her to save money.', 'It’s customary for guests taking off their shoes.'], why: 'After <i>for + person</i> we use <i>to + verb</i>: <i>for guests to take off</i>.' },
+  { s: ['Sam is always happy to visit his family.', 'They are delighted to buy desserts.', 'It’s always happy to visit his family.'], why: 'Feeling adjectives (happy, glad, delighted) need a person: <i>Sam is happy to visit…</i>' }
+];
+
+/* Slide 5: spot the changes (indexes of the words that changed) */
+const SPOT = [
+  { who: 'Guide', q: '“I am a travel reporter.”', r: ['She', 'said', 'she', 'was', 'a', 'travel', 'reporter.'], ch: [2, 3] },
+  { who: 'Host', q: '“I don’t like sushi.”', r: ['He', 'said', 'he', 'didn’t', 'like', 'sushi.'], ch: [2, 3] },
+  { who: 'Friends', q: '“We are watching TV.”', r: ['They', 'said', 'they', 'were', 'watching', 'TV.'], ch: [2, 3] },
+  { who: 'Anna', q: '“I have spent a lot of money.”', r: ['Anna', 'said', 'she', 'had', 'spent', 'a', 'lot', 'of', 'money.'], ch: [2, 3] },
+  { who: 'Tom', q: '“I visited Rio last year.”', r: ['Tom', 'said', 'he', 'had', 'visited', 'Rio', 'the', 'year', 'before.'], ch: [2, 3, 6, 7, 8] },
+  { who: 'Luis', q: '“I will call you.”', r: ['Luis', 'said', 'he', 'would', 'call', 'me.'], ch: [2, 3, 5] }
+];
+
+/* Slide 6: sort the quotes by how we report them: [quote, bin, report] */
+const SORT_BINS = [
+  ['Keep the verb', 'a fact that is still true'],
+  ['to + verb', 'a command'],
+  ['if + statement order', 'a yes / no question']
+];
+const SORT_ITEMS = [
+  ['“Water boils at 100 degrees Celsius.”', 0, 'She said (that) water boils at 100 degrees Celsius.'],
+  ['“Babies have around 100 more bones than adults.”', 0, 'He said (that) babies have around 100 more bones than adults.'],
+  ['“Don’t buy tickets in peak season.”', 1, 'The reporter said not to buy tickets in peak season.'],
+  ['“Call me in case of an emergency.”', 1, 'She told me to call her in case of an emergency.'],
+  ['“Sit down and listen.”', 1, 'The teacher told us to sit down and listen.'],
+  ['“Did you know about the layoffs?”', 2, 'They asked people if they knew about the layoffs.'],
+  ['“Can you speak Spanish?”', 2, 'She asked me if I could speak Spanish.'],
+  ['“Do you like sushi?”', 2, 'He asked me if I liked sushi.']
+];
+
 /* Slide 8: sentence builder (rewrite with the other structure) */
 const BUILD = [
   { av: '🗣️', q: 'It’s rude to interrupt people.', ask: 'Start with a gerund:', parts: ['Interrupting', 'people', 'is', 'rude'] },
@@ -301,8 +418,7 @@ const SLIDES = [
         { t: '🇩🇪 Arriving 30 minutes late to a dinner invitation in Germany.', a: 'B', fb: '<b>Rude.</b> Being on time is very important there.' }
       ], ['polite / normal', 'rude / unusual'])}
       <div class="row"><button class="btn ghost" data-reset-choices="pr">${ic('arrow-counter-clockwise')} Reset answers</button></div>
-      <div class="card"><h4>${ic('chat-circle-dots')} Quick talk</h4><p class="small">Which custom surprised you most? What is polite in your country that might surprise a visitor? Type one example in the chat.</p></div>
-      ${picker('warm', { label: 'Who answers?' })}`,
+      <div class="card talk"><h4>${ic('chat-circle-dots')} Quick talk</h4><p class="small">Which custom surprised you most? What is polite in your country that might surprise a visitor? Type one example in the chat.</p></div>`,
     notes: `
       <p class="when">0:02–0:05 · 3 min · warm-up: customs around the world (no grammar explanation)</p>
       <ul>
@@ -322,8 +438,7 @@ const SLIDES = [
       <p class="lead big"><b>Match each expression with its meaning.</b> Number on the left, letter on the right: “3 is B!”</p>
       ${match('soc', SOCIAL.map(([w, d]) => [`<b>${w}</b>`, d]), { left: 'Expression', right: 'Meaning' })}
       ${reveal('Show an example for each expression', `<div class="card tint"><ol class="small" style="margin:0;padding-left:22px;display:grid;gap:4px">${SOCIAL.map(([w], i) => `<li><b>${w}</b>: <i>${SOCIAL_EX[i]}</i></li>`).join('')}</ol></div>`, 'btn ghost')}
-      <div class="card"><h4>${ic('chat-circle-dots')} Quick talk</h4><p class="small">Which expression would you use to describe a custom in your country? When do you <b>break the ice</b>? How do you <b>make a good impression</b> at a job interview?</p></div>
-      ${picker('vocab', { label: 'Who answers?' })}`,
+      <div class="card talk"><h4>${ic('chat-circle-dots')} Quick talk</h4><p class="small">Which expression would you use to describe a custom in your country? When do you <b>break the ice</b>? How do you <b>make a good impression</b> at a job interview?</p></div>`,
     notes: `
       <p class="when">0:05–0:08 · 3 min · vocabulary: social situations</p>
       <ul>
@@ -340,22 +455,17 @@ const SLIDES = [
     section: 'pres', start: 8, dur: 6, title: 'Discover: two ways to say it',
     body: () => `
       <h1>Two ways to <em>say it</em></h1>
-      <p class="lead big"><b>Social customs can be described in different ways.</b> Click the form that is correct in each sentence. Look at the words before and after the verb.</p>
+      <p class="lead big"><b>Social customs can be described in different ways.</b> In each group, two sentences are correct and one has a <b>mistake</b>. Click the mistake.</p>
       <div class="ph-row">
         <figure>${img('shoes', 'Shoes at the entrance of a home in Japan')}<figcaption>Customs at home</figcaption></figure>
         <figure>${img('sushi', 'Sushi with chopsticks')}<figcaption>Customs at the table</figcaption></figure>
         <figure>${img('handshake', 'A handshake')}<figcaption>Customs when we meet</figcaption></figure>
       </div>
-      ${icq('ig', [
-        'It’s a good idea {{to bring|bring}} a small gift when you visit someone’s home.',
-        '{{Bringing|To bringing}} a small gift is a good idea.',
-        'It’s considered impolite {{to arrive|arrive}} at someone’s home without calling.',
-        '{{Arriving|Arrive}} at someone’s home without calling is considered impolite.',
-        'It’s rude {{not to say|not say}} thank you when you receive a gift.',
-        '{{Not saying|Not say}} thank you when you receive a gift is rude.',
-        'It’s customary {{for guests to|guests to}} take off their shoes in Japan.',
-        'Sam is always {{happy to visit|it’s happy to visit}} his family during the holidays.'])}
-      <div class="card"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">Compare sentences 1 and 2, 3 and 4, 5 and 6: do they mean the same? What starts each sentence? Where does <i>not</i> go? What does <i>for guests</i> add in sentence 7? Why can’t we say “It’s happy to visit” in sentence 8? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
+      <div class="card" id="od">
+        <div class="row"><span class="scoreboard">First try <b id="od-n">0/${ODD.length}</b></span><button class="btn ghost" id="od-reset">${ic('arrow-counter-clockwise')} Reset</button></div>
+        <div class="od-list" style="margin-top:10px">${ODD.map((g, i) => `<div class="od-row" data-i="${i}"><div class="od-opts"></div><p class="od-fb"></p></div>`).join('')}</div>
+      </div>
+      <div class="card talk"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">Look at the correct sentences. Do the infinitive and gerund sentences mean the same? What starts each sentence? Where does <i>not</i> go? What does <i>for guests</i> add? Why can’t we say “It’s happy to visit”? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
       ${reveal('Show what we discovered', `<div class="card tint discovery"><h4>${ic('lightbulb')} What we discovered: infinitive and gerund phrases</h4>
         <p class="small" style="margin:0 0 8px">We use <b>It + be + adjective / noun + infinitive phrase</b> to comment on behavior. The same idea can start with a <b>gerund phrase</b> (verb + <i>-ing</i>).</p>
         <div class="table-wrap"><table class="tbl-rep">
@@ -370,19 +480,48 @@ const SLIDES = [
         </div>
         <p class="note"><b>Feeling adjectives</b> (<i>happy, glad, sad, delighted</i>) don’t work with <i>It’s + adjective + infinitive</i>. Say who has the feeling: <i>Sam is <b>happy to visit</b> his family.</i> <b>Useful adjectives and nouns:</b> <i>rude, polite, impolite, customary, common, acceptable, appropriate, expected, a good idea, a mistake, a tradition.</i> A gerund phrase as a subject takes a <b>singular</b> verb: <i>Tipping <b>is</b> expected.</i></p>
       </div>`)}
-      <p class="pf-credit" style="text-align:center">Photos: ${credit('shoes')} · ${credit('sushi')} · ${credit('handshake')} · Wikimedia Commons</p>
-      ${picker('ig', { label: 'Who answers?' })}`,
-    mount: root => mountIcq(root),
+      <p class="pf-credit" style="text-align:center">Photos: ${credit('shoes')} · ${credit('sushi')} · ${credit('handshake')} · Wikimedia Commons</p>`,
+    mount: root => {
+      const rows = $$('.od-row', root), nEl = $('#od-n', root);
+      let first = 0;
+      const build = () => {
+        first = 0; nEl.textContent = `0/${ODD.length}`;
+        rows.forEach(r => {
+          const g = ODD[+r.dataset.i]; r.dataset.tries = '0'; delete r.dataset.done;
+          $('.od-fb', r).textContent = '';
+          const box = $('.od-opts', r); box.innerHTML = '';
+          shuffle(g.s.map((t, k) => ({ t, bad: k === g.s.length - 1 }))).forEach(o => {
+            const bt = document.createElement('button');
+            bt.className = 'od-opt'; bt.textContent = o.t;
+            bt.addEventListener('click', () => {
+              if (r.dataset.done) return;
+              if (o.bad) {
+                bt.classList.add('good'); r.dataset.done = '1';
+                if (r.dataset.tries === '0') { first++; nEl.textContent = `${first}/${ODD.length}`; if (first === ODD.length) confetti(30); }
+                $('.od-fb', r).innerHTML = 'Yes! ' + g.why;
+              } else {
+                r.dataset.tries = String(+r.dataset.tries + 1);
+                bt.classList.remove('bad'); void bt.offsetWidth; bt.classList.add('bad');
+                $('.od-fb', r).textContent = 'This one is correct. Look for the mistake.';
+              }
+            });
+            box.appendChild(bt);
+          });
+        });
+      };
+      $('#od-reset', root).addEventListener('click', build);
+      build();
+    },
     notes: `
       <p class="when">0:08–0:14 · 6 min · presentation (inductive): infinitive and gerund phrases</p>
       <ul>
-        <li><b>Notice (2.5 min):</b> students click the correct form in each sentence (green or red). Don’t explain yet; ask “Why that one?”</li>
+        <li><b>Notice (2.5 min):</b> a find-the-mistake game: in each group of three, students click the sentence with the mistake. Wrong clicks shake; the mistake turns yellow with a short reason. Don’t explain yet; ask “What is wrong with it?”</li>
         <li><b>Think and talk (1.5 min):</b> in pairs (breakout) or the chat. Collect ideas <b>without</b> confirming: same meaning, a gerund at the start, <i>not</i> before the verb, <i>for</i> + person, a person subject with feelings.</li>
         <li><b>Discover (1.5 min):</b> click <b>Show what we discovered</b>. Stress the two structures (<i>It’s… to…</i> and <i>Verb-ing… is…</i>), negatives, <i>for + person</i>, and the feeling-adjective exception.</li>
         <li><b>Check (30 s):</b> spin the wheel: “Say <i>It’s polite to greet people</i> with a gerund.” (Greeting people is polite.) · “Say <i>Not tipping is rude</i> with <i>It’s</i>.” (It’s rude not to tip.)</li>
       </ul>
       <h4>Expected responses</h4>
-      <ul><li>Answers: to bring · Bringing · to arrive · Arriving · not to say · Not saying · for guests to · happy to visit. Typical errors: <i>It’s rude to not say</i> (common in speech, but use <i>not to</i>), <i>Bring a gift is a good idea</i>, <i>It’s glad to see you</i>.</li></ul>
+      <ul><li>Mistakes: <i>Bring a small gift is a good idea</i> · <i>To arriving without calling…</i> · <i>to not saying</i> · <i>customary for guests taking</i> · <i>It’s always happy to visit</i>. Typical errors: <i>It’s rude to not say</i> (common in speech, but use <i>not to</i>), <i>Bring a gift is a good idea</i>, <i>It’s glad to see you</i>.</li></ul>
       <h4>Materials</h4>
       <ul>${CREDITS_NOTE}</ul>`
   },
@@ -392,54 +531,56 @@ const SLIDES = [
     section: 'pres', start: 14, dur: 6, title: 'Discover: what did they say?',
     body: () => `
       <h1>What did they <em>say?</em></h1>
-      <p class="lead big"><b>Last week, different people told you something.</b> Now you tell someone else. Click the correct verb. Compare it with what the person said.</p>
-      ${icq('rs', [
-        qd('Guide', '“I am a travel reporter.”', 'She said (that) she {{was|is}} a travel reporter.'),
-        qd('Host', '“I don’t like sushi.”', 'He said (that) he {{didn’t like|doesn’t like}} sushi.'),
-        qd('Friends', '“We are watching TV.”', 'They said (that) they {{were watching|are watching}} TV.'),
-        qd('Anna', '“I have spent a lot of money.”', 'Anna said (that) she {{had spent|has spent}} a lot of money.'),
-        qd('Tom', '“I visited Rio last year.”', 'Tom said (that) he {{had visited|has visited}} Rio the year before.'),
-        qd('George', '“I was running in the park.”', 'George said (that) he {{had been running|has been running}} in the park.'),
-        qd('Maya', '“I am going to travel next year.”', 'Maya said (that) she {{was going to|is going to}} travel the following year.'),
-        qd('Luis', '“I will call you.”', 'Luis said (that) he {{would|will}} call me.')])}
-      <div class="card"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">Look at each pair. What happens to the verb when we report? What happens to <i>I</i> and <i>you</i>? What happens to time words like <i>next year</i> and <i>last year</i>? When do we say <i>told</i> and when <i>said</i>? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
+      <p class="lead big"><b>Last week, different people told you something.</b> Now you tell someone else. Compare each quote with the report and <b>click the words that changed</b> (verbs, pronouns and time words).</p>
+      <div class="card" id="sp">
+        <div class="row"><span class="scoreboard">Correct <b id="sp-n">0/${SPOT.length}</b></span><button class="btn" id="sp-check">${ic('check')} Check</button><button class="btn ghost" id="sp-reset">${ic('arrow-counter-clockwise')} Reset</button></div>
+        <div class="sp-list" style="margin-top:10px">${SPOT.map((x, i) => `<div class="sp-row" data-i="${i}"><p class="sp-q"><small>${x.who}:</small>${x.q}</p><div class="sp-sent">${x.r.map((w, k) => `<button class="sp-w" data-k="${k}">${w}</button>`).join('')}</div><p class="sp-fb"></p></div>`).join('')}</div>
+      </div>
+      <div class="card talk"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">Look at each pair. What happens to the verb when we report? What happens to <i>I</i> and <i>you</i>? What happens to time words like <i>next year</i> and <i>last year</i>? When do we say <i>told</i> and when <i>said</i>? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
       ${reveal('Show what we discovered', `<div class="card tint discovery"><h4>${ic('lightbulb')} What we discovered: reported statements and backshift</h4>
         <p class="small" style="margin:0 0 8px">When we report what someone said in the past, we move the verb <b>one step back</b>. This is called <b>backshift</b>.</p>
-        <div class="table-wrap"><table class="tbl-rep">
-          <tr><th>Direct speech</th><th>Reported speech</th></tr>
-          <tr><td>am / is / are → <b>present</b> of be</td><td>was / were <small class="muted">(She said she <b>was</b> a reporter.)</small></td></tr>
-          <tr><td>simple present: “I <b>don’t like</b> sushi.”</td><td>simple past: He said he <b>didn’t like</b> sushi.</td></tr>
-          <tr><td>present continuous: “We <b>are watching</b> TV.”</td><td>past continuous: They said they <b>were watching</b> TV.</td></tr>
-          <tr><td>present perfect: “I <b>have spent</b> a lot.”</td><td>past perfect: She said she <b>had spent</b> a lot.</td></tr>
-          <tr><td>simple past: “I <b>visited</b> Rio.”</td><td>past perfect: He said he <b>had visited</b> Rio.</td></tr>
-          <tr><td>past continuous: “I <b>was running</b>.”</td><td>past perfect continuous: He said he <b>had been running</b>.</td></tr>
-          <tr><td>am going to: “I <b>am going to</b> travel.”</td><td>was going to: She said she <b>was going to</b> travel.</td></tr>
-          <tr><td>will: “I <b>will</b> call you.”</td><td>would: He said he <b>would</b> call me.</td></tr>
-        </table></div>
+        <div class="bk-grid">${BACKSHIFT.map(([t, d, r]) => `<div class="bk-card"><span class="bk-tag">${t}</span><p class="bk-lbl">They said</p><div class="bk-say">“${d}”</div><div class="bk-arrow">↓</div><p class="bk-lbl">We report</p><div class="bk-rep">${r}</div></div>`).join('')}</div>
         <div class="grid-2" style="margin-top:8px">
           <div class="card rule-card"><h4>${ic('chat-teardrop-text')} say or tell?</h4><p class="small" style="margin:0"><b>tell</b> needs a person (specific listeners): <i>She <b>told us</b> (that) we have to stay home.</i> · <b>say</b> has no person: <i>The president <b>said</b> (that) the government had helped small businesses.</i></p></div>
           <div class="card rule-card r2"><h4>${ic('clock')} Other changes</h4><p class="small" style="margin:0"><b>Pronouns:</b> <i>I → he / she</i>, <i>you → me / him</i>. <b>Time:</b> <i>now → then / at that moment</i>, <i>last year → the year before</i>, <i>next year → the following year</i>.</p></div>
         </div>
-        <div class="table-wrap" style="margin-top:8px"><table class="tbl-rep">
-          <tr><th>Modals (brief)</th><th>Reported</th></tr>
-          <tr><td>can</td><td><b>could</b></td></tr>
-          <tr><td>may</td><td><b>might</b> or <b>could</b></td></tr>
-          <tr><td>must</td><td><b>must</b> or <b>had to</b></td></tr>
-          <tr><td>could · might · would · should</td><td><b>no change</b></td></tr>
-        </table></div>
-      </div>`)}
-      ${picker('rs', { label: 'Who answers?' })}`,
-    mount: root => mountIcq(root),
+        <h4 style="margin:10px 0 0">${ic('arrows-left-right')} Modals (brief)</h4>
+        <div class="bk-mod">${MODALS.map(([x, y]) => `<span>${x}<em>→</em>${y}</span>`).join('')}</div>
+      </div>`)}`,
+    mount: root => {
+      const nEl = $('#sp-n', root), rows = $$('.sp-row', root);
+      rows.forEach(r => $$('.sp-w', r).forEach(w => w.addEventListener('click', () => { if (!r.dataset.done) w.classList.toggle('sel'); })));
+      $('#sp-check', root).addEventListener('click', () => {
+        let ok = 0;
+        rows.forEach(r => {
+          const x = SPOT[+r.dataset.i]; let all = true;
+          $$('.sp-w', r).forEach(w => {
+            const k = +w.dataset.k, sel = w.classList.contains('sel'), want = x.ch.includes(k);
+            w.classList.remove('sel', 'good', 'bad', 'miss');
+            if (sel && want) w.classList.add('good'); else if (sel) { w.classList.add('bad'); all = false; } else if (want) { w.classList.add('miss'); all = false; }
+          });
+          r.dataset.done = '1';
+          if (all) ok++;
+          $('.sp-fb', r).textContent = (all ? 'Yes! ' : 'Look again. ') + 'Changed: ' + x.ch.map(k => x.r[k]).join(', ');
+        });
+        nEl.textContent = `${ok}/${SPOT.length}`;
+        if (ok === SPOT.length) confetti(30);
+      });
+      $('#sp-reset', root).addEventListener('click', () => {
+        nEl.textContent = `0/${SPOT.length}`;
+        rows.forEach(r => { delete r.dataset.done; $$('.sp-w', r).forEach(w => w.classList.remove('sel', 'good', 'bad', 'miss')); $('.sp-fb', r).textContent = ''; });
+      });
+    },
     notes: `
       <p class="when">0:14–0:20 · 6 min · presentation (inductive): reported statements and backshift</p>
       <ul>
-        <li><b>Notice (2.5 min):</b> students click the correct verb in each reported sentence. Don’t explain yet; ask “Why that one?”</li>
+        <li><b>Notice (2.5 min):</b> a spot-the-changes game: students compare each quote with its report and click the words that changed, then click <b>Check</b>. Blue = right, yellow = not a change, dashed = missed. Don’t explain yet; ask “Which words changed? Why?”</li>
         <li><b>Think and talk (1.5 min):</b> collect ideas <b>without</b> confirming: the verb goes one step back; pronouns and time words change; <i>told</i> + person, <i>said</i> without a person.</li>
         <li><b>Discover (1.5 min):</b> click <b>Show what we discovered</b>. Go down the table row by row. Then <i>say</i> vs <i>tell</i>, the pronoun and time changes, and the modals (brief: <i>can → could</i>, <i>may → might / could</i>, <i>must → must / had to</i>, the others don’t change).</li>
         <li><b>Check (30 s):</b> spin the wheel: “‘I’m tired.’ → report it.” (She said she was tired.) · “‘We have finished.’” (They said they had finished.) · “‘I can swim.’” (He said he could swim.)</li>
       </ul>
       <h4>Expected responses</h4>
-      <ul><li>Answers: was · didn’t like · were watching · had spent · had visited · had been running · was going to · would. Typical errors: <i>She said she is…</i> (no backshift for a past event), <i>He told that…</i> (missing person), <i>He said me…</i>.</li></ul>`
+      <ul><li>Changed words: 1 she, was · 2 he, didn’t · 3 they, were · 4 she, had · 5 he, had, the, year, before · 6 he, would, me. Typical errors: <i>She said she is…</i> (no backshift for a past event), <i>He told that…</i> (missing person), <i>He said me…</i>.</li></ul>`
   },
 
   /* ---------------- 6 ---------------- */
@@ -447,16 +588,15 @@ const SLIDES = [
     section: 'pres', start: 20, dur: 4, title: 'Discover: facts, commands and questions',
     body: () => `
       <h1>Facts, commands <em>and questions</em></h1>
-      <p class="lead big"><b>People also report facts, orders and questions.</b> Click the correct form. Think: does the verb always change?</p>
-      ${icq('fq', [
-        qd('Teacher', '“Water boils at 100 degrees Celsius.”', 'The teacher said (that) water {{boils|boiled}} at 100 degrees Celsius.'),
-        qd('Doctor', '“Babies have around 100 more bones than adults.”', 'He said (that) babies {{have|had}} around 100 more bones than adults.'),
-        qd('Reporter', '“Don’t buy tickets in peak season.”', 'The reporter said {{not to buy|don’t buy}} tickets in peak season.'),
-        qd('Mom', '“Call me in case of an emergency.”', 'She told me {{to call her|call me}} in case of an emergency.'),
-        qd('Interviewer', '“Did you know about the layoffs?”', 'They asked people {{if they knew|did they know}} about the layoffs.'),
-        qd('Guide', '“Can you speak Spanish?”', 'She asked me {{if I could|if can I}} speak Spanish.'),
-        qd('Host', '“You must take off your shoes.”', 'He said we {{had to|has to}} take off our shoes.')])}
-      <div class="card"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">Which reported sentences did <b>not</b> change the verb? Why? What do we use to report a command? What do we use to report a yes / no question? Is there a question word order in the reported question? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
+      <p class="lead big"><b>People also report facts, orders and questions.</b> Sort each quote by how we report it. Think: does the verb always change?</p>
+      <div class="card" id="so">
+        <div class="row"><span class="scoreboard">Sorted <b id="so-n">0/${SORT_ITEMS.length}</b></span><button class="btn ghost" id="so-reset">${ic('arrow-counter-clockwise')} Reset</button></div>
+        <p class="small" style="margin:6px 0 8px"><b>Sort the quotes.</b> Click a quote, then click the box that shows how we report it.</p>
+        <div class="so-items" id="so-items"></div>
+        <p class="so-msg" id="so-msg"></p>
+        <div class="so-bins">${SORT_BINS.map(([t, h], k) => `<button class="so-bin" data-k="${k}"><b>${t}</b><small>${h}</small></button>`).join('')}</div>
+      </div>
+      <div class="card talk"><h4>${ic('lightbulb')} Think and talk</h4><p class="small">Look at the reported sentences inside the boxes. Which ones did <b>not</b> change the verb? Why? What do we use to report a command? What do we use to report a yes / no question? Is there a question word order in the reported question? Don’t answer yet: click <b>Show what we discovered</b>.</p></div>
       ${reveal('Show what we discovered', `<div class="card tint discovery"><h4>${ic('lightbulb')} What we discovered: general facts, commands and questions</h4>
         <div class="grid-2">
           <div class="card rule-card"><h4>${ic('globe-hemisphere-west')} General facts</h4><p class="small" style="margin:0">A fact that is <b>always true</b> keeps its tense (no backshift). <i>“Babies have around 100 more bones than adults,” he said. → He said (that) babies <b>have</b> around 100 more bones than adults.</i></p></div>
@@ -464,18 +604,45 @@ const SLIDES = [
         </div>
         <div class="card rule-card r3" style="margin-top:8px"><h4>${ic('question')} Yes / no questions</h4><p class="small" style="margin:0">Use <b>if</b> (or <b>whether</b>), keep <b>statement word order</b> (no <i>do / did</i>) and move the verb back. <i>“Did you know about the layoffs?” → They asked people <b>if they knew</b> about the layoffs.</i></p></div>
         <p class="note">Facts that are still true: <i>The expert told me that tipping isn’t customary in Japan.</i> We keep the present because it is <b>still true</b>. Backshift is possible, but the present sounds more natural.</p>
-      </div>`)}
-      ${picker('fq', { label: 'Who answers?' })}`,
-    mount: root => mountIcq(root),
+      </div>`)}`,
+    mount: root => {
+      const box = $('#so', root), items = $('#so-items', root), msg = $('#so-msg', root), nEl = $('#so-n', root);
+      let sel = null, ok = 0;
+      const build = () => {
+        ok = 0; sel = null; nEl.textContent = `0/${SORT_ITEMS.length}`; msg.textContent = '';
+        items.innerHTML = '';
+        $$('.so-bin', box).forEach(b => $$('.so-in', b).forEach(x => x.remove()));
+        shuffle(SORT_ITEMS.map((it, k) => ({ t: it[0], b: it[1], r: it[2] }))).forEach(it => {
+          const c = document.createElement('button');
+          c.className = 'so-chip'; c.textContent = it.t; c.dataset.b = it.b; c.dataset.r = it.r;
+          c.addEventListener('click', () => { $$('.so-chip', items).forEach(x => x.classList.remove('sel')); sel = c; c.classList.add('sel'); msg.textContent = ''; });
+          items.appendChild(c);
+        });
+      };
+      $$('.so-bin', box).forEach(bin => bin.addEventListener('click', () => {
+        if (!sel) { msg.textContent = 'First click a quote.'; return; }
+        if (+sel.dataset.b === +bin.dataset.k) {
+          const d = document.createElement('span'); d.className = 'so-in';
+          d.innerHTML = `<small>${sel.textContent}</small>${sel.dataset.r}`; bin.appendChild(d);
+          sel.remove(); sel = null; ok++; nEl.textContent = `${ok}/${SORT_ITEMS.length}`; msg.textContent = '';
+          if (ok === SORT_ITEMS.length) { msg.textContent = 'All sorted! Now look at each report.'; confetti(30); }
+        } else {
+          bin.classList.remove('no'); void bin.offsetWidth; bin.classList.add('no');
+          msg.textContent = 'Not this box. Is it a fact, a command or a question?';
+        }
+      }));
+      $('#so-reset', root).addEventListener('click', build);
+      build();
+    },
     notes: `
       <p class="when">0:20–0:24 · 4 min · presentation (inductive): general facts, commands and questions</p>
       <ul>
-        <li><b>Notice (1.5 min):</b> students click the correct form. For 1 and 2 ask: “Is it still true today? Does the verb need to change?”</li>
+        <li><b>Notice (1.5 min):</b> a sorting game: students click a quote, then the box that shows how we report it. The report appears in the box. For the facts ask: “Is it still true today? Does the verb need to change?”</li>
         <li><b>Think and talk (1 min):</b> collect ideas <b>without</b> confirming.</li>
         <li><b>Discover (1.5 min):</b> click <b>Show what we discovered</b>: general facts keep the present; commands use an infinitive (and <i>not to</i>); yes / no questions use <i>if</i> with statement order.</li>
       </ul>
       <h4>Expected responses</h4>
-      <ul><li>Answers: boils · have · not to buy · to call her · if they knew · if I could · had to. Typical errors: <i>asked me did I…</i>, <i>told me call her</i>, <i>said me not to…</i>. Note: <i>boiled</i> and <i>had</i> are heard, but sound as if the fact is no longer true.</li></ul>`
+      <ul><li>Keep the verb: the water and babies facts · to + verb: the tickets, emergency and sit-down commands · if + statement order: the layoffs, Spanish and sushi questions. Typical errors: <i>asked me did I…</i>, <i>told me call her</i>, <i>said me not to…</i>. Note: <i>boiled</i> and <i>had</i> are heard, but sound as if the fact is no longer true.</li></ul>`
   },
 
   /* ---------------- 7 ---------------- */
@@ -490,11 +657,16 @@ const SLIDES = [
       ${reveal('Show the script', `<div class="card tint"><p>${CLIPS.TT.lines.map(l => `<b>${l.s}:</b> ${l.t.replace(MARK_RE, '<span class="mk mk-key">$2</span>')}`).join('<br>')}</p><p class="small muted">Find: reported statements, a reported command, a reported question and two gerund phrases.</p></div>`, 'btn ghost')}`,
     mount: root => {
       const stage = $('#fc-stage', root), nEl = $('#fc-n', root);
-      let i = 0, ok = 0;
+      let i = 0, ok = 0, picks = [];
       const show = () => {
         nEl.textContent = `${Math.min(i + 1, FC.length)}/${FC.length}`;
         if (i >= FC.length) {
-          stage.innerHTML = `<div class="card fc-end"><h2>${ok}/${FC.length} correct</h2><p class="muted">Now read the script and find the reported speech.</p></div>`;
+          stage.innerHTML = `<div class="card fc-review"><h2>${ok}/${FC.length} correct</h2>
+            <ol class="fc-rv">${FC.map((c, n) => { const pk = picks[n], good = pk === c.a; return `<li class="${good ? 'g' : 'b'}"><p class="fc-rq">${n + 1}. ${c.q}</p>
+              <p class="fc-ra ${good ? 'good' : 'bad'}"><b>${pk}</b> ${c.o[pk]} <span>${good ? '\u2713 correct' : '\u2717 your answer'}</span></p>
+              ${good ? '' : `<p class="fc-ra good"><b>${c.a}</b> ${c.o[c.a]} <span>\u2713 correct answer</span></p>`}
+              <p class="fc-rw">${c.why}</p></li>`; }).join('')}</ol>
+            <p class="muted" style="margin:0">Now read the script and find the reported speech.</p></div>`;
           if (ok === FC.length) confetti(40);
           return;
         }
@@ -506,19 +678,20 @@ const SLIDES = [
           btn.classList.add(good ? 'good' : 'bad');
           if (!good) $$('.fc-opt', card).find(x => x.dataset.k === c.a).classList.add('good');
           if (good) ok++;
+          picks[i] = btn.dataset.k;
           card.classList.add('done');
           $('.fc-why', card).textContent = (good ? 'Correct! ' : 'Not quite. ') + c.why;
           setTimeout(() => { card.classList.add('out'); setTimeout(() => { i++; show(); }, 550); }, 2200);
         }));
       };
-      $('#fc-reset', root).addEventListener('click', () => { i = 0; ok = 0; show(); });
+      $('#fc-reset', root).addEventListener('click', () => { i = 0; ok = 0; picks = []; show(); });
       show();
     },
     notes: `
       <p class="when">0:24–0:27 · 3 min · listening: a short travel podcast (about 45 seconds)</p>
       <ul>
         <li><b>First listening:</b> gist. Ask: “What is the podcast about? Which country? Which tips?”</li>
-        <li><b>Second listening:</b> students answer each flying card (A / B / C) and say which words helped them. After the answer the card flies away and the next one comes.</li>
+        <li><b>Second listening:</b> students answer each flying card (A / B / C) and say which words helped them. After the answer the card flies away and the next one comes. At the end the screen lists every question with the answer each student chose (blue = correct, yellow = your answer when wrong) and a short reason: use it to review as a class.</li>
         <li>Show the script and ask students to find the reported speech and the gerund phrases (highlighted).</li>
         <li>The clip is short and fictional (natural neural voices, recorded as audio/TT.mp3). If it does not play, read the script aloud.</li>
       </ul>
@@ -537,8 +710,7 @@ const SLIDES = [
       <h1>Say it the <em>other way</em></h1>
       <p class="lead big"><b>Rewrite each sentence with the other structure.</b> Click the pieces in the right order. Use infinitive phrases with <i>It’s…</i> and gerund phrases at the start.</p>
       <div class="row"><span class="scoreboard">Sentence <b id="bd-n">1/${BUILD.length}</b></span><span class="scoreboard">Correct <b id="bd-ok">0</b></span><button class="btn ghost" id="bd-reset">${ic('arrow-counter-clockwise')} Restart</button></div>
-      <div class="card bd-card" id="bd"></div>
-      ${picker('bd', { label: 'Who answers?' })}`,
+      <div class="card bd-card" id="bd"></div>`,
     mount: root => {
       const box = $('#bd', root), nEl = $('#bd-n', root), okEl = $('#bd-ok', root);
       let i = 0, ok = 0;
@@ -596,8 +768,7 @@ const SLIDES = [
     body: () => `
       <h1>In the <em>newsroom</em></h1>
       <p class="lead big"><b>You are a reporter.</b> Report each quote. Write the missing words in the gap. Think: backshift, a general fact, a command or a question?</p>
-      ${opengap('news', NEWS.map(([w, q, s]) => `<p><span class="og-q">${w}: ${q}</span><br>${s}</p>`).join(''), NEWS.map(n => ({ a: n[3] })))}
-      ${picker('news', { label: 'Who answers?' })}`,
+      ${opengap('news', NEWS.map(([w, q, s]) => `<p><span class="og-q">${w}: ${q}</span><br>${s}</p>`).join(''), NEWS.map(n => ({ a: n[3] })))}`,
     notes: `
       <p class="when">0:31–0:35 · 4 min · controlled practice: reported speech</p>
       <ul>
@@ -614,7 +785,7 @@ const SLIDES = [
     section: 'prod', start: 35, dur: 7, title: 'Production: what do you know about…?',
     body: () => `
       <h1>What do you <em>know about…?</em></h1>
-      <p class="lead big"><b>One student at a time.</b> 1) Draw a country. 2) Prepare. 3) Speak: tell a friend who is going to visit what a <b>travel expert said</b>. Use <b>two infinitive or gerund phrases</b> and <b>two reported speech sentences</b>. Then say which tip surprises you.</p>
+      <p class="lead big"><b>Tell a friend who is going to visit what a travel expert said.</b> Use <b>two infinitive or gerund phrases</b> and <b>two reported speech sentences</b>. Then say <b>which tip surprises you</b>.</p>
       <div class="pf-stage">
         <div class="pf-left">
           <div class="pf-scene" id="pf-scene"><span class="pf-q">?</span><p>Click <b>Draw a country</b></p></div>
